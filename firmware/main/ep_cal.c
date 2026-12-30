@@ -129,13 +129,13 @@ bool ep_cal_is_valid(uint32_t required_mask) {
 }
 
 void ep_cal_raw_to_pod(const epts_imu12_sample_t *r, ep_pod_sample_t *o) {
-    /* U8 BMI323 is on the back: chip x -> pod -Y, y -> -X, z -> -Z */
-    o->acc[0] = -r->bmi_ay / EP_BMI_ACCEL_LSB_PER_G;
-    o->acc[1] = -r->bmi_ax / EP_BMI_ACCEL_LSB_PER_G;
-    o->acc[2] = -r->bmi_az / EP_BMI_ACCEL_LSB_PER_G;
-    o->gyr[0] = -r->bmi_gy / EP_BMI_GYRO_LSB_PER_DPS;
-    o->gyr[1] = -r->bmi_gx / EP_BMI_GYRO_LSB_PER_DPS;
-    o->gyr[2] = -r->bmi_gz / EP_BMI_GYRO_LSB_PER_DPS;
+    /* U8 BMI323 is on the front, turned 90 degrees: chip x -> pod -X, y -> -Y, z -> +Z */
+    o->acc[0] = -r->bmi_ax / EP_BMI_ACCEL_LSB_PER_G;
+    o->acc[1] = -r->bmi_ay / EP_BMI_ACCEL_LSB_PER_G;
+    o->acc[2] = r->bmi_az / EP_BMI_ACCEL_LSB_PER_G;
+    o->gyr[0] = -r->bmi_gx / EP_BMI_GYRO_LSB_PER_DPS;
+    o->gyr[1] = -r->bmi_gy / EP_BMI_GYRO_LSB_PER_DPS;
+    o->gyr[2] = r->bmi_gz / EP_BMI_GYRO_LSB_PER_DPS;
     /* U11 LIS2MDL on the front: x -> +X, y -> -Y, z -> +Z (ST draws a left-handed set) */
     o->mag[0] = r->mag_x * EP_LIS2MDL_MG_PER_LSB;
     o->mag[1] = -r->mag_y * EP_LIS2MDL_MG_PER_LSB;

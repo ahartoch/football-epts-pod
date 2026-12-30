@@ -48,10 +48,10 @@
 #define PIN_USB_DP           GPIO_NUM_20
 
 /* --- 6-Axis IMU (U8 Bosch BMI323 on SPI2) --- */
-#define PIN_IMU_INT1         GPIO_NUM_38
-#define PIN_IMU_SPI_SCK      GPIO_NUM_39
-#define PIN_IMU_SPI_MOSI     GPIO_NUM_40
-#define PIN_IMU_SPI_MISO     GPIO_NUM_41
+/* INT1 is not connected; GPIO41 is free. Pin order follows the sensor's place on the front beside the card socket. */
+#define PIN_IMU_SPI_MISO     GPIO_NUM_38
+#define PIN_IMU_SPI_MOSI     GPIO_NUM_39
+#define PIN_IMU_SPI_SCK      GPIO_NUM_40
 #define PIN_IMU_SPI_CS       GPIO_NUM_42
 #define PIN_IMU_INT2         GPIO_NUM_47
 
@@ -61,5 +61,5 @@
 #define PIN_LED3_SPARE_B     GPIO_NUM_45  /* Blue: Spare / USB Offload */
 
 /* Compile-time guard: never allow Octal PSRAM pins (35, 36, 37) */
-_Static_assert(PIN_IMU_INT1 != 35 && PIN_IMU_INT1 != 36 && PIN_IMU_INT1 != 37,
+_Static_assert(PIN_IMU_INT2 != 35 && PIN_IMU_INT2 != 36 && PIN_IMU_INT2 != 37,
                "Octal PSRAM pin conflict on GPIO35-37!");

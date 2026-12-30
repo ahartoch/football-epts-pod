@@ -53,9 +53,9 @@ esp_err_t ep_sensors_read_12axis(epts_imu12_sample_t *o) {
         h[i] = up + H_BIAS[i] + noise * .33 * g01();
     }
     o->timestamp_us = (int64_t)llround(now_s * 1e6);
-    /* BMI323 on the back: its x arrow points to pod -Y, y arrow to pod -X, z arrow to pod -Z */
-    o->bmi_ax = q(-a[1]*2048); o->bmi_ay = q(-a[0]*2048); o->bmi_az = q(-a[2]*2048);
-    o->bmi_gx = q(-g[1]*16.384); o->bmi_gy = q(-g[0]*16.384); o->bmi_gz = q(-g[2]*16.384);
+    /* BMI323 on the front, turned 90 degrees: its x arrow points to pod -X, y arrow to pod -Y, z arrow to pod +Z */
+    o->bmi_ax = q(-a[0]*2048); o->bmi_ay = q(-a[1]*2048); o->bmi_az = q(a[2]*2048);
+    o->bmi_gx = q(-g[0]*16.384); o->bmi_gy = q(-g[1]*16.384); o->bmi_gz = q(g[2]*16.384);
     o->bmi_temp = q((31.5 - 23) * 512);
     /* LIS2MDL: x arrow to pod +X, y arrow to pod -Y, z to +Z. H3LIS331DL: x to -X, y to -Y, z to +Z */
     o->mag_x = q((swap_mag ? -1 : 1) * m[0]/1.5); o->mag_y = q(-m[1]/1.5); o->mag_z = q(m[2]/1.5);

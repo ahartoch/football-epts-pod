@@ -132,8 +132,8 @@ def convert(path, out):
             temp = None if raw_t == -32768 else raw_t / 512 + 23
             for i, t in enumerate(times):
                 ax, ay, az, gx, gy, gz = struct.unpack_from('<6h', d, 2 + 12 * i)
-                a = [-ay / 2048, -ax / 2048, -az / 2048]
-                g = [-gy / 16.384, -gx / 16.384, -gz / 16.384]
+                a = [-ax / 2048, -ay / 2048, az / 2048]     # U8 on the front, turned 90 degrees (same as ep_cal_raw_to_pod)
+                g = [-gx / 16.384, -gy / 16.384, gz / 16.384]
                 a = mat(c['a_mat'], [a[j] - c['a_bias'][j] for j in range(3)])
                 dt = 0 if temp is None else temp - c['g_temp']
                 g = [g[j] - c['g_bias'][j] - c['g_slope'][j] * dt for j in range(3)]
