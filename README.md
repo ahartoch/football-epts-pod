@@ -10,7 +10,7 @@ An open design for a small wearable pod that records a football (soccer) player'
 
 | Folder | Contents |
 |---|---|
-| `board` | KiCad board (Rev D), full parts list, and `manufacturing`: a build package for any assembler |
+| `board` | KiCad board and schematic (Rev D; also as `football-epts-pod-schematic.pdf`), full parts list, and `manufacturing`: a build package for any assembler |
 | `case` | Case model (build123d Python, v11 draft), STEP and STL |
 | `firmware` | ESP32-S3 firmware (ESP-IDF), computer tests, data converter |
 | `simulation` | Strength and heat simulation scripts and results |
