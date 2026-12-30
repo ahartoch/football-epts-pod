@@ -250,6 +250,12 @@ for g in haunch(*HT, POD_H - ROOF_T, False) + side_slabs(SEAM_Z, POD_H - ROOF_T)
 if WEB:
     for g in boxes(W_UP, PCB_TOP, POD_H - ROOF_T + 0.3) + tapers(W_UP, PCB_TOP, POD_H - ROOF_T + 0.3, 5.2, {(-1, -4.6), (1, 6.8)}) + tapers(W_UP, PCB_TOP, POD_H - ROOF_T + 0.3, 2.8, {(-1, -26.0), (1, -26.0)}) + boxes(W_REAR, PCB_TOP + (0 if V('REAR', 0) else 0.4), POD_H - ROOF_T + 0.3) + (tapers(W_REAR, PCB_TOP, POD_H - ROOF_T + 0.3, 2.8, {(-1, 23.5), (1, 24.5)}) if V('REAR', 0) else tapers(W_REAR, PCB_TOP + 1.7, POD_H - ROOF_T + 0.3, 2.6, {(-1, 20.2), (1, 22.1)})):
         top_shell = top_shell + (g & OUTER)
+    if V('LIFT', 1):      # the tapered web ends curve up off the board, so they do not press on its very edge
+        for sx, y, sg, run, h in ((-1, -4.6, 1, 5.2, 2.0), (1, 6.8, 1, 5.2, 2.0), (-1, -26.0, -1, 2.8, 1.5), (1, -26.0, -1, 2.8, 1.5), (-1, 23.5, -1, 2.8, 1.5), (1, 24.5, -1, 2.8, 1.5)):
+            prof = [(y, PCB_TOP - 0.1)] + [(y + sg * run * t / 8, PCB_TOP + h * (t / 8) ** 2) for t in range(9)] + [(y + sg * (run + 0.5), PCB_TOP + h), (y + sg * (run + 0.5), PCB_TOP - 0.1)]
+            x0, x1 = sorted((sx * 13.0, sx * (POD_W / 2 - WALL)))
+            cut = extrude(make_face(Plane.YZ.offset(x0) * Polyline(*prof, close=True)), x1 - x0, dir=(1, 0, 0))
+            top_shell = top_shell - cut
 # cross ribs under the roof over empty board strips: both sides of the antenna, behind the high-g sensor, ESP32 end
 RIBS = [(-9.1, -7.4, 1.0), (-23.8, -22.1, 1.0), (1.4, 3.2, 2.1), (24.2, 25.9, 1.0)]     # y from, y to, clearance to the board
 if V('RIB', 0):

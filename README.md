@@ -4,7 +4,7 @@ An open design for a small wearable pod that records a football (soccer) player'
 
 **Status: unfinished prototype design, published 30 December 2026. Do not order or build it for players as it is.**
 - No pod has been built. The firmware has only been tested on a computer.
-- The case has **not** passed its simulated hammer test. That work is still open.
+- The case has **not** passed its simulated hammer test. Local permanent stretch at 8 kN is 11.9 to 18 % on three meshes (`simulation/P17.log`, `P18.log`, `P22c.log`); the project's own limit is 6 %. That work is still open.
 - It has **no FIFA approval or certification**, and no real drop, water or battery safety test has been done.
 - It is not a medical device.
 

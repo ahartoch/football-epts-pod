@@ -1,0 +1,25 @@
+interference bottom_shell pcb_assembly 0.0 mm3
+interference bottom_shell battery_sled 0.0 mm3
+bottom_shell solids 1 valid True
+interference top_shell pcb_assembly 0.5 mm3
+interference top_shell battery_sled 0.0 mm3
+top_shell solids 1 valid True
+interference J2 battery_sled 0.0 mm3
+interference J2 bottom_shell 0.0 mm3
+bbox Vector: (X=36, Y=73.6, Z=19.7)
+battery new gap to board parts 1.5 J2 3.25 mm
+battery 11 % swollen gap to board parts 1.05 J2 2.8 mm
+swollen cell vs bottom shell 0.01 mm3; shell volume 21528 mm3
+spreader clash with {'top shell': 0.0, 'board': 0.0, 'button': 0.0} to GNSS patch 14.5 mm
+pad clash with {'top shell': 0.14, 'board': 0.0, 'button': 0.0} to GNSS patch 23.6 mm
+volumes mm3 {'bottom': 10981, 'top': 10546, 'spreader': 137, 'pad': 87, 'button': 94, 'plug': 106}
+interference bottom_shell top_shell 0 mm3
+interference top_shell LED1_Power_LightPipe 0 mm3
+interference top_shell LED2_GPS_LightPipe 0 mm3
+interference top_shell LED3_Spare_LightPipe 0 mm3
+mesh 1.7, KT 1.1, KB 3.0: 104001 nodes, shell 21528 mm3
+RESULT 6.5 kN (balance 6398 N): plastic strain max 8.3%, volume >4%: 0.10 mm3, >6%: 0.03 mm3 | battery gap loss 0.95 antenna gap loss 0.54 | board strain 99% 2730 max 5591 ue, clamp stress max 176 MPa
+   hot [(np.float64(8.3), (-15.7, -2.1, 12.7)), (np.float64(7.9), (15.7, 9.3, 12.7)), (np.float64(7.1), (15.6, 23.3, 12.7)), (np.float64(4.7), (8.0, -37.1, 12.7)), (np.float64(4.4), (-8.0, -37.1, 12.7)), (np.float64(3.4), (-13.8, -8.5, 13.9)), (np.float64(3.2), (-15.9, 8.0, 10.3))]
+RESULT 8.0 kN (balance 7776 N): plastic strain max 12.5%, volume >4%: 1.24 mm3, >6%: 0.12 mm3 | battery gap loss 1.26 antenna gap loss 0.75 | board strain 99% 3305 max 6931 ue, clamp stress max 217 MPa
+   hot [(np.float64(12.5), (-15.7, -2.1, 12.7)), (np.float64(11.3), (15.7, 9.3, 12.7)), (np.float64(10.5), (15.6, 23.3, 12.7)), (np.float64(9.1), (8.0, -37.1, 12.7)), (np.float64(8.6), (-8.0, -37.1, 12.7)), (np.float64(5.6), (-13.8, -8.5, 13.9)), (np.float64(5.3), (-13.1, -8.9, 13.8))]
+exit 0

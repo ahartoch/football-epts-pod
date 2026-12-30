@@ -16,7 +16,7 @@ ns = runpy.run_path(script)
 shell = (ns["bottom_shell"] + ns["top_shell"]).clean()      # halves treated as bonded
 from build123d import Box, Pos
 H, ER = ns["POD_H"], ns["EDGE_R"]; Z0, Z1 = ns['PCB_Z0'], ns['PCB_TOP']
-board = Pos(0, ns['PCB_Y_OFF'], (Z0 + Z1) / 2) * Box(ns['PCB_W'], ns['PCB_L'], Z1 - Z0) + Pos(0, -(26.0 + ns['TONGUE_END']) / 2, (Z0 + Z1) / 2) * Box(ns['TONGUE_W'], ns['TONGUE_END'] - 26.0 + .5, Z1 - Z0)
+board = Pos(0, ns['PCB_Y_OFF'], (Z0 + Z1) / 2) * Box(ns['PCB_W'], ns['PCB_L'], Z1 - Z0) + Pos(0, -(25.5 + ns['TONGUE_END']) / 2, (Z0 + Z1) / 2) * Box(ns['TONGUE_W'], ns['TONGUE_END'] - 25.5, Z1 - Z0)   # ends at the real board edge, 0.23 mm short of the USB frame
 board = board - shell                                       # real FR4 board, joined to the case only where they touch
 export_step(shell, "shell.step"); export_step(board, "board.step")
 E_MOD, NU, E_FR4 = 6000.0, 0.35, 22000.0
