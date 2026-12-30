@@ -19,13 +19,18 @@ H, ER = ns["POD_H"], ns["EDGE_R"]; Z0, Z1 = ns['PCB_Z0'], ns['PCB_TOP']
 board = Pos(0, ns['PCB_Y_OFF'], (Z0 + Z1) / 2) * Box(ns['PCB_W'], ns['PCB_L'], Z1 - Z0) + Pos(0, -(25.5 + ns['TONGUE_END']) / 2, (Z0 + Z1) / 2) * Box(ns['TONGUE_W'], ns['TONGUE_END'] - 25.5, Z1 - Z0)   # ends at the real board edge, 0.23 mm short of the USB frame
 board = board - shell                                       # real FR4 board, joined to the case only where they touch
 export_step(shell, "shell.step"); export_step(board, "board.step")
+pads = ns.get('rib_pads') or []; E_PAD = float(os.environ.get('EPAD', '5'))      # N/mm2: 5 = soft silicone, 30 = firm TPU
+if pads:
+    from build123d import Compound
+    export_step(Compound(pads), "pads.step")
 E_MOD, NU, E_FR4 = 6000.0, 0.35, 22000.0
 STRENGTH = 105.0
 def run(size, k_found):
     gmsh.initialize(); gmsh.option.setNumber("General.Verbosity", 1)
     a = gmsh.model.occ.importShapes("shell.step"); b = gmsh.model.occ.importShapes("board.step")
-    out, mp = gmsh.model.occ.fragment([x for x in a if x[0] == 3], [x for x in b if x[0] == 3]); gmsh.model.occ.synchronize()
-    na = len([x for x in a if x[0] == 3]); BV = {t for m in mp[na:] for d, t in m} - {t for m in mp[:na] for d, t in m}
+    c = gmsh.model.occ.importShapes("pads.step") if pads else []
+    out, mp = gmsh.model.occ.fragment([x for x in a if x[0] == 3], [x for x in b if x[0] == 3] + [x for x in c if x[0] == 3]); gmsh.model.occ.synchronize()
+    na = len([x for x in a if x[0] == 3]); nb = na + len([x for x in b if x[0] == 3]); SV = {t for m in mp[:na] for d, t in m}; BV = {t for m in mp[na:nb] for d, t in m} - SV; PV = {t for m in mp[nb:] for d, t in m} - SV - BV
     gmsh.option.setNumber("Mesh.MaxNumThreads3D", 1)
     gmsh.option.setNumber("Mesh.MeshSizeMax", size); gmsh.option.setNumber("Mesh.MeshSizeMin", size / 3)
     gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", int(os.environ.get("CURV", 16))); gmsh.option.setNumber("Mesh.SecondOrderLinear", 1)
@@ -38,8 +43,8 @@ def run(size, k_found):
         for ty, tg, nd in zip(types, etags, enodes):
             if ty != 11: continue
             for i in range(len(tg)):
-                n = [int(q) for q in nd[10*i:10*i+10]]; n[8], n[9] = n[9], n[8]; tets.append(n); mat.append(v in BV)
-    assert any(mat) and not all(mat)
+                n = [int(q) for q in nd[10*i:10*i+10]]; n[8], n[9] = n[9], n[8]; tets.append(n); mat.append(1 if v in BV else 2 if v in PV else 0)
+    assert 0 in mat and 1 in mat and (2 in mat) == bool(pads)
     # boundary faces = tet faces used once, with outward normals
     faces = {}
     for t in tets:
@@ -64,7 +69,7 @@ def run(size, k_found):
     with open("m.inp", "w") as o:
         o.write("*NODE, NSET=ALL\n")
         for t, p in P.items(): o.write(f"{t},{p[0]:.6f},{p[1]:.6f},{p[2]:.6f}\n")
-        for flag, nm in ((False, 'SHELL'), (True, 'BOARD')):
+        for flag, nm in ((0, 'SHELL'), (1, 'BOARD')) + (((2, 'PAD'),) if pads else ()):
             o.write(f"*ELEMENT, TYPE=C3D10, ELSET={nm}\n")
             for i, t in enumerate(tets, 1):
                 if mat[i-1] == flag: o.write(f"{i}," + ",".join(map(str, t)) + "\n")
@@ -86,6 +91,7 @@ def run(size, k_found):
                     eid += 1; o.write(f"{eid},{node}\n")
                 o.write(f"*SPRING, ELSET={name}\n{dof}\n{k:.6e}\n")
         o.write(f"*MATERIAL, NAME=PCGF\n*ELASTIC\n{E_MOD},{NU}\n*SOLID SECTION, ELSET=SHELL, MATERIAL=PCGF\n*MATERIAL, NAME=FR4\n*ELASTIC\n{E_FR4},0.15\n*SOLID SECTION, ELSET=BOARD, MATERIAL=FR4\n")
+        if pads: o.write(f"*MATERIAL, NAME=RUB\n*ELASTIC\n{E_PAD},0.47\n*SOLID SECTION, ELSET=PAD, MATERIAL=RUB\n")
         ar = lambda a: max(1, round(a * 20)) / 20
         # case 1: hammer approaches 1 mm on perfectly flat faces; case 2: correction for the real gap to the flat hammer / skin
         o.write("*STEP\n*STATIC\n*CLOAD\n")

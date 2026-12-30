@@ -76,6 +76,10 @@ def seam_ring(width, z0, z1):   # ring centred in the side wall
     outer, inner = WALL / 2 - width / 2, WALL / 2 + width / 2
     return (rounded_outline(outer, z0, z1) - rounded_outline(inner, z0, z1))
 
+def seal_groove():               # groove for the seal cord, 0.3 mm radius in both bottom corners
+    g = seam_ring(GROOVE_W, SEAM_Z - GROOVE_D, SEAM_Z)
+    return fillet(g.edges().group_by(Axis.Z)[0], radius=0.3)
+
 def rounded_outline(inset, z0, z1):
     with BuildPart() as bp:
         with BuildSketch(Plane.XY.offset(z0)):
@@ -131,7 +135,6 @@ notches = [Pos((a + b) / 2, (c + d) / 2, PCB_Z0 - h / 2) * Box(b - a, d - c, h) 
 bottom_shell = bp_bot.part
 for n in notches:
     bottom_shell = bottom_shell - n
-bottom_shell = bottom_shell - seam_ring(GROOVE_W, SEAM_Z - GROOVE_D, SEAM_Z)
 bottom_shell.label = "Bottom_Shell"
 bottom_shell.color = Color(0.90, 0.91, 0.92)   # light finish: solar absorptance 0.3 or less
 
@@ -234,9 +237,12 @@ if WEB:
     if V('SLOT', 0):                              # open-topped slots behind the board supports save about 1 g
         for g in boxes([(sx, 15.6, 16.8, c + 1.0, d - 1.0) for sx, a, b, c, d in W_LOW], FLOOR_T + 4.0, PCB_Z0 + 0.1):
             bottom_shell = bottom_shell - g
-    # above the seam the board support must stay inside the top shell wall (0.15 mm clear)
-    for g in boxes([(sx, POD_W / 2 - WALL - 0.15, 17.5, -30.0, 30.0) for sx in (-1, 1)], SEAM_Z, PCB_Z0 + 0.1):
+    # above the seam the board support stays 0.4 mm inside the top shell wall; the slot has a round bottom
+    xi = POD_W / 2 - WALL
+    for g in boxes([(sx, xi - 0.4, 17.5, -30.0, 30.0) for sx in (-1, 1)], SEAM_Z, PCB_Z0 + 0.1):
         bottom_shell = bottom_shell - g
+    for sx in (-1, 1):
+        bottom_shell = bottom_shell - Pos(sx * (xi - 0.2), -0.75, SEAM_Z) * Rot(90, 0, 0) * Cylinder(0.2, 52.5)
 if V('FOOT', 1):      # one smooth curve from floor to board support, full length, 0.25 mm clear of the battery
     fx0, fx1, fh, xw = 12.9, 14.2, 1.6, POD_W / 2 - WALL + 0.3
     pts = ([(fx0, FLOOR_T - 0.3)] + [(fx0 + (fx1 - fx0) * math.sin(a), FLOOR_T + fh * (1 - math.cos(a))) for a in [math.pi / 2 * k / 7 for k in range(8)]]
@@ -244,7 +250,7 @@ if V('FOOT', 1):      # one smooth curve from floor to board support, full lengt
     foot = extrude(make_face(Plane.XZ.offset(-31.0) * Polyline(*pts, close=True)), 66.0, dir=(0, -1, 0))
     for g in (foot, foot.mirror(Plane.YZ)):
         bottom_shell = bottom_shell + ((g & OUTER) & BELOW)
-bottom_shell = bottom_shell - seam_ring(GROOVE_W, SEAM_Z - GROOVE_D, SEAM_Z)
+bottom_shell = bottom_shell - seal_groove()
 screw_holes = [Pos(bx, by, (FLOOR_T + SEAM_Z) / 2) * Cylinder(0.85, SEAM_Z - FLOOR_T) for bx, by in boss_pts]
 for g in screw_holes:
     bottom_shell = bottom_shell - g
@@ -255,7 +261,7 @@ if WEB:
     for g in boxes(W_UP, PCB_TOP, POD_H - ROOF_T + 0.3) + tapers(W_UP, PCB_TOP, POD_H - ROOF_T + 0.3, 5.2, {(-1, -4.6), (1, 6.8)}) + tapers(W_UP, PCB_TOP, POD_H - ROOF_T + 0.3, 2.8, {(-1, -26.0), (1, -26.0)}) + boxes(W_REAR, PCB_TOP + (0 if V('REAR', 0) else 0.4), POD_H - ROOF_T + 0.3) + (tapers(W_REAR, PCB_TOP, POD_H - ROOF_T + 0.3, 2.8, {(-1, 23.5), (1, 24.5)}) if V('REAR', 0) else tapers(W_REAR, PCB_TOP + 1.7, POD_H - ROOF_T + 0.3, 2.6, {(-1, 20.2), (1, 22.1)})):
         top_shell = top_shell + (g & OUTER)
     if V('LIFT', 1):      # the tapered web ends curve up off the board, so they do not press on its very edge
-        for sx, y, sg, run, h in ((-1, -4.6, 1, 5.2, 1.2), (1, 6.8, 1, 5.2, 1.2), (-1, -26.0, -1, 2.8, 1.5), (1, -26.0, -1, 2.8, 1.5), (-1, 23.5, -1, 2.8, 1.5)):
+        for sx, y, sg, run, h in ((-1, -4.6, 1, 5.2, 1.2), (1, 6.8, 1, 5.2, 1.2), (-1, -26.0, -1, 2.8, 1.5), (1, -26.0, -1, 2.8, 1.5), (-1, 23.5, -1, 2.8, V('RLH', 1.5))):    # RLH: a lower lift gives the rear rib a gentler curve
             prof = [(y, PCB_TOP - 0.1)] + [(y + sg * run * t / 8, PCB_TOP + h * (t / 8) ** 2) for t in range(9)] + [(y + sg * (run + 0.5), PCB_TOP + h), (y + sg * (run + 0.5), PCB_TOP - 0.1)]
             x0, x1 = sorted((sx * 13.0, sx * (POD_W / 2 - WALL)))
             cut = extrude(make_face(Plane.YZ.offset(x0) * Polyline(*prof, close=True)), x1 - x0, dir=(1, 0, 0))
@@ -264,6 +270,23 @@ if WEB:
             top_shell = top_shell - cut
         # the right rear web would only touch the last edge of the board: keep it 0.5 mm clear
         top_shell = top_shell - Pos(14.4, 23.2, PCB_TOP + 0.2) * Box(2.8, 3.6, 0.6)   # ends before the screw boss
+RROOT = V('RROOT', 0)     # round the inside corner where the upper webs meet the side wall, just above the board edge
+if WEB and RROOT:
+    for sx in (-1, 1):
+        g = Pos(sx * (xi - RROOT), -1.0, PCB_TOP) * Rot(90, 0, 0) * Cylinder(RROOT, 58.0)
+        for bx, by in boss_pts:
+            g = g - Pos(bx, by, PCB_TOP) * Cylinder(1.95, 6)
+        top_shell = top_shell - g
+PAD_T = V('PADT', 0)      # optional soft strips between the upper webs and the board
+rib_pads = []
+if PAD_T:
+    gap = boxes([(sx, 13.5, xi, -27.0, 25.0) for sx in (-1, 1)], PCB_TOP - 0.05, PCB_TOP + PAD_T)
+    for g in gap:
+        for bx, by in boss_pts:
+            g = g - Pos(bx, by, PCB_TOP) * Cylinder(1.95, 6)
+        top_shell = top_shell - g
+    rib_pads = boxes([(-1, 14.05, 15.45, -25.4, -4.7), (1, 14.05, 15.45, -25.4, 6.7), (-1, 14.25, 15.45, 23.55, 24.45)], PCB_TOP, PCB_TOP + PAD_T)
+    for i, q in enumerate(rib_pads, 1): q.label = f'Soft_Pad_{i}'; q.color = Color(0.2, 0.2, 0.2)
 # cross ribs under the roof over empty board strips: both sides of the antenna, behind the high-g sensor, ESP32 end
 RIBS = [(-9.1, -7.4, 1.0), (-23.8, -22.1, 1.0), (1.4, 3.2, 2.1), (24.2, 25.9, 1.0)]     # y from, y to, clearance to the board
 if V('RIB', 0):
@@ -389,7 +412,7 @@ for idx, (bx, by) in enumerate(boss_pts, start=1):
 
 result = Compound(
     label="Football_EPTS_Pod_v11",
-    children=[bottom_shell, top_shell, pcb_assy, battery_sled] + ([SPREADER, THERMAL_PAD] if V('HEATPATH', 0) else []) + [ btn_cap, usbc_plug, seam_gasket] + light_pipes + fastener_plugs,
+    children=[bottom_shell, top_shell, pcb_assy, battery_sled] + ([SPREADER, THERMAL_PAD] if V('HEATPATH', 0) else []) + [ btn_cap, usbc_plug, seam_gasket] + light_pipes + fastener_plugs + rib_pads,
 )
 
 # --- exports and fit checks ---

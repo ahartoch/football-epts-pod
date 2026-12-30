@@ -1,0 +1,31 @@
+Warning : ------------------------------
+Warning : Mesh generation error summary
+Warning :     1 warning
+Warning :     0 errors
+Warning : Check the full log for details
+Warning : ------------------------------
+interference bottom_shell pcb_assembly 0.0 mm3
+interference bottom_shell battery_sled 0.0 mm3
+bottom_shell solids 1 valid True
+interference top_shell pcb_assembly 0.4 mm3
+interference top_shell battery_sled 0.0 mm3
+top_shell solids 1 valid True
+interference J2 battery_sled 0.0 mm3
+interference J2 bottom_shell 0.0 mm3
+bbox Vector: (X=36, Y=73.6, Z=20.05)
+battery new gap to board parts 1.75 J2 3.5 mm
+battery 11 % swollen gap to board parts 1.3 J2 3.05 mm
+swollen cell vs bottom shell 0.01 mm3; shell volume 21867 mm3
+spreader clash with {'top shell': 0.0, 'board': 0.0, 'button': 0.0} to GNSS patch 14.5 mm
+pad clash with {'top shell': 0.14, 'board': 0.0, 'button': 0.0} to GNSS patch 23.6 mm
+volumes mm3 {'bottom': 11127, 'top': 10741, 'spreader': 137, 'pad': 87, 'button': 97, 'plug': 106}
+interference bottom_shell top_shell 0 mm3
+interference top_shell LED1_Power_LightPipe 0 mm3
+interference top_shell LED2_GPS_LightPipe 0 mm3
+interference top_shell LED3_Spare_LightPipe 0 mm3
+mesh 1.8, KT 1.1, KB 3.0: 115101 nodes, shell 21867 mm3
+RESULT 6.5 kN (balance 6344 N): plastic strain max 6.7%, volume >4%: 0.23 mm3, >6%: 0.01 mm3 | battery gap loss 1.18 antenna gap loss 0.57 | board strain 99% 3766 max 8897 ue, clamp stress max 58 MPa
+   hot [(np.float64(6.7), (-15.4, -27.3, 13.2)), (np.float64(6.6), (-15.7, -2.2, 13.4)), (np.float64(6.3), (15.4, -27.3, 13.2)), (np.float64(6.1), (15.7, 9.2, 13.4)), (np.float64(5.8), (15.5, -1.7, 10.5)), (np.float64(5.8), (-15.4, -6.5, 10.5)), (np.float64(5.7), (-15.6, -4.9, 10.7))]
+RESULT 8.0 kN (balance 7667 N): plastic strain max 14.6%, volume >4%: 2.81 mm3, >6%: 0.43 mm3 | battery gap loss 1.54 antenna gap loss 0.84 | board strain 99% 4959 max 11335 ue, clamp stress max 79 MPa
+   hot [(np.float64(14.6), (-15.4, -27.3, 13.2)), (np.float64(13.8), (15.4, -27.3, 13.2)), (np.float64(13.0), (-15.7, -2.2, 13.4)), (np.float64(11.5), (15.7, 9.2, 13.4)), (np.float64(10.7), (-14.9, -25.4, 11.4)), (np.float64(10.5), (-15.4, -7.0, 10.5)), (np.float64(10.5), (15.5, -1.7, 10.5))]
+exit 0
