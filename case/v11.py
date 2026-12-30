@@ -187,6 +187,10 @@ with BuildPart() as bp_top:
 RH = V('RH', 2.8)      # taller relief (open below) allows a rounder corner over the USB-C connector
 j1_roof_relief = Pos(0, -(J1_FACE - 3.3), PCB_TOP + 5.0 - RH / 2) * Box(10.8, 7.4, RH)
 j1_roof_relief = fillet(j1_roof_relief.edges(), radius=V('RF', 1.15))      # v8: no sharp corner in the roof
+if V('USBR', 1):       # larger curve along the upper corners. 1: runs into the gasket pocket, 2: stops at the frame
+    ye = P_POCKET if V('USBR', 1) == 1 else P_IN
+    j1_roof_relief = Pos(0, -(29.6 + ye) / 2, PCB_TOP + 5.0 - 2.1) * Box(12.6, ye - 29.6, 4.2)
+    j1_roof_relief = fillet(j1_roof_relief.edges().filter_by(Axis.Y), radius=2.0)
 shelf_relief = Pos(0, -36.8, (SEAM_Z + PCB_Z0 + 0.15) / 2) * Box(21.4, 2.8, PCB_Z0 + 0.15 - SEAM_Z)
 # v11: curved haunches along both long sides spread the bending where wall meets floor and roof
 def haunch(w, h, z, up, y0=V('HY0', -35.0), y1=V('HY1', 31.0)):
@@ -251,11 +255,15 @@ if WEB:
     for g in boxes(W_UP, PCB_TOP, POD_H - ROOF_T + 0.3) + tapers(W_UP, PCB_TOP, POD_H - ROOF_T + 0.3, 5.2, {(-1, -4.6), (1, 6.8)}) + tapers(W_UP, PCB_TOP, POD_H - ROOF_T + 0.3, 2.8, {(-1, -26.0), (1, -26.0)}) + boxes(W_REAR, PCB_TOP + (0 if V('REAR', 0) else 0.4), POD_H - ROOF_T + 0.3) + (tapers(W_REAR, PCB_TOP, POD_H - ROOF_T + 0.3, 2.8, {(-1, 23.5), (1, 24.5)}) if V('REAR', 0) else tapers(W_REAR, PCB_TOP + 1.7, POD_H - ROOF_T + 0.3, 2.6, {(-1, 20.2), (1, 22.1)})):
         top_shell = top_shell + (g & OUTER)
     if V('LIFT', 1):      # the tapered web ends curve up off the board, so they do not press on its very edge
-        for sx, y, sg, run, h in ((-1, -4.6, 1, 5.2, 2.0), (1, 6.8, 1, 5.2, 2.0), (-1, -26.0, -1, 2.8, 1.5), (1, -26.0, -1, 2.8, 1.5), (-1, 23.5, -1, 2.8, 1.5), (1, 24.5, -1, 2.8, 1.5)):
+        for sx, y, sg, run, h in ((-1, -4.6, 1, 5.2, 1.2), (1, 6.8, 1, 5.2, 1.2), (-1, -26.0, -1, 2.8, 1.5), (1, -26.0, -1, 2.8, 1.5), (-1, 23.5, -1, 2.8, 1.5)):
             prof = [(y, PCB_TOP - 0.1)] + [(y + sg * run * t / 8, PCB_TOP + h * (t / 8) ** 2) for t in range(9)] + [(y + sg * (run + 0.5), PCB_TOP + h), (y + sg * (run + 0.5), PCB_TOP - 0.1)]
             x0, x1 = sorted((sx * 13.0, sx * (POD_W / 2 - WALL)))
             cut = extrude(make_face(Plane.YZ.offset(x0) * Polyline(*prof, close=True)), x1 - x0, dir=(1, 0, 0))
+            for bx, by in boss_pts:                      # never cut into a screw boss
+                cut = cut - Pos(bx, by, PCB_TOP + 1) * Cylinder(1.95, 6)
             top_shell = top_shell - cut
+        # the right rear web would only touch the last edge of the board: keep it 0.5 mm clear
+        top_shell = top_shell - Pos(14.4, 23.2, PCB_TOP + 0.2) * Box(2.8, 3.6, 0.6)   # ends before the screw boss
 # cross ribs under the roof over empty board strips: both sides of the antenna, behind the high-g sensor, ESP32 end
 RIBS = [(-9.1, -7.4, 1.0), (-23.8, -22.1, 1.0), (1.4, 3.2, 2.1), (24.2, 25.9, 1.0)]     # y from, y to, clearance to the board
 if V('RIB', 0):

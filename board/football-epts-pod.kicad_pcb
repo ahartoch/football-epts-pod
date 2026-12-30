@@ -8,9 +8,9 @@
 	)
 	(paper "A4")
 	(title_block
-		(title "Football EPTS Pod (31x50mm 6-Layer HDI FIFA IP67)")
-		(date "2026-12-28")
-		(rev "RevB-6L-HDI")
+		(title "Football EPTS Pod, 31.0 x 61.4 mm, 4 layers")
+		(date "2026-12-30")
+		(rev "RevD")
 	)
 	(layers
 		(0 "F.Cu" signal)
