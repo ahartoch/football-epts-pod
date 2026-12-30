@@ -1,0 +1,27 @@
+Warning : ------------------------------
+Warning : Mesh generation error summary
+Warning :     1 warning
+Warning :     0 errors
+Warning : Check the full log for details
+Warning : ------------------------------
+interference bottom_shell pcb_assembly 0.0 mm3
+interference bottom_shell battery_sled 0.0 mm3
+bottom_shell solids 1 valid True
+interference top_shell pcb_assembly 0.5 mm3
+interference top_shell battery_sled 0.0 mm3
+top_shell solids 1 valid True
+interference J2 battery_sled 0.0 mm3
+interference J2 bottom_shell 0.0 mm3
+bbox Vector: (X=36, Y=73.6, Z=19.7)
+battery new gap to board parts 1.5 J2 3.25 mm
+battery 11 % swollen gap to board parts 1.05 J2 2.8 mm
+swollen cell vs bottom shell 0.01 mm3; shell volume 21663 mm3
+spreader clash with {'top shell': 0.0, 'board': 0.0, 'button': 0.0} to GNSS patch 14.5 mm
+pad clash with {'top shell': 0.14, 'board': 0.0, 'button': 0.0} to GNSS patch 23.6 mm
+volumes mm3 {'bottom': 11115, 'top': 10548, 'spreader': 137, 'pad': 87, 'button': 94, 'plug': 106}
+mesh 1.9, KT 1.1, KB 3.0: 92196 nodes, shell 21663 mm3
+RESULT 6.5 kN (balance 6402 N): plastic strain max 14.6%, volume >4%: 0.10 mm3, >6%: 0.00 mm3 | battery gap loss 0.90 antenna gap loss 0.53 | board strain 99% 2598 max 4483 ue, clamp stress max 161 MPa
+   hot [(np.float64(14.6), (-13.8, 19.4, 2.3)), (np.float64(11.8), (13.8, -3.9, 2.2)), (np.float64(5.1), (-13.7, -0.7, 2.7)), (np.float64(4.5), (12.9, -19.4, 2.6)), (np.float64(4.2), (-12.9, -1.1, 2.6)), (np.float64(4.2), (12.9, -1.1, 2.6)), (np.float64(4.2), (-13.0, 20.1, 2.2))]
+RESULT 8.0 kN (balance 7787 N): plastic strain max 26.4%, volume >4%: 1.35 mm3, >6%: 0.16 mm3 | battery gap loss 1.20 antenna gap loss 0.74 | board strain 99% 3163 max 5471 ue, clamp stress max 202 MPa
+   hot [(np.float64(26.4), (-13.8, 19.4, 2.3)), (np.float64(25.3), (13.8, -3.9, 2.2)), (np.float64(10.3), (-13.7, -0.7, 2.7)), (np.float64(8.2), (-13.7, -3.3, 2.7)), (np.float64(7.1), (12.9, -19.4, 2.6)), (np.float64(6.9), (-13.0, 20.1, 2.2)), (np.float64(6.6), (12.9, -1.1, 2.6))]
+exit 0

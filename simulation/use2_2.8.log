@@ -1,0 +1,28 @@
+Warning : ------------------------------
+Warning : Mesh generation error summary
+Warning :     2 warnings
+Warning :     0 errors
+Warning : Check the full log for details
+Warning : ------------------------------
+interference bottom_shell pcb_assembly 0.0 mm3
+interference bottom_shell battery_sled 0.0 mm3
+bottom_shell solids 1 valid True
+interference top_shell pcb_assembly 0.5 mm3
+interference top_shell battery_sled 0.0 mm3
+top_shell solids 1 valid True
+interference J2 battery_sled 0.0 mm3
+interference J2 bottom_shell 0.0 mm3
+bbox Vector: (X=36, Y=73.6, Z=19.7)
+battery new gap to board parts 1.5 J2 3.25 mm
+battery 11 % swollen gap to board parts 1.05 J2 2.8 mm
+swollen cell vs bottom shell 0.01 mm3; shell volume 21628 mm3
+spreader clash with {'top shell': 0.0, 'board': 0.0, 'button': 0.0} to GNSS patch 14.5 mm
+pad clash with {'top shell': 0.14, 'board': 0.0, 'button': 0.0} to GNSS patch 23.6 mm
+volumes mm3 {'bottom': 11081, 'top': 10548, 'spreader': 137, 'pad': 87, 'button': 94, 'plug': 106}
+mesh options 6 1 2.8 8
+nodes 92548 C3D10 66666 outer area mm2 8625 heat path bodies {'SHELL': 21321, 'AIR': 17704, 'PCB': 2202, 'U4': 1469, 'U9': 245, 'U3': 6, 'U1': 1, 'AE1': 576, 'BAT': 6448}
+match_20C {"heat_in_W": 0.35, "heat_out_W": 0.35, "SHELL": [23.1, 27.0, 31.8], "AIR": [22.9, 28.0, 32.8], "PCB": [27.7, 30.2, 32.7], "U4": [31.5, 32.4, 32.7], "U9": [29.5, 30.0, 30.2], "U3": [32.3, 32.7, 32.8], "U1": [29.5, 29.5, 29.5], "AE1": [28.6, 29.2, 29.8], "BAT": [27.3, 30.2, 31.6], "skin_face": [26.8, 30.2, 31.9]}
+match_40C_full_sun {"heat_in_W": 1.13, "heat_out_W": 1.13, "SHELL": [43.0, 50.5, 58.8], "AIR": [43.5, 51.3, 59.2], "PCB": [51.0, 53.4, 55.8], "U4": [54.0, 54.6, 54.9], "U9": [52.7, 53.2, 53.4], "U3": [55.4, 55.7, 55.8], "U1": [52.9, 52.9, 53.0], "AE1": [52.8, 53.5, 54.0], "BAT": [44.0, 46.6, 49.2], "skin_face": [43.0, 45.0, 46.7]}
+light_40C_moving {"heat_in_W": 1.13, "heat_out_W": 1.13, "SHELL": [40.7, 45.5, 50.8], "AIR": [41.0, 46.3, 51.0], "PCB": [46.2, 48.4, 50.7], "U4": [49.1, 49.7, 50.0], "U9": [47.7, 48.2, 48.4], "U3": [50.3, 50.6, 50.7], "U1": [47.8, 47.8, 47.9], "AE1": [47.7, 48.2, 48.5], "BAT": [41.3, 43.4, 45.5], "skin_face": [40.7, 42.2, 43.7]}
+expansion GFPC vM99.9 1.05 MPa, max 1.69 MPa, growth L 0.070 W 0.036 H 0.026 mm
+expansion PC vM99.9 0.69 MPa, max 1.11 MPa, growth L 0.159 W 0.081 H 0.059 mm

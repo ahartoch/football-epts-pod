@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "EPTS_RevC")(type "KiCad")(uri "${KIPRJMOD}/EPTS_RevC.pretty")(options "")(descr "J1 and AE1 from manufacturer drawings"))
+)

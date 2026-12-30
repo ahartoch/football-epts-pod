@@ -1,0 +1,26 @@
+Warning : ------------------------------
+Warning : Mesh generation error summary
+Warning :     4 warnings
+Warning :     0 errors
+Warning : Check the full log for details
+Warning : ------------------------------
+interference bottom_shell pcb_assembly 0.0 mm3
+interference bottom_shell battery_sled 0.0 mm3
+bottom_shell solids 1 valid True
+interference top_shell pcb_assembly 0.4 mm3
+interference top_shell battery_sled 0.0 mm3
+top_shell solids 1 valid True
+interference J2 battery_sled 0.0 mm3
+interference J2 bottom_shell 0.0 mm3
+bbox Vector: (X=38, Y=73.6, Z=19.7)
+battery new gap to board parts 1.5 J2 3.25 mm
+battery 11 % swollen gap to board parts 1.05 J2 2.8 mm
+swollen cell vs bottom shell 0.0 mm3; shell volume 23260 mm3
+spreader clash with {'top shell': 0.0, 'board': 0.0, 'button': 0.0} to GNSS patch 14.5 mm
+pad clash with {'top shell': 0.0, 'board': 0.0, 'button': 0.0} to GNSS patch 23.6 mm
+volumes mm3 {'bottom': 11871, 'top': 11389, 'spreader': 137, 'pad': 87, 'button': 94, 'plug': 106}
+mesh options 6 1 2.8 8
+nodes 105089 C3D10 76042 outer area mm2 8982 heat path bodies {'SHELL': 22986, 'AIR': 18863, 'PCB': 2202, 'U4': 1469, 'U9': 245, 'U3': 6, 'U1': 28, 'AE1': 576, 'BAT': 6448}
+0.48A_25C {"heat_in_W": 0.284, "heat_out_W": 0.28, "SHELL": [27.1, 29.8, 38.4], "AIR": [27.1, 31.1, 42.7], "PCB": [29.2, 34.3, 42.7], "U4": [33.1, 34.5, 36.3], "U9": [30.0, 30.3, 30.6], "U3": [32.6, 32.6, 32.8], "U1": [41.0, 42.4, 42.7], "AE1": [30.0, 30.4, 31.0], "BAT": [28.2, 30.7, 33.0], "BAT_hot_at": [5.1, 23.9, 6.5], "BAT_by_y": {"-33": 28.9, "-20": 29.7, "-8": 30.8, "4": 32.3, "14": 33.0, "22": 33.0}, "skin_face": [27.6, 30.2, 32.3]}
+0.60A_25C {"heat_in_W": 0.35, "heat_out_W": 0.345, "SHELL": [27.6, 30.9, 41.4], "AIR": [27.6, 32.5, 46.9], "PCB": [30.2, 36.5, 46.8], "U4": [34.9, 36.6, 38.8], "U9": [31.1, 31.5, 31.9], "U3": [34.3, 34.4, 34.5], "U1": [44.7, 46.5, 46.9], "AE1": [31.2, 31.6, 32.4], "BAT": [29.0, 32.1, 34.9], "BAT_hot_at": [5.1, 23.9, 6.5], "BAT_by_y": {"-33": 30.0, "-20": 31.0, "-8": 32.3, "4": 34.0, "14": 34.8, "22": 34.9}, "skin_face": [28.3, 31.4, 34.0]}
+0.48A_35C {"heat_in_W": 0.284, "heat_out_W": 0.28, "SHELL": [37.1, 39.8, 48.4], "AIR": [37.1, 41.1, 52.7], "PCB": [39.2, 44.3, 52.7], "U4": [43.1, 44.5, 46.3], "U9": [40.0, 40.3, 40.6], "U3": [42.6, 42.6, 42.8], "U1": [51.0, 52.4, 52.7], "AE1": [40.0, 40.4, 41.0], "BAT": [38.2, 40.7, 43.0], "BAT_hot_at": [5.1, 23.9, 6.5], "BAT_by_y": {"-33": 38.9, "-20": 39.7, "-8": 40.8, "4": 42.3, "14": 43.0, "22": 43.0}, "skin_face": [37.6, 40.2, 42.3]}

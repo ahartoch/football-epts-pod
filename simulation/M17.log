@@ -1,0 +1,21 @@
+interference bottom_shell pcb_assembly 0.0 mm3
+interference bottom_shell battery_sled 0.0 mm3
+bottom_shell solids 1 valid True
+interference top_shell pcb_assembly 0.5 mm3
+interference top_shell battery_sled 0.0 mm3
+top_shell solids 1 valid True
+interference J2 battery_sled 0.0 mm3
+interference J2 bottom_shell 0.0 mm3
+bbox Vector: (X=36, Y=73.6, Z=19.7)
+battery new gap to board parts 1.5 J2 3.25 mm
+battery 11 % swollen gap to board parts 1.05 J2 2.8 mm
+swollen cell vs bottom shell 0.01 mm3; shell volume 21663 mm3
+spreader clash with {'top shell': 0.0, 'board': 0.0, 'button': 0.0} to GNSS patch 14.5 mm
+pad clash with {'top shell': 0.14, 'board': 0.0, 'button': 0.0} to GNSS patch 23.6 mm
+volumes mm3 {'bottom': 11115, 'top': 10548, 'spreader': 137, 'pad': 87, 'button': 94, 'plug': 106}
+mesh 1.7, KT 1.1, KB 3.0: 106002 nodes, shell 21663 mm3
+RESULT 6.5 kN (balance 6399 N): plastic strain max 14.0%, volume >4%: 0.16 mm3, >6%: 0.00 mm3 | battery gap loss 0.91 antenna gap loss 0.53 | board strain 99% 2611 max 4799 ue, clamp stress max 160 MPa
+   hot [(np.float64(14.0), (-13.8, -20.9, 2.3)), (np.float64(9.4), (-13.8, -16.9, 2.3)), (np.float64(8.0), (-13.8, 19.1, 2.2)), (np.float64(5.6), (-13.8, -16.5, 2.3)), (np.float64(4.9), (13.9, 19.2, 2.2)), (np.float64(4.8), (12.9, -17.8, 2.3)), (np.float64(4.5), (12.9, -2.9, 2.6))]
+RESULT 8.0 kN (balance 7780 N): plastic strain max 24.0%, volume >4%: 1.89 mm3, >6%: 0.21 mm3 | battery gap loss 1.21 antenna gap loss 0.74 | board strain 99% 3175 max 6022 ue, clamp stress max 196 MPa
+   hot [(np.float64(24.0), (-13.8, -20.9, 2.3)), (np.float64(18.1), (-13.8, 19.1, 2.2)), (np.float64(17.6), (-13.8, -16.9, 2.3)), (np.float64(11.1), (13.9, 19.2, 2.2)), (np.float64(9.9), (-13.8, -16.5, 2.3)), (np.float64(8.9), (13.9, -20.2, 2.2)), (np.float64(8.5), (8.0, -37.1, 12.7))]
+exit 0

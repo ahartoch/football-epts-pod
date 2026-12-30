@@ -1,0 +1,15 @@
+# macOS and Python leftovers
+.DS_Store
+__pycache__/
+*.pyc
+# KiCad personal window settings, locks and automatic backups
+*.kicad_prl
+*.lck
+~*
+*-backups/
+fp-info-cache
+# Firmware build output (rebuilt from source)
+build/
+managed_components/
+sdkconfig
+sdkconfig.old

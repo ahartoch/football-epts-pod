@@ -1,0 +1,102 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {
+        "board_outline_line_width": 0.1,
+        "copper_line_width": 0.15
+      },
+      "rules": {
+        "min_clearance": 0.127,
+        "min_copper_edge_clearance": 0.3,
+        "min_microvia_diameter": 0.2,
+        "min_microvia_drill": 0.1,
+        "min_through_hole_diameter": 0.3,
+        "min_track_width": 0.127,
+        "min_via_annular_width": 0.1,
+        "min_via_diameter": 0.5,
+        "use_height_for_length_calcs": true,
+        "min_hole_clearance": 0.2,
+        "min_hole_to_hole": 0.25
+      }
+    }
+  },
+  "meta": {
+    "filename": "football-epts-pod.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.127,
+        "track_width": 0.15,
+        "via_diameter": 0.5,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.26,
+        "microvia_drill": 0.102
+      },
+      {
+        "name": "Power",
+        "clearance": 0.127,
+        "track_width": 0.25,
+        "via_diameter": 0.5,
+        "via_drill": 0.3
+      },
+      {
+        "name": "RF_50ohm",
+        "clearance": 0.127,
+        "track_width": 0.13,
+        "via_diameter": 0.5,
+        "via_drill": 0.3
+      },
+      {
+        "name": "USB_90ohm_Diff",
+        "clearance": 0.127,
+        "track_width": 0.11,
+        "diff_pair_width": 0.11,
+        "diff_pair_gap": 0.09,
+        "via_diameter": 0.5,
+        "via_drill": 0.3
+      },
+      {
+        "name": "HighSpeed_eMMC",
+        "clearance": 0.127,
+        "track_width": 0.1,
+        "via_diameter": 0.5,
+        "via_drill": 0.3
+      }
+    ],
+    "netclass_assignments": {
+      "3V3": "Power",
+      "3V3_GNSS": "Power",
+      "1V8_EMMC": "Power",
+      "VBUS": "Power",
+      "VBAT": "Power",
+      "VSYS": "Power",
+      "VHOLD": "Power",
+      "BB_SW1": "Power",
+      "BB_SW2": "Power",
+      "GND": "Power",
+      "GNSS_RF_IN": "RF_50ohm",
+      "GNSS_ANT_FEED": "RF_50ohm",
+      "USB_D+": "USB_90ohm_Diff",
+      "USB_D-": "USB_90ohm_Diff",
+      "EMMC_CLK": "HighSpeed_eMMC",
+      "EMMC_CMD": "HighSpeed_eMMC",
+      "EMMC_D0": "HighSpeed_eMMC",
+      "EMMC_D1": "HighSpeed_eMMC",
+      "EMMC_D2": "HighSpeed_eMMC",
+      "EMMC_D3": "HighSpeed_eMMC",
+      "SD_CLK": "HighSpeed_eMMC",
+      "SD_CMD": "HighSpeed_eMMC",
+      "SD_D0": "HighSpeed_eMMC",
+      "SD_D1": "HighSpeed_eMMC",
+      "SD_D2": "HighSpeed_eMMC",
+      "SD_D3": "HighSpeed_eMMC"
+    }
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  }
+}

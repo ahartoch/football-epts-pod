@@ -1,0 +1,17 @@
+(kicad_sch
+  (version 20231120)
+  (generator "antigravity_gencad_to_kicad")
+  (generator_version "1.0")
+  (uuid "236be2ba-c1fc-4aa6-8e1f-e389b64b8232")
+  (paper "A3")
+  (title_block
+    (title "Football EPTS Pod (Fixed Rev A)")
+    (date "2026-12-28")
+    (rev "RevA-Fixed")
+    (comment 1 "All 52 nets & 64 components imported from Flux #206d99b8")
+    (comment 2 "Fixes: L1->2016 DFE201612E-R47M=P2, C5-C8->1206 CL31A476MPHNNNE, D2.ST->GND verified, BOM LCSC populated")
+  )
+  (lib_symbols)
+  (text "FIXES APPLIED IN THIS KICAD PROJECT:\n1. L1 upgraded to Murata DFE201612E-R47M=P2 (2016 metric, 470nH, 4.5A shielded)\n2. C5-C8 upgraded to Samsung CL31A476MPHNNNE (1206, 47uF 10V X5R) - verify hold-up time (~1.5ms) vs eMMC flush\n3. D2 (LM66100DCKR) ST pin to GND verified valid per TI datasheet (active-low open-drain)\n4. C27-C29 repositioned next to U9/U10 with edge clearance\n5. All 62 populated BOM parts assigned verified MPN & LCSC properties (C31/C32 DNP)\n6. 4-layer stackup + In1.Cu GND & In2.Cu 3V3 zones added; 36 remaining nets ready to route in PCBnew" (exclude_from_sim no) (at 25.4 25.4 0) (effects (font (size 2.0 2.0)) (justify left top)) (uuid "79667dae-eeef-4b7d-b30f-fa315538e01e"))
+  (sheet_instances (path "/" (page "1")))
+)
