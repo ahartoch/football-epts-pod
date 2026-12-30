@@ -738,7 +738,7 @@
     <Enterprise id="VENDOR_16" name="Bosch Sensortec" code="NONE"/>
     <Person name="UNKNOWN" enterpriseRef="UNKNOWN" roleRef="Owner"/>
   </LogisticHeader>
-  <HistoryRecord number="1" origination="2026-12-30T11:21:12" software="KiCad EDA" lastChange="2026-12-30T11:21:12">
+  <HistoryRecord number="1" origination="2026-12-30T13:06:59" software="KiCad EDA" lastChange="2026-12-30T13:06:59">
     <FileRevision fileRevisionId="1" comment="NO COMMENT" label="NO LABEL">
       <SoftwarePackage name="KiCad" revision="10.0.9" vendor="KiCad EDA">
         <Certification certificationStatus="SELFTEST"/>
@@ -1053,8 +1053,8 @@
       <RefDes name="C41" packageRef="SMD_0603_1608Metric" populate="true" layerRef="F.Cu"/>
       <Characteristics category="ELECTRICAL">
         <Textual definitionSource="KICAD" textualCharacteristicName="LCSC" textualCharacteristicValue="C19666"/>
-        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue="CL10A475KO8NNNC"/>
-        <Textual definitionSource="KICAD" textualCharacteristicName="Manufacturer" textualCharacteristicValue="Samsung Electro-Mechanics"/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue="C1608X5R1C475K080AE"/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="Manufacturer" textualCharacteristicValue="TDK"/>
         <Textual definitionSource="KICAD" textualCharacteristicName="Value" textualCharacteristicValue="4.7uF 16V X5R"/>
       </Characteristics>
     </BomItem>
@@ -5177,6 +5177,12 @@
             </Pad>
           </Set>
           <Set net="3V3">
+            <Pad padstackDefRef="PADSTACK_3">
+              <Xform rotation="270.0"/>
+              <Location x="25.30" y="-26.0750"/>
+              <StandardPrimitiveRef id="ROUNDRECT_5"/>
+              <PinRef componentRef="R24" pin="P1"/>
+            </Pad>
             <Pad padstackDefRef="PADSTACK_1">
               <Location x="19.2750" y="-27.50"/>
               <StandardPrimitiveRef id="ROUNDRECT_1"/>
@@ -5298,12 +5304,6 @@
               <Location x="31.64650" y="-29.00170"/>
               <StandardPrimitiveRef id="ROUNDRECT_5"/>
               <PinRef componentRef="R12" pin="P1"/>
-            </Pad>
-            <Pad padstackDefRef="PADSTACK_3">
-              <Xform rotation="270.0"/>
-              <Location x="25.30" y="-26.0750"/>
-              <StandardPrimitiveRef id="ROUNDRECT_5"/>
-              <PinRef componentRef="R24" pin="P1"/>
             </Pad>
           </Set>
           <Set net="BAT_NTC" padUsage="VIA">
@@ -7659,17 +7659,17 @@
             </Pad>
           </Set>
           <Set net="SD_D3">
-            <Pad padstackDefRef="PADSTACK_11">
-              <Xform rotation="90.0"/>
-              <Location x="18.150" y="-37.6050"/>
-              <StandardPrimitiveRef id="RECT_19"/>
-              <PinRef componentRef="J3" pin="2"/>
-            </Pad>
             <Pad padstackDefRef="PADSTACK_3">
               <Xform rotation="270.0"/>
               <Location x="25.30" y="-27.7250"/>
               <StandardPrimitiveRef id="ROUNDRECT_5"/>
               <PinRef componentRef="R24" pin="P2"/>
+            </Pad>
+            <Pad padstackDefRef="PADSTACK_11">
+              <Xform rotation="90.0"/>
+              <Location x="18.150" y="-37.6050"/>
+              <StandardPrimitiveRef id="RECT_19"/>
+              <PinRef componentRef="J3" pin="2"/>
             </Pad>
           </Set>
           <Set net="SD_EN" padUsage="VIA">
@@ -8283,6 +8283,12 @@
             </Pad>
           </Set>
           <Set>
+            <Pad padstackDefRef="PADSTACK_3">
+              <Xform rotation="270.0"/>
+              <Location x="25.30" y="-26.0750"/>
+              <StandardPrimitiveRef id="ROUNDRECT_6"/>
+              <PinRef componentRef="R24" pin="P1"/>
+            </Pad>
             <Pad padstackDefRef="PADSTACK_1">
               <Location x="19.2750" y="-27.50"/>
               <StandardPrimitiveRef id="ROUNDRECT_2"/>
@@ -8404,12 +8410,6 @@
               <Location x="31.64650" y="-29.00170"/>
               <StandardPrimitiveRef id="ROUNDRECT_6"/>
               <PinRef componentRef="R12" pin="P1"/>
-            </Pad>
-            <Pad padstackDefRef="PADSTACK_3">
-              <Xform rotation="270.0"/>
-              <Location x="25.30" y="-26.0750"/>
-              <StandardPrimitiveRef id="ROUNDRECT_6"/>
-              <PinRef componentRef="R24" pin="P1"/>
             </Pad>
           </Set>
           <Set>
@@ -9152,17 +9152,17 @@
             </Pad>
           </Set>
           <Set>
-            <Pad padstackDefRef="PADSTACK_11">
-              <Xform rotation="90.0"/>
-              <Location x="18.150" y="-37.6050"/>
-              <StandardPrimitiveRef id="RECT_20"/>
-              <PinRef componentRef="J3" pin="2"/>
-            </Pad>
             <Pad padstackDefRef="PADSTACK_3">
               <Xform rotation="270.0"/>
               <Location x="25.30" y="-27.7250"/>
               <StandardPrimitiveRef id="ROUNDRECT_6"/>
               <PinRef componentRef="R24" pin="P2"/>
+            </Pad>
+            <Pad padstackDefRef="PADSTACK_11">
+              <Xform rotation="90.0"/>
+              <Location x="18.150" y="-37.6050"/>
+              <StandardPrimitiveRef id="RECT_20"/>
+              <PinRef componentRef="J3" pin="2"/>
             </Pad>
           </Set>
           <Set>
@@ -20893,6 +20893,54 @@
               </UserSpecial>
             </Features>
           </Set>
+          <Set geometryUsage="TEXT" componentRef="R24">
+            <NonstandardAttribute name="TEXT" value="R24" type="STRING"/>
+            <Features>
+              <Location x="0.0" y="0.0"/>
+              <UserSpecial>
+                <Line startX="24.785713" startY="-31.367455" endX="24.519046" endY="-30.986502">
+                  <LineDescRef id="LINE_9"/>
+                </Line>
+                <Polyline>
+                  <PolyBegin x="24.328570" y="-31.367455"/>
+                  <PolyStepSegment x="24.328570" y="-30.567455"/>
+                  <PolyStepSegment x="24.633332" y="-30.567455"/>
+                  <PolyStepSegment x="24.709522" y="-30.605550"/>
+                  <PolyStepSegment x="24.747617" y="-30.643645"/>
+                  <PolyStepSegment x="24.785713" y="-30.719836"/>
+                  <PolyStepSegment x="24.785713" y="-30.834121"/>
+                  <PolyStepSegment x="24.747617" y="-30.910312"/>
+                  <PolyStepSegment x="24.709522" y="-30.948407"/>
+                  <PolyStepSegment x="24.633332" y="-30.986502"/>
+                  <PolyStepSegment x="24.328570" y="-30.986502"/>
+                  <LineDescRef id="LINE_9"/>
+                </Polyline>
+                <Polyline>
+                  <PolyBegin x="25.090474" y="-30.643645"/>
+                  <PolyStepSegment x="25.128570" y="-30.605550"/>
+                  <PolyStepSegment x="25.204760" y="-30.567455"/>
+                  <PolyStepSegment x="25.395236" y="-30.567455"/>
+                  <PolyStepSegment x="25.471427" y="-30.605550"/>
+                  <PolyStepSegment x="25.509522" y="-30.643645"/>
+                  <PolyStepSegment x="25.547617" y="-30.719836"/>
+                  <PolyStepSegment x="25.547617" y="-30.796026"/>
+                  <PolyStepSegment x="25.509522" y="-30.910312"/>
+                  <PolyStepSegment x="25.052379" y="-31.367455"/>
+                  <PolyStepSegment x="25.547617" y="-31.367455"/>
+                  <LineDescRef id="LINE_9"/>
+                </Polyline>
+                <Line startX="26.233332" startY="-30.834121" endX="26.233332" endY="-31.367455">
+                  <LineDescRef id="LINE_9"/>
+                </Line>
+                <Polyline>
+                  <PolyBegin x="26.042856" y="-30.529360"/>
+                  <PolyStepSegment x="25.852379" y="-31.100788"/>
+                  <PolyStepSegment x="26.347618" y="-31.100788"/>
+                  <LineDescRef id="LINE_9"/>
+                </Polyline>
+              </UserSpecial>
+            </Features>
+          </Set>
           <Set geometryUsage="TEXT" componentRef="R4">
             <NonstandardAttribute name="TEXT" value="R4" type="STRING"/>
             <Features>
@@ -23851,54 +23899,6 @@
                   <PolyStepSegment x="30.656023" y="-28.508412"/>
                   <PolyStepSegment x="30.198880" y="-28.965555"/>
                   <PolyStepSegment x="30.694118" y="-28.965555"/>
-                  <LineDescRef id="LINE_9"/>
-                </Polyline>
-              </UserSpecial>
-            </Features>
-          </Set>
-          <Set geometryUsage="TEXT" componentRef="R24">
-            <NonstandardAttribute name="TEXT" value="R24" type="STRING"/>
-            <Features>
-              <Location x="0.0" y="0.0"/>
-              <UserSpecial>
-                <Line startX="24.785713" startY="-31.367455" endX="24.519046" endY="-30.986502">
-                  <LineDescRef id="LINE_9"/>
-                </Line>
-                <Polyline>
-                  <PolyBegin x="24.328570" y="-31.367455"/>
-                  <PolyStepSegment x="24.328570" y="-30.567455"/>
-                  <PolyStepSegment x="24.633332" y="-30.567455"/>
-                  <PolyStepSegment x="24.709522" y="-30.605550"/>
-                  <PolyStepSegment x="24.747617" y="-30.643645"/>
-                  <PolyStepSegment x="24.785713" y="-30.719836"/>
-                  <PolyStepSegment x="24.785713" y="-30.834121"/>
-                  <PolyStepSegment x="24.747617" y="-30.910312"/>
-                  <PolyStepSegment x="24.709522" y="-30.948407"/>
-                  <PolyStepSegment x="24.633332" y="-30.986502"/>
-                  <PolyStepSegment x="24.328570" y="-30.986502"/>
-                  <LineDescRef id="LINE_9"/>
-                </Polyline>
-                <Polyline>
-                  <PolyBegin x="25.090474" y="-30.643645"/>
-                  <PolyStepSegment x="25.128570" y="-30.605550"/>
-                  <PolyStepSegment x="25.204760" y="-30.567455"/>
-                  <PolyStepSegment x="25.395236" y="-30.567455"/>
-                  <PolyStepSegment x="25.471427" y="-30.605550"/>
-                  <PolyStepSegment x="25.509522" y="-30.643645"/>
-                  <PolyStepSegment x="25.547617" y="-30.719836"/>
-                  <PolyStepSegment x="25.547617" y="-30.796026"/>
-                  <PolyStepSegment x="25.509522" y="-30.910312"/>
-                  <PolyStepSegment x="25.052379" y="-31.367455"/>
-                  <PolyStepSegment x="25.547617" y="-31.367455"/>
-                  <LineDescRef id="LINE_9"/>
-                </Polyline>
-                <Line startX="26.233332" startY="-30.834121" endX="26.233332" endY="-31.367455">
-                  <LineDescRef id="LINE_9"/>
-                </Line>
-                <Polyline>
-                  <PolyBegin x="26.042856" y="-30.529360"/>
-                  <PolyStepSegment x="25.852379" y="-31.100788"/>
-                  <PolyStepSegment x="26.347618" y="-31.100788"/>
                   <LineDescRef id="LINE_9"/>
                 </Polyline>
               </UserSpecial>
@@ -34065,6 +34065,12 @@
             </Pad>
           </Set>
           <Set>
+            <Pad padstackDefRef="PADSTACK_3">
+              <Xform rotation="270.0"/>
+              <Location x="25.30" y="-26.0750"/>
+              <StandardPrimitiveRef id="ROUNDRECT_5"/>
+              <PinRef componentRef="R24" pin="P1"/>
+            </Pad>
             <Pad padstackDefRef="PADSTACK_1">
               <Location x="19.2750" y="-27.50"/>
               <StandardPrimitiveRef id="ROUNDRECT_1"/>
@@ -34186,12 +34192,6 @@
               <Location x="31.64650" y="-29.00170"/>
               <StandardPrimitiveRef id="ROUNDRECT_5"/>
               <PinRef componentRef="R12" pin="P1"/>
-            </Pad>
-            <Pad padstackDefRef="PADSTACK_3">
-              <Xform rotation="270.0"/>
-              <Location x="25.30" y="-26.0750"/>
-              <StandardPrimitiveRef id="ROUNDRECT_5"/>
-              <PinRef componentRef="R24" pin="P1"/>
             </Pad>
           </Set>
           <Set>
@@ -34902,17 +34902,17 @@
             </Pad>
           </Set>
           <Set>
-            <Pad padstackDefRef="PADSTACK_11">
-              <Xform rotation="90.0"/>
-              <Location x="18.150" y="-37.6050"/>
-              <StandardPrimitiveRef id="RECT_19"/>
-              <PinRef componentRef="J3" pin="2"/>
-            </Pad>
             <Pad padstackDefRef="PADSTACK_3">
               <Xform rotation="270.0"/>
               <Location x="25.30" y="-27.7250"/>
               <StandardPrimitiveRef id="ROUNDRECT_5"/>
               <PinRef componentRef="R24" pin="P2"/>
+            </Pad>
+            <Pad padstackDefRef="PADSTACK_11">
+              <Xform rotation="90.0"/>
+              <Location x="18.150" y="-37.6050"/>
+              <StandardPrimitiveRef id="RECT_19"/>
+              <PinRef componentRef="J3" pin="2"/>
             </Pad>
           </Set>
           <Set>
@@ -40656,269 +40656,269 @@
           <Set geometry="PADSTACK_50" net="I2C_SCL">
             <Hole name="H107" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="29.390" y="-26.20"/>
           </Set>
-          <Set geometry="PADSTACK_50" net="VBUS">
-            <Hole name="H108" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="38.840" y="-51.60"/>
+          <Set geometry="PADSTACK_50" net="ESP_IO0">
+            <Hole name="H108" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="19.40" y="-42.40"/>
           </Set>
           <Set geometry="PADSTACK_50" net="VBUS">
-            <Hole name="H109" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="31.390" y="-76.150"/>
+            <Hole name="H109" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="38.840" y="-51.60"/>
           </Set>
           <Set geometry="PADSTACK_50" net="VBUS">
-            <Hole name="H110" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="31.140" y="-74.250"/>
+            <Hole name="H110" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="31.390" y="-76.150"/>
           </Set>
           <Set geometry="PADSTACK_50" net="VBUS">
-            <Hole name="H111" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="39.290" y="-29.80"/>
+            <Hole name="H111" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="31.140" y="-74.250"/>
+          </Set>
+          <Set geometry="PADSTACK_50" net="VBUS">
+            <Hole name="H112" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="39.290" y="-29.80"/>
           </Set>
           <Set geometry="PADSTACK_50" net="SD_D0">
-            <Hole name="H112" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="20.890" y="-33.0"/>
+            <Hole name="H113" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="20.890" y="-33.0"/>
           </Set>
           <Set geometry="PADSTACK_50" net="SD_D0">
-            <Hole name="H113" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="23.690" y="-37.0"/>
+            <Hole name="H114" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="23.690" y="-37.0"/>
           </Set>
           <Set geometry="PADSTACK_50" net="USB_D+">
-            <Hole name="H114" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="33.090" y="-56.0"/>
+            <Hole name="H115" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="33.090" y="-56.0"/>
           </Set>
           <Set geometry="PADSTACK_50" net="USB_D+">
-            <Hole name="H115" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="36.790" y="-40.450"/>
+            <Hole name="H116" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="36.790" y="-40.450"/>
           </Set>
           <Set geometry="PADSTACK_50" net="USB_D+">
-            <Hole name="H116" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="27.990" y="-74.250"/>
+            <Hole name="H117" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="27.990" y="-74.250"/>
           </Set>
           <Set geometry="PADSTACK_50" net="USB_D+">
-            <Hole name="H117" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="32.290" y="-68.50"/>
+            <Hole name="H118" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="32.290" y="-68.50"/>
           </Set>
           <Set geometry="PADSTACK_50" net="USB_D+">
-            <Hole name="H118" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="29.640" y="-75.90"/>
+            <Hole name="H119" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="29.640" y="-75.90"/>
           </Set>
           <Set geometry="PADSTACK_50" net="USB_D+">
-            <Hole name="H119" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="37.190" y="-43.150"/>
+            <Hole name="H120" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="37.190" y="-43.150"/>
           </Set>
           <Set geometry="PADSTACK_50" net="USB_D-">
-            <Hole name="H120" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="29.440" y="-78.150"/>
+            <Hole name="H121" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="29.440" y="-78.150"/>
           </Set>
           <Set geometry="PADSTACK_50" net="USB_D-">
-            <Hole name="H121" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="30.690" y="-74.70"/>
+            <Hole name="H122" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="30.690" y="-74.70"/>
           </Set>
           <Set geometry="PADSTACK_50" net="USB_D-">
-            <Hole name="H122" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="31.790" y="-55.950"/>
+            <Hole name="H123" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="31.790" y="-55.950"/>
           </Set>
           <Set geometry="PADSTACK_50" net="USB_D-">
-            <Hole name="H123" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="30.590" y="-72.10"/>
+            <Hole name="H124" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="30.590" y="-72.10"/>
           </Set>
           <Set geometry="PADSTACK_50" net="SD_D2">
-            <Hole name="H124" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="24.440" y="-32.70"/>
+            <Hole name="H125" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="24.440" y="-32.70"/>
           </Set>
           <Set geometry="PADSTACK_50" net="SD_CMD">
-            <Hole name="H125" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="23.390" y="-32.0"/>
+            <Hole name="H126" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="23.390" y="-32.0"/>
           </Set>
           <Set geometry="PADSTACK_50" net="SD_CMD">
-            <Hole name="H126" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="23.840" y="-34.70"/>
+            <Hole name="H127" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="23.840" y="-34.70"/>
           </Set>
           <Set geometry="PADSTACK_50" net="SD_CLK">
-            <Hole name="H127" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="20.890" y="-34.50"/>
+            <Hole name="H128" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="20.890" y="-34.50"/>
           </Set>
           <Set geometry="PADSTACK_50" net="SD_D1">
-            <Hole name="H128" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="20.390" y="-33.80"/>
+            <Hole name="H129" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="20.390" y="-33.80"/>
           </Set>
           <Set geometry="PADSTACK_50" net="SD_D1">
-            <Hole name="H129" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="17.290" y="-30.70"/>
+            <Hole name="H130" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="17.290" y="-30.70"/>
           </Set>
           <Set geometry="PADSTACK_50" net="SD_EN">
-            <Hole name="H130" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="25.040" y="-41.950"/>
+            <Hole name="H131" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="25.040" y="-41.950"/>
           </Set>
           <Set geometry="PADSTACK_50" net="BAT_NTC">
-            <Hole name="H131" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="36.990" y="-55.80"/>
+            <Hole name="H132" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="36.990" y="-55.80"/>
           </Set>
           <Set geometry="PADSTACK_50" net="BAT_NTC">
-            <Hole name="H132" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="34.540" y="-38.650"/>
+            <Hole name="H133" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="34.540" y="-38.650"/>
           </Set>
           <Set geometry="PADSTACK_50" net="BAT_NTC">
-            <Hole name="H133" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="37.890" y="-67.250"/>
+            <Hole name="H134" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="37.890" y="-67.250"/>
           </Set>
           <Set geometry="PADSTACK_50" net="BAT_NTC">
-            <Hole name="H134" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="36.490" y="-43.850"/>
+            <Hole name="H135" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="36.490" y="-43.850"/>
           </Set>
           <Set geometry="PADSTACK_50" net="BAT_NTC">
-            <Hole name="H135" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="35.090" y="-34.60"/>
+            <Hole name="H136" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="35.090" y="-34.60"/>
           </Set>
           <Set geometry="PADSTACK_50" net="LED_SPARE_B_A">
-            <Hole name="H136" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="27.490" y="-52.350"/>
+            <Hole name="H137" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="27.490" y="-52.350"/>
           </Set>
           <Set geometry="PADSTACK_50" net="LED_SPARE_B_A">
-            <Hole name="H137" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="27.640" y="-51.20"/>
+            <Hole name="H138" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="27.640" y="-51.20"/>
           </Set>
           <Set geometry="PADSTACK_50" net="I2C_SDA">
-            <Hole name="H138" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="28.840" y="-50.950"/>
+            <Hole name="H139" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="28.840" y="-50.950"/>
           </Set>
           <Set geometry="PADSTACK_50" net="I2C_SDA">
-            <Hole name="H139" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="33.640" y="-27.450"/>
+            <Hole name="H140" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="33.640" y="-27.450"/>
           </Set>
           <Set geometry="PADSTACK_50" net="I2C_SDA">
-            <Hole name="H140" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="16.340" y="-45.250"/>
+            <Hole name="H141" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="16.340" y="-45.250"/>
           </Set>
           <Set geometry="PADSTACK_50" net="I2C_SDA">
-            <Hole name="H141" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="22.590" y="-44.40"/>
+            <Hole name="H142" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="22.590" y="-44.40"/>
           </Set>
           <Set geometry="PADSTACK_50" net="I2C_SDA">
-            <Hole name="H142" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="20.890" y="-44.40"/>
+            <Hole name="H143" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="20.890" y="-44.40"/>
           </Set>
           <Set geometry="PADSTACK_50" net="I2C_SDA">
-            <Hole name="H143" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="27.690" y="-27.90"/>
+            <Hole name="H144" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="27.690" y="-27.90"/>
           </Set>
           <Set geometry="PADSTACK_50" net="I2C_SDA">
-            <Hole name="H144" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="44.090" y="-32.549999"/>
+            <Hole name="H145" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="44.090" y="-32.549999"/>
           </Set>
           <Set geometry="PADSTACK_50" net="I2C_SDA">
-            <Hole name="H145" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="24.040" y="-45.250"/>
+            <Hole name="H146" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="24.040" y="-45.250"/>
           </Set>
           <Set geometry="PADSTACK_50" net="I2C_SDA">
-            <Hole name="H146" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="32.140" y="-27.90"/>
+            <Hole name="H147" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="32.140" y="-27.90"/>
           </Set>
           <Set geometry="PADSTACK_50" net="I2C_SDA">
-            <Hole name="H147" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="20.240" y="-24.60"/>
+            <Hole name="H148" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="20.240" y="-24.60"/>
           </Set>
           <Set geometry="PADSTACK_50" net="GNSS_RF_IN">
-            <Hole name="H148" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="17.650" y="-67.30"/>
+            <Hole name="H149" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="17.650" y="-67.30"/>
           </Set>
           <Set geometry="PADSTACK_50" net="VBAT">
-            <Hole name="H149" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="37.190" y="-62.90"/>
+            <Hole name="H150" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="37.190" y="-62.90"/>
           </Set>
           <Set geometry="PADSTACK_50" net="VBAT">
-            <Hole name="H150" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="40.740" y="-36.30"/>
+            <Hole name="H151" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="40.740" y="-36.30"/>
           </Set>
           <Set geometry="PADSTACK_50" net="VBAT">
-            <Hole name="H151" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="35.440" y="-58.750"/>
+            <Hole name="H152" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="35.440" y="-58.750"/>
           </Set>
           <Set geometry="PADSTACK_50" net="CHG_BTST">
-            <Hole name="H152" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="39.0" y="-30.550"/>
+            <Hole name="H153" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="39.0" y="-30.550"/>
           </Set>
           <Set geometry="PADSTACK_50" net="VSYS">
-            <Hole name="H153" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="43.050" y="-33.20"/>
+            <Hole name="H154" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="43.050" y="-33.20"/>
           </Set>
           <Set geometry="PADSTACK_50" net="VSYS">
-            <Hole name="H154" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="42.949999" y="-28.450"/>
+            <Hole name="H155" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="42.949999" y="-28.450"/>
           </Set>
           <Set geometry="PADSTACK_50" net="VSYS">
-            <Hole name="H155" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="35.690" y="-55.350"/>
+            <Hole name="H156" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="35.690" y="-55.350"/>
           </Set>
           <Set geometry="PADSTACK_50" net="VSYS">
-            <Hole name="H156" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="42.40" y="-33.299999"/>
+            <Hole name="H157" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="42.40" y="-33.299999"/>
           </Set>
           <Set geometry="PADSTACK_50" net="VSYS">
-            <Hole name="H157" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="43.60" y="-28.450"/>
+            <Hole name="H158" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="43.60" y="-28.450"/>
           </Set>
           <Set geometry="PADSTACK_50" net="CHG_INT_N">
-            <Hole name="H158" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="35.640" y="-36.550"/>
+            <Hole name="H159" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="35.640" y="-36.550"/>
           </Set>
           <Set geometry="PADSTACK_50" net="CHG_INT_N">
-            <Hole name="H159" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="39.140" y="-36.550"/>
+            <Hole name="H160" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="39.140" y="-36.550"/>
           </Set>
           <Set geometry="PADSTACK_50" net="CHG_INT_N">
-            <Hole name="H160" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="43.690" y="-33.10"/>
+            <Hole name="H161" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="43.690" y="-33.10"/>
           </Set>
           <Set geometry="PADSTACK_50" net="CHG_INT_N">
-            <Hole name="H161" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="35.790" y="-32.60"/>
+            <Hole name="H162" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="35.790" y="-32.60"/>
           </Set>
           <Set geometry="PADSTACK_50" net="CHG_INT_N">
-            <Hole name="H162" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="33.590" y="-31.80"/>
+            <Hole name="H163" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="33.590" y="-31.80"/>
           </Set>
           <Set geometry="PADSTACK_50" net="CHG_SW">
-            <Hole name="H163" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="40.949999" y="-31.50"/>
+            <Hole name="H164" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="40.949999" y="-31.50"/>
           </Set>
           <Set geometry="PADSTACK_50" net="PWR_BTN_N">
-            <Hole name="H164" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="33.290" y="-44.10"/>
+            <Hole name="H165" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="33.290" y="-44.10"/>
           </Set>
           <Set geometry="PADSTACK_50" net="PWR_BTN_N">
-            <Hole name="H165" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="33.290" y="-45.650"/>
+            <Hole name="H166" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="33.290" y="-45.650"/>
           </Set>
           <Set geometry="PADSTACK_50" net="LED_GPS_G">
-            <Hole name="H166" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="21.890" y="-33.049999"/>
+            <Hole name="H167" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="21.890" y="-33.049999"/>
           </Set>
           <Set geometry="PADSTACK_50" net="LED_GPS_G">
-            <Hole name="H167" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="23.490" y="-51.350"/>
+            <Hole name="H168" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="23.490" y="-51.350"/>
           </Set>
           <Set geometry="PADSTACK_50" net="LED_SPARE_B">
-            <Hole name="H168" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="21.390" y="-45.60"/>
+            <Hole name="H169" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="21.390" y="-45.60"/>
           </Set>
           <Set geometry="PADSTACK_50" net="CC2_SENSE">
-            <Hole name="H169" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="38.340" y="-41.450"/>
+            <Hole name="H170" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="38.340" y="-41.450"/>
           </Set>
           <Set geometry="PADSTACK_50" net="CC2_SENSE">
-            <Hole name="H170" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="37.890" y="-26.950"/>
+            <Hole name="H171" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="37.890" y="-26.950"/>
           </Set>
           <Set geometry="PADSTACK_50" net="LED_PWR_R">
-            <Hole name="H171" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="21.390" y="-34.0"/>
+            <Hole name="H172" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="21.390" y="-34.0"/>
           </Set>
           <Set geometry="PADSTACK_50" net="LED_PWR_R">
-            <Hole name="H172" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="19.490" y="-48.650"/>
+            <Hole name="H173" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="19.490" y="-48.650"/>
           </Set>
           <Set geometry="PADSTACK_50" net="VHOLD">
-            <Hole name="H173" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="37.640" y="-49.10"/>
+            <Hole name="H174" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="37.640" y="-49.10"/>
           </Set>
           <Set geometry="PADSTACK_50" net="VHOLD">
-            <Hole name="H174" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="38.140" y="-50.10"/>
+            <Hole name="H175" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="38.140" y="-50.10"/>
           </Set>
           <Set geometry="PADSTACK_50" net="BB_FB">
-            <Hole name="H175" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="37.190" y="-47.50"/>
+            <Hole name="H176" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="37.190" y="-47.50"/>
           </Set>
           <Set geometry="PADSTACK_50" net="BB_FB">
-            <Hole name="H176" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="36.840" y="-45.40"/>
+            <Hole name="H177" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="36.840" y="-45.40"/>
           </Set>
           <Set geometry="PADSTACK_50" net="GNSS_EN">
-            <Hole name="H177" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="33.090" y="-42.10"/>
+            <Hole name="H178" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="33.090" y="-42.10"/>
           </Set>
           <Set geometry="PADSTACK_50" net="GNSS_EN">
-            <Hole name="H178" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="33.090" y="-32.950"/>
+            <Hole name="H179" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="33.090" y="-32.950"/>
           </Set>
           <Set geometry="PADSTACK_50" net="GNSS_UART_TX">
-            <Hole name="H179" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="30.490" y="-52.40"/>
+            <Hole name="H180" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="30.490" y="-52.40"/>
           </Set>
           <Set geometry="PADSTACK_50" net="GNSS_UART_TX">
-            <Hole name="H180" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="27.790" y="-55.10"/>
+            <Hole name="H181" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="27.790" y="-55.10"/>
           </Set>
           <Set geometry="PADSTACK_50" net="GNSS_PPS">
-            <Hole name="H181" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="36.240" y="-41.80"/>
+            <Hole name="H182" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="36.240" y="-41.80"/>
           </Set>
           <Set geometry="PADSTACK_50" net="GNSS_PPS">
-            <Hole name="H182" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="28.290" y="-49.750"/>
+            <Hole name="H183" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="28.290" y="-49.750"/>
           </Set>
           <Set geometry="PADSTACK_50" net="GNSS_UART_RX">
-            <Hole name="H183" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="35.140" y="-36.0"/>
+            <Hole name="H184" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="35.140" y="-36.0"/>
           </Set>
           <Set geometry="PADSTACK_50" net="GNSS_UART_RX">
-            <Hole name="H184" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="31.040" y="-45.850"/>
+            <Hole name="H185" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="31.040" y="-45.850"/>
           </Set>
           <Set geometry="PADSTACK_50" net="GNSS_RST_N">
-            <Hole name="H185" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="29.040" y="-54.50"/>
+            <Hole name="H186" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="29.040" y="-54.50"/>
           </Set>
           <Set geometry="PADSTACK_50" net="GNSS_RST_N">
-            <Hole name="H186" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="32.590" y="-39.150"/>
+            <Hole name="H187" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="32.590" y="-39.150"/>
           </Set>
           <Set geometry="PADSTACK_50" net="IMU_INT1">
-            <Hole name="H187" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="15.290" y="-33.299999"/>
+            <Hole name="H188" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="15.290" y="-33.299999"/>
           </Set>
           <Set geometry="PADSTACK_50" net="IMU_INT1">
-            <Hole name="H188" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="15.590" y="-36.050"/>
+            <Hole name="H189" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="15.590" y="-36.050"/>
           </Set>
           <Set geometry="PADSTACK_50" net="IMU_SPI_SCK">
-            <Hole name="H189" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="16.690" y="-33.70"/>
+            <Hole name="H190" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="16.690" y="-33.70"/>
           </Set>
           <Set geometry="PADSTACK_50" net="IMU_SPI_SCK">
-            <Hole name="H190" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="20.240" y="-33.0"/>
+            <Hole name="H191" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="20.240" y="-33.0"/>
           </Set>
           <Set geometry="PADSTACK_50" net="IMU_SPI_MOSI">
-            <Hole name="H191" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="15.690" y="-32.299999"/>
+            <Hole name="H192" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="15.690" y="-32.299999"/>
           </Set>
           <Set geometry="PADSTACK_50" net="IMU_SPI_MOSI">
-            <Hole name="H192" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="16.090" y="-35.250"/>
+            <Hole name="H193" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="16.090" y="-35.250"/>
           </Set>
           <Set geometry="PADSTACK_50" net="IMU_INT2">
-            <Hole name="H193" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="20.390" y="-37.50"/>
+            <Hole name="H194" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="20.390" y="-37.50"/>
           </Set>
           <Set geometry="PADSTACK_50" net="IMU_INT2">
-            <Hole name="H194" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="17.190" y="-34.30"/>
-          </Set>
-          <Set geometry="PADSTACK_50" net="ESP_IO0">
-            <Hole name="H195" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="19.40" y="-42.40"/>
+            <Hole name="H195" diameter="0.30" platingStatus="VIA" plusTol="0.0" minusTol="0.0" x="17.190" y="-34.30"/>
           </Set>
           <Set geometry="PADSTACK_7">
             <Hole name="H196" diameter="1.020" platingStatus="NONPLATED" plusTol="0.0" minusTol="0.0" x="25.94150" y="-79.250"/>
@@ -41388,6 +41388,10 @@
               <UserPrimitiveRef id="UCIRCLE_6"/>
             </Pad>
             <Pad padstackDefRef="PADSTACK_50">
+              <Location x="19.40" y="-42.40"/>
+              <UserPrimitiveRef id="UCIRCLE_6"/>
+            </Pad>
+            <Pad padstackDefRef="PADSTACK_50">
               <Location x="38.840" y="-51.60"/>
               <UserPrimitiveRef id="UCIRCLE_6"/>
             </Pad>
@@ -41733,10 +41737,6 @@
             </Pad>
             <Pad padstackDefRef="PADSTACK_50">
               <Location x="17.190" y="-34.30"/>
-              <UserPrimitiveRef id="UCIRCLE_6"/>
-            </Pad>
-            <Pad padstackDefRef="PADSTACK_50">
-              <Location x="19.40" y="-42.40"/>
               <UserPrimitiveRef id="UCIRCLE_6"/>
             </Pad>
           </Set>
@@ -42172,6 +42172,10 @@
               <UserPrimitiveRef id="UCIRCLE_6"/>
             </Pad>
             <Pad padstackDefRef="PADSTACK_50">
+              <Location x="19.40" y="-42.40"/>
+              <UserPrimitiveRef id="UCIRCLE_6"/>
+            </Pad>
+            <Pad padstackDefRef="PADSTACK_50">
               <Location x="38.840" y="-51.60"/>
               <UserPrimitiveRef id="UCIRCLE_6"/>
             </Pad>
@@ -42519,17 +42523,19 @@
               <Location x="17.190" y="-34.30"/>
               <UserPrimitiveRef id="UCIRCLE_6"/>
             </Pad>
-            <Pad padstackDefRef="PADSTACK_50">
-              <Location x="19.40" y="-42.40"/>
-              <UserPrimitiveRef id="UCIRCLE_6"/>
-            </Pad>
           </Set>
         </LayerFeature>
       </Step>
     </CadData>
   </Ecad>
   <Avl name="Primary_Vendor_List">
-    <AvlHeader title="BOM" source="KiCad" author="OWNER" datetime="2026-12-30T11:21:12" version="1"/>
+    <AvlHeader title="BOM" source="KiCad" author="OWNER" datetime="2026-12-30T13:06:59" version="1"/>
+    <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_10k 1% 100mW">
+      <AvlVmpn qualified="false" chosen="false">
+        <AvlMpn name="0603WAF1002T5E"/>
+        <AvlVendor enterpriseRef="VENDOR_0"/>
+      </AvlVmpn>
+    </AvlItem>
     <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_47k 1% 100mW">
       <AvlVmpn qualified="false" chosen="false">
         <AvlMpn name="0603WAF4702T5E"/>
@@ -42570,20 +42576,14 @@
     <AvlItem OEMDesignNumber="EPTS_RevC_TestPad_D1.2mm_IO0"/>
     <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_4.7uF 16V X5R">
       <AvlVmpn qualified="false" chosen="false">
-        <AvlMpn name="CL10A475KO8NNNC"/>
-        <AvlVendor enterpriseRef="VENDOR_3"/>
+        <AvlMpn name="C1608X5R1C475K080AE"/>
+        <AvlVendor enterpriseRef="VENDOR_1"/>
       </AvlVmpn>
     </AvlItem>
     <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_1uF 50V X5R">
       <AvlVmpn qualified="false" chosen="false">
         <AvlMpn name="CL10A105KB8NNNC"/>
         <AvlVendor enterpriseRef="VENDOR_3"/>
-      </AvlVmpn>
-    </AvlItem>
-    <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_10k 1% 100mW">
-      <AvlVmpn qualified="false" chosen="false">
-        <AvlMpn name="0603WAF1002T5E"/>
-        <AvlVendor enterpriseRef="VENDOR_0"/>
       </AvlVmpn>
     </AvlItem>
     <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_5.6k 1% 100mW">
