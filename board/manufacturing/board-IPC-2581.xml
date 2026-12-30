@@ -719,25 +719,26 @@
   <LogisticHeader>
     <Role id="Owner" roleFunction="SENDER"/>
     <Enterprise id="UNKNOWN" code="NONE"/>
-    <Enterprise id="VENDOR_0" name="Everlight Elec" code="NONE"/>
-    <Enterprise id="VENDOR_1" name="UNI-ROYAL" code="NONE"/>
+    <Enterprise id="VENDOR_0" name="UNI-ROYAL" code="NONE"/>
+    <Enterprise id="VENDOR_1" name="TDK" code="NONE"/>
     <Enterprise id="VENDOR_2" name="Panasonic" code="NONE"/>
     <Enterprise id="VENDOR_3" name="Samsung Electro-Mechanics" code="NONE"/>
     <Enterprise id="VENDOR_4" name="GCT" code="NONE"/>
     <Enterprise id="VENDOR_5" name="Molex" code="NONE"/>
-    <Enterprise id="VENDOR_6" name="Hubei KENTO Elec" code="NONE"/>
-    <Enterprise id="VENDOR_7" name="STMicroelectronics" code="NONE"/>
-    <Enterprise id="VENDOR_8" name="MDD / Vishay" code="NONE"/>
-    <Enterprise id="VENDOR_9" name="Taoglas" code="NONE"/>
-    <Enterprise id="VENDOR_10" name="Texas Instruments" code="NONE"/>
-    <Enterprise id="VENDOR_11" name="u-blox" code="NONE"/>
-    <Enterprise id="VENDOR_12" name="Espressif Systems" code="NONE"/>
-    <Enterprise id="VENDOR_13" name="Murata Electronics" code="NONE"/>
-    <Enterprise id="VENDOR_14" name="Analog Devices / Maxim" code="NONE"/>
-    <Enterprise id="VENDOR_15" name="Bosch Sensortec" code="NONE"/>
+    <Enterprise id="VENDOR_6" name="Everlight Elec" code="NONE"/>
+    <Enterprise id="VENDOR_7" name="Hubei KENTO Elec" code="NONE"/>
+    <Enterprise id="VENDOR_8" name="STMicroelectronics" code="NONE"/>
+    <Enterprise id="VENDOR_9" name="Texas Instruments" code="NONE"/>
+    <Enterprise id="VENDOR_10" name="Murata Electronics" code="NONE"/>
+    <Enterprise id="VENDOR_11" name="MDD / Vishay" code="NONE"/>
+    <Enterprise id="VENDOR_12" name="Taoglas" code="NONE"/>
+    <Enterprise id="VENDOR_13" name="u-blox" code="NONE"/>
+    <Enterprise id="VENDOR_14" name="Espressif Systems" code="NONE"/>
+    <Enterprise id="VENDOR_15" name="Analog Devices / Maxim" code="NONE"/>
+    <Enterprise id="VENDOR_16" name="Bosch Sensortec" code="NONE"/>
     <Person name="UNKNOWN" enterpriseRef="UNKNOWN" roleRef="Owner"/>
   </LogisticHeader>
-  <HistoryRecord number="1" origination="2026-12-30T10:12:09" software="KiCad EDA" lastChange="2026-12-30T10:12:09">
+  <HistoryRecord number="1" origination="2026-12-30T11:21:12" software="KiCad EDA" lastChange="2026-12-30T11:21:12">
     <FileRevision fileRevisionId="1" comment="NO COMMENT" label="NO LABEL">
       <SoftwarePackage name="KiCad" revision="10.0.9" vendor="KiCad EDA">
         <Certification certificationStatus="SELFTEST"/>
@@ -760,6 +761,8 @@
       <RefDes name="C37" packageRef="C_0603_1608Metric" populate="true" layerRef="F.Cu"/>
       <Characteristics category="ELECTRICAL">
         <Textual definitionSource="KICAD" textualCharacteristicName="KiLib_Generator" textualCharacteristicValue="SMD_2terminal_chip_molded"/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue="CL10A106KP8NNNC"/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="Manufacturer" textualCharacteristicValue="Samsung Electro-Mechanics"/>
         <Textual definitionSource="KICAD" textualCharacteristicName="Value" textualCharacteristicValue="10uF (U11)"/>
       </Characteristics>
     </BomItem>
@@ -767,6 +770,8 @@
       <RefDes name="C38" packageRef="C_0603_1608Metric" populate="true" layerRef="F.Cu"/>
       <Characteristics category="ELECTRICAL">
         <Textual definitionSource="KICAD" textualCharacteristicName="KiLib_Generator" textualCharacteristicValue="SMD_2terminal_chip_molded"/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue="CL10A106KP8NNNC"/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="Manufacturer" textualCharacteristicValue="Samsung Electro-Mechanics"/>
         <Textual definitionSource="KICAD" textualCharacteristicName="Value" textualCharacteristicValue="10uF (U12)"/>
       </Characteristics>
     </BomItem>
@@ -774,6 +779,8 @@
       <RefDes name="C36" packageRef="C_0603_1608Metric" populate="true" layerRef="F.Cu"/>
       <Characteristics category="ELECTRICAL">
         <Textual definitionSource="KICAD" textualCharacteristicName="KiLib_Generator" textualCharacteristicValue="SMD_2terminal_chip_molded"/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue="C1608X7R1H224K080AE"/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="Manufacturer" textualCharacteristicValue="TDK"/>
         <Textual definitionSource="KICAD" textualCharacteristicName="Value" textualCharacteristicValue="220nF (LIS2MDL C1)"/>
       </Characteristics>
     </BomItem>
@@ -781,6 +788,8 @@
       <RefDes name="C39" packageRef="C_0805_2012Metric" populate="true" layerRef="F.Cu"/>
       <Characteristics category="ELECTRICAL">
         <Textual definitionSource="KICAD" textualCharacteristicName="KiLib_Generator" textualCharacteristicValue="SMD_2terminal_chip_molded"/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue="CL21A106KAYNNNE"/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="Manufacturer" textualCharacteristicValue="Samsung Electro-Mechanics"/>
         <Textual definitionSource="KICAD" textualCharacteristicName="Value" textualCharacteristicValue="10uF 25V X5R"/>
       </Characteristics>
     </BomItem>
@@ -849,7 +858,7 @@
       <RefDes name="LED2" packageRef="LED_0603_1608Metric" populate="true" layerRef="F.Cu"/>
       <Characteristics category="ELECTRICAL">
         <Textual definitionSource="KICAD" textualCharacteristicName="LCSC" textualCharacteristicValue="C72043"/>
-        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue="19-217/GHC-YR1S2/3T"/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue="19-217/G7C-AM1N2B/3T"/>
         <Textual definitionSource="KICAD" textualCharacteristicName="Manufacturer" textualCharacteristicValue="Everlight Elec"/>
         <Textual definitionSource="KICAD" textualCharacteristicName="Value" textualCharacteristicValue="Green LED 0603 (GPS Lock Status)"/>
       </Characteristics>
@@ -903,6 +912,8 @@
     <BomItem OEMDesignNumberRef="EPTS_RevC_WQFN-HR-18_RYK0018A_2.5x3mm_BQ25628RYKR" quantity="1" pinCount="22" category="ELECTRICAL">
       <RefDes name="U1" packageRef="WQFN-HR-18_RYK0018A_2.5x3mm" populate="true" layerRef="F.Cu"/>
       <Characteristics category="ELECTRICAL">
+        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue="BQ25628RYKR"/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="Manufacturer" textualCharacteristicValue="Texas Instruments"/>
         <Textual definitionSource="KICAD" textualCharacteristicName="Value" textualCharacteristicValue="BQ25628RYKR"/>
       </Characteristics>
     </BomItem>
@@ -950,8 +961,8 @@
       <RefDes name="C4" packageRef="SMD_0603_1608Metric" populate="true" layerRef="B.Cu"/>
       <Characteristics category="ELECTRICAL">
         <Textual definitionSource="KICAD" textualCharacteristicName="LCSC" textualCharacteristicValue=""/>
-        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue=""/>
-        <Textual definitionSource="KICAD" textualCharacteristicName="Manufacturer" textualCharacteristicValue=""/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue="C1608X7R1H104K080AE"/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="Manufacturer" textualCharacteristicValue="TDK"/>
         <Textual definitionSource="KICAD" textualCharacteristicName="Value" textualCharacteristicValue="100nF 50V X7R"/>
       </Characteristics>
     </BomItem>
@@ -980,8 +991,8 @@
       <RefDes name="C27" packageRef="SMD_0603_1608Metric" populate="true" layerRef="B.Cu"/>
       <Characteristics category="ELECTRICAL">
         <Textual definitionSource="KICAD" textualCharacteristicName="LCSC" textualCharacteristicValue=""/>
-        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue=""/>
-        <Textual definitionSource="KICAD" textualCharacteristicName="Manufacturer" textualCharacteristicValue=""/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue="CL10A106KP8NNNC"/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="Manufacturer" textualCharacteristicValue="Samsung Electro-Mechanics"/>
         <Textual definitionSource="KICAD" textualCharacteristicName="Value" textualCharacteristicValue="10uF 10V X5R"/>
       </Characteristics>
     </BomItem>
@@ -1011,8 +1022,8 @@
       <RefDes name="R27" packageRef="SMD_0603_1608Metric" populate="true" layerRef="F.Cu"/>
       <Characteristics category="ELECTRICAL">
         <Textual definitionSource="KICAD" textualCharacteristicName="LCSC" textualCharacteristicValue=""/>
-        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue=""/>
-        <Textual definitionSource="KICAD" textualCharacteristicName="Manufacturer" textualCharacteristicValue=""/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue="0603WAF3012T5E"/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="Manufacturer" textualCharacteristicValue="UNI-ROYAL"/>
         <Textual definitionSource="KICAD" textualCharacteristicName="Value" textualCharacteristicValue="30.1k 1% 100mW"/>
       </Characteristics>
     </BomItem>
@@ -1058,7 +1069,7 @@
       <RefDes name="R5" packageRef="SMD_0603_1608Metric" populate="true" layerRef="F.Cu"/>
       <Characteristics category="ELECTRICAL">
         <Textual definitionSource="KICAD" textualCharacteristicName="LCSC" textualCharacteristicValue="C25803"/>
-        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue="0603WAF1003T5E"/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue="0603WAF4702T5E"/>
         <Textual definitionSource="KICAD" textualCharacteristicName="Manufacturer" textualCharacteristicValue="UNI-ROYAL"/>
         <Textual definitionSource="KICAD" textualCharacteristicName="Value" textualCharacteristicValue="47k 1% 100mW"/>
       </Characteristics>
@@ -1067,8 +1078,8 @@
       <RefDes name="C42" packageRef="SMD_0603_1608Metric" populate="true" layerRef="B.Cu"/>
       <Characteristics category="ELECTRICAL">
         <Textual definitionSource="KICAD" textualCharacteristicName="LCSC" textualCharacteristicValue=""/>
-        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue=""/>
-        <Textual definitionSource="KICAD" textualCharacteristicName="Manufacturer" textualCharacteristicValue=""/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue="C1608X7R1H473K080AE"/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="Manufacturer" textualCharacteristicValue="TDK"/>
         <Textual definitionSource="KICAD" textualCharacteristicName="Value" textualCharacteristicValue="47nF 50V X7R"/>
       </Characteristics>
     </BomItem>
@@ -1086,8 +1097,8 @@
       <RefDes name="R26" packageRef="SMD_0603_1608Metric" populate="true" layerRef="F.Cu"/>
       <Characteristics category="ELECTRICAL">
         <Textual definitionSource="KICAD" textualCharacteristicName="LCSC" textualCharacteristicValue=""/>
-        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue=""/>
-        <Textual definitionSource="KICAD" textualCharacteristicName="Manufacturer" textualCharacteristicValue=""/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue="0603WAF5231T5E"/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="Manufacturer" textualCharacteristicValue="UNI-ROYAL"/>
         <Textual definitionSource="KICAD" textualCharacteristicName="Value" textualCharacteristicValue="5.23k 1% 100mW"/>
       </Characteristics>
     </BomItem>
@@ -1095,8 +1106,8 @@
       <RefDes name="R25" packageRef="SMD_0603_1608Metric" populate="true" layerRef="F.Cu"/>
       <Characteristics category="ELECTRICAL">
         <Textual definitionSource="KICAD" textualCharacteristicName="LCSC" textualCharacteristicValue=""/>
-        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue=""/>
-        <Textual definitionSource="KICAD" textualCharacteristicName="Manufacturer" textualCharacteristicValue=""/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue="0603WAF5601T5E"/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="Manufacturer" textualCharacteristicValue="UNI-ROYAL"/>
         <Textual definitionSource="KICAD" textualCharacteristicName="Value" textualCharacteristicValue="5.6k 1% 100mW"/>
       </Characteristics>
     </BomItem>
@@ -1173,12 +1184,16 @@
       <RefDes name="L2" packageRef="L_1008_2520Metric" populate="true" layerRef="F.Cu"/>
       <Characteristics category="ELECTRICAL">
         <Textual definitionSource="KICAD" textualCharacteristicName="KiLib_Generator" textualCharacteristicValue="SMD_2terminal_chip_molded"/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue="DFE252012F-1R0M=P2"/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="Manufacturer" textualCharacteristicValue="Murata Electronics"/>
         <Textual definitionSource="KICAD" textualCharacteristicName="Value" textualCharacteristicValue="1uH 3.3A 2520"/>
       </Characteristics>
     </BomItem>
     <BomItem OEMDesignNumberRef="Package_LGA_LGA-12_2x2mm_P0.5mm_LIS2MDLTR (3-Axis Magnetometer)" quantity="1" pinCount="12" category="ELECTRICAL">
       <RefDes name="U11" packageRef="LGA-12_2x2mm_P0.5mm" populate="true" layerRef="F.Cu"/>
       <Characteristics category="ELECTRICAL">
+        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue="LIS2MDLTR"/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="Manufacturer" textualCharacteristicValue="STMicroelectronics"/>
         <Textual definitionSource="KICAD" textualCharacteristicName="Value" textualCharacteristicValue="LIS2MDLTR (3-Axis Magnetometer)"/>
       </Characteristics>
     </BomItem>
@@ -1186,6 +1201,8 @@
       <RefDes name="U12" packageRef="LGA-16_3x3mm_P0.5mm_LayoutBorder3x5y" populate="true" layerRef="F.Cu"/>
       <Characteristics category="ELECTRICAL">
         <Textual definitionSource="KICAD" textualCharacteristicName="KiLib_Generator" textualCharacteristicValue="package/no_lead"/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="MPN" textualCharacteristicValue="H3LIS331DLTR"/>
+        <Textual definitionSource="KICAD" textualCharacteristicName="Manufacturer" textualCharacteristicValue="STMicroelectronics"/>
         <Textual definitionSource="KICAD" textualCharacteristicName="Value" textualCharacteristicValue="H3LIS331DLTR (High-G 3-Axis Accelerometer)"/>
       </Characteristics>
     </BomItem>
@@ -5160,17 +5177,6 @@
             </Pad>
           </Set>
           <Set net="3V3">
-            <Pad padstackDefRef="PADSTACK_3">
-              <Location x="31.64650" y="-29.00170"/>
-              <StandardPrimitiveRef id="ROUNDRECT_5"/>
-              <PinRef componentRef="R12" pin="P1"/>
-            </Pad>
-            <Pad padstackDefRef="PADSTACK_3">
-              <Xform rotation="270.0"/>
-              <Location x="25.30" y="-26.0750"/>
-              <StandardPrimitiveRef id="ROUNDRECT_5"/>
-              <PinRef componentRef="R24" pin="P1"/>
-            </Pad>
             <Pad padstackDefRef="PADSTACK_1">
               <Location x="19.2750" y="-27.50"/>
               <StandardPrimitiveRef id="ROUNDRECT_1"/>
@@ -5287,6 +5293,17 @@
               <Location x="31.64650" y="-30.91170"/>
               <StandardPrimitiveRef id="ROUNDRECT_5"/>
               <PinRef componentRef="R11" pin="P1"/>
+            </Pad>
+            <Pad padstackDefRef="PADSTACK_3">
+              <Location x="31.64650" y="-29.00170"/>
+              <StandardPrimitiveRef id="ROUNDRECT_5"/>
+              <PinRef componentRef="R12" pin="P1"/>
+            </Pad>
+            <Pad padstackDefRef="PADSTACK_3">
+              <Xform rotation="270.0"/>
+              <Location x="25.30" y="-26.0750"/>
+              <StandardPrimitiveRef id="ROUNDRECT_5"/>
+              <PinRef componentRef="R24" pin="P1"/>
             </Pad>
           </Set>
           <Set net="BAT_NTC" padUsage="VIA">
@@ -5723,11 +5740,6 @@
                 </Line>
               </UserSpecial>
             </Features>
-            <Pad padstackDefRef="PADSTACK_1">
-              <Location x="38.9750" y="-28.40"/>
-              <StandardPrimitiveRef id="ROUNDRECT_1"/>
-              <PinRef componentRef="C40" pin="P1"/>
-            </Pad>
             <Pad padstackDefRef="PADSTACK_17">
               <Location x="40.124999" y="-28.750"/>
               <StandardPrimitiveRef id="ROUNDRECT_31"/>
@@ -5737,6 +5749,11 @@
               <Location x="40.6750" y="-30.550"/>
               <StandardPrimitiveRef id="ROUNDRECT_45"/>
               <PinRef componentRef="U1" pin="17"/>
+            </Pad>
+            <Pad padstackDefRef="PADSTACK_1">
+              <Location x="38.9750" y="-28.40"/>
+              <StandardPrimitiveRef id="ROUNDRECT_1"/>
+              <PinRef componentRef="C40" pin="P1"/>
             </Pad>
           </Set>
           <Set net="CHG_REGN">
@@ -6410,17 +6427,6 @@
           </Set>
           <Set net="GND_2">
             <Pad padstackDefRef="PADSTACK_1">
-              <Location x="37.4250" y="-28.40"/>
-              <StandardPrimitiveRef id="ROUNDRECT_1"/>
-              <PinRef componentRef="C40" pin="P2"/>
-            </Pad>
-            <Pad padstackDefRef="PADSTACK_2">
-              <Xform rotation="90.0"/>
-              <Location x="23.20" y="-48.950"/>
-              <StandardPrimitiveRef id="ROUNDRECT_3"/>
-              <PinRef componentRef="LED2" pin="K"/>
-            </Pad>
-            <Pad padstackDefRef="PADSTACK_1">
               <Location x="17.7250" y="-27.50"/>
               <StandardPrimitiveRef id="ROUNDRECT_1"/>
               <PinRef componentRef="C15" pin="P2"/>
@@ -6740,6 +6746,17 @@
               <Location x="34.4250" y="-28.150"/>
               <StandardPrimitiveRef id="ROUNDRECT_1"/>
               <PinRef componentRef="C47" pin="P2"/>
+            </Pad>
+            <Pad padstackDefRef="PADSTACK_1">
+              <Location x="37.4250" y="-28.40"/>
+              <StandardPrimitiveRef id="ROUNDRECT_1"/>
+              <PinRef componentRef="C40" pin="P2"/>
+            </Pad>
+            <Pad padstackDefRef="PADSTACK_2">
+              <Xform rotation="90.0"/>
+              <Location x="23.20" y="-48.950"/>
+              <StandardPrimitiveRef id="ROUNDRECT_3"/>
+              <PinRef componentRef="LED2" pin="K"/>
             </Pad>
           </Set>
           <Set net="GNSS_ANT_FEED">
@@ -7231,15 +7248,15 @@
               </UserSpecial>
             </Features>
             <Pad padstackDefRef="PADSTACK_2">
+              <Location x="22.40" y="-53.0"/>
+              <StandardPrimitiveRef id="ROUNDRECT_3"/>
+              <PinRef componentRef="R19" pin="P1"/>
+            </Pad>
+            <Pad padstackDefRef="PADSTACK_2">
               <Xform rotation="90.0"/>
               <Location x="23.20" y="-50.550"/>
               <StandardPrimitiveRef id="ROUNDRECT_3"/>
               <PinRef componentRef="LED2" pin="A"/>
-            </Pad>
-            <Pad padstackDefRef="PADSTACK_2">
-              <Location x="22.40" y="-53.0"/>
-              <StandardPrimitiveRef id="ROUNDRECT_3"/>
-              <PinRef componentRef="R19" pin="P1"/>
             </Pad>
           </Set>
           <Set net="LED_PWR_R" padUsage="VIA">
@@ -7642,17 +7659,17 @@
             </Pad>
           </Set>
           <Set net="SD_D3">
-            <Pad padstackDefRef="PADSTACK_3">
-              <Xform rotation="270.0"/>
-              <Location x="25.30" y="-27.7250"/>
-              <StandardPrimitiveRef id="ROUNDRECT_5"/>
-              <PinRef componentRef="R24" pin="P2"/>
-            </Pad>
             <Pad padstackDefRef="PADSTACK_11">
               <Xform rotation="90.0"/>
               <Location x="18.150" y="-37.6050"/>
               <StandardPrimitiveRef id="RECT_19"/>
               <PinRef componentRef="J3" pin="2"/>
+            </Pad>
+            <Pad padstackDefRef="PADSTACK_3">
+              <Xform rotation="270.0"/>
+              <Location x="25.30" y="-27.7250"/>
+              <StandardPrimitiveRef id="ROUNDRECT_5"/>
+              <PinRef componentRef="R24" pin="P2"/>
             </Pad>
           </Set>
           <Set net="SD_EN" padUsage="VIA">
@@ -8266,17 +8283,6 @@
             </Pad>
           </Set>
           <Set>
-            <Pad padstackDefRef="PADSTACK_3">
-              <Location x="31.64650" y="-29.00170"/>
-              <StandardPrimitiveRef id="ROUNDRECT_6"/>
-              <PinRef componentRef="R12" pin="P1"/>
-            </Pad>
-            <Pad padstackDefRef="PADSTACK_3">
-              <Xform rotation="270.0"/>
-              <Location x="25.30" y="-26.0750"/>
-              <StandardPrimitiveRef id="ROUNDRECT_6"/>
-              <PinRef componentRef="R24" pin="P1"/>
-            </Pad>
             <Pad padstackDefRef="PADSTACK_1">
               <Location x="19.2750" y="-27.50"/>
               <StandardPrimitiveRef id="ROUNDRECT_2"/>
@@ -8394,6 +8400,17 @@
               <StandardPrimitiveRef id="ROUNDRECT_6"/>
               <PinRef componentRef="R11" pin="P1"/>
             </Pad>
+            <Pad padstackDefRef="PADSTACK_3">
+              <Location x="31.64650" y="-29.00170"/>
+              <StandardPrimitiveRef id="ROUNDRECT_6"/>
+              <PinRef componentRef="R12" pin="P1"/>
+            </Pad>
+            <Pad padstackDefRef="PADSTACK_3">
+              <Xform rotation="270.0"/>
+              <Location x="25.30" y="-26.0750"/>
+              <StandardPrimitiveRef id="ROUNDRECT_6"/>
+              <PinRef componentRef="R24" pin="P1"/>
+            </Pad>
           </Set>
           <Set>
             <Pad padstackDefRef="PADSTACK_3">
@@ -8501,11 +8518,6 @@
             </Pad>
           </Set>
           <Set>
-            <Pad padstackDefRef="PADSTACK_1">
-              <Location x="38.9750" y="-28.40"/>
-              <StandardPrimitiveRef id="ROUNDRECT_2"/>
-              <PinRef componentRef="C40" pin="P1"/>
-            </Pad>
             <Pad padstackDefRef="PADSTACK_17">
               <Location x="40.124999" y="-28.750"/>
               <StandardPrimitiveRef id="ROUNDRECT_32"/>
@@ -8515,6 +8527,11 @@
               <Location x="40.6750" y="-30.550"/>
               <StandardPrimitiveRef id="ROUNDRECT_46"/>
               <PinRef componentRef="U1" pin="17"/>
+            </Pad>
+            <Pad padstackDefRef="PADSTACK_1">
+              <Location x="38.9750" y="-28.40"/>
+              <StandardPrimitiveRef id="ROUNDRECT_2"/>
+              <PinRef componentRef="C40" pin="P1"/>
             </Pad>
           </Set>
           <Set>
@@ -8574,17 +8591,6 @@
             </Pad>
           </Set>
           <Set>
-            <Pad padstackDefRef="PADSTACK_1">
-              <Location x="37.4250" y="-28.40"/>
-              <StandardPrimitiveRef id="ROUNDRECT_2"/>
-              <PinRef componentRef="C40" pin="P2"/>
-            </Pad>
-            <Pad padstackDefRef="PADSTACK_2">
-              <Xform rotation="90.0"/>
-              <Location x="23.20" y="-48.950"/>
-              <StandardPrimitiveRef id="ROUNDRECT_4"/>
-              <PinRef componentRef="LED2" pin="K"/>
-            </Pad>
             <Pad padstackDefRef="PADSTACK_1">
               <Location x="17.7250" y="-27.50"/>
               <StandardPrimitiveRef id="ROUNDRECT_2"/>
@@ -8906,6 +8912,17 @@
               <StandardPrimitiveRef id="ROUNDRECT_2"/>
               <PinRef componentRef="C47" pin="P2"/>
             </Pad>
+            <Pad padstackDefRef="PADSTACK_1">
+              <Location x="37.4250" y="-28.40"/>
+              <StandardPrimitiveRef id="ROUNDRECT_2"/>
+              <PinRef componentRef="C40" pin="P2"/>
+            </Pad>
+            <Pad padstackDefRef="PADSTACK_2">
+              <Xform rotation="90.0"/>
+              <Location x="23.20" y="-48.950"/>
+              <StandardPrimitiveRef id="ROUNDRECT_4"/>
+              <PinRef componentRef="LED2" pin="K"/>
+            </Pad>
           </Set>
           <Set>
             <Pad padstackDefRef="PADSTACK_1">
@@ -8994,15 +9011,15 @@
           </Set>
           <Set>
             <Pad padstackDefRef="PADSTACK_2">
+              <Location x="22.40" y="-53.0"/>
+              <StandardPrimitiveRef id="ROUNDRECT_4"/>
+              <PinRef componentRef="R19" pin="P1"/>
+            </Pad>
+            <Pad padstackDefRef="PADSTACK_2">
               <Xform rotation="90.0"/>
               <Location x="23.20" y="-50.550"/>
               <StandardPrimitiveRef id="ROUNDRECT_4"/>
               <PinRef componentRef="LED2" pin="A"/>
-            </Pad>
-            <Pad padstackDefRef="PADSTACK_2">
-              <Location x="22.40" y="-53.0"/>
-              <StandardPrimitiveRef id="ROUNDRECT_4"/>
-              <PinRef componentRef="R19" pin="P1"/>
             </Pad>
           </Set>
           <Set>
@@ -9135,17 +9152,17 @@
             </Pad>
           </Set>
           <Set>
-            <Pad padstackDefRef="PADSTACK_3">
-              <Xform rotation="270.0"/>
-              <Location x="25.30" y="-27.7250"/>
-              <StandardPrimitiveRef id="ROUNDRECT_6"/>
-              <PinRef componentRef="R24" pin="P2"/>
-            </Pad>
             <Pad padstackDefRef="PADSTACK_11">
               <Xform rotation="90.0"/>
               <Location x="18.150" y="-37.6050"/>
               <StandardPrimitiveRef id="RECT_20"/>
               <PinRef componentRef="J3" pin="2"/>
+            </Pad>
+            <Pad padstackDefRef="PADSTACK_3">
+              <Xform rotation="270.0"/>
+              <Location x="25.30" y="-27.7250"/>
+              <StandardPrimitiveRef id="ROUNDRECT_6"/>
+              <PinRef componentRef="R24" pin="P2"/>
             </Pad>
           </Set>
           <Set>
@@ -20876,218 +20893,6 @@
               </UserSpecial>
             </Features>
           </Set>
-          <Set geometryUsage="TEXT" componentRef="C40">
-            <NonstandardAttribute name="TEXT" value="C40" type="STRING"/>
-            <Features>
-              <Location x="0.0" y="0.0"/>
-              <UserSpecial>
-                <Polyline>
-                  <PolyBegin x="36.285714" y="-25.334064"/>
-                  <PolyStepSegment x="36.247618" y="-25.372160"/>
-                  <PolyStepSegment x="36.133333" y="-25.410255"/>
-                  <PolyStepSegment x="36.057142" y="-25.410255"/>
-                  <PolyStepSegment x="35.942856" y="-25.372160"/>
-                  <PolyStepSegment x="35.866666" y="-25.295969"/>
-                  <PolyStepSegment x="35.828571" y="-25.219779"/>
-                  <PolyStepSegment x="35.790475" y="-25.067398"/>
-                  <PolyStepSegment x="35.790475" y="-24.953112"/>
-                  <PolyStepSegment x="35.828571" y="-24.800731"/>
-                  <PolyStepSegment x="35.866666" y="-24.724540"/>
-                  <PolyStepSegment x="35.942856" y="-24.648350"/>
-                  <PolyStepSegment x="36.057142" y="-24.610255"/>
-                  <PolyStepSegment x="36.133333" y="-24.610255"/>
-                  <PolyStepSegment x="36.247618" y="-24.648350"/>
-                  <PolyStepSegment x="36.285714" y="-24.686445"/>
-                  <LineDescRef id="LINE_9"/>
-                </Polyline>
-                <Line startX="36.971428" startY="-24.876921" endX="36.971428" endY="-25.410255">
-                  <LineDescRef id="LINE_9"/>
-                </Line>
-                <Polyline>
-                  <PolyBegin x="36.780952" y="-24.572160"/>
-                  <PolyStepSegment x="36.590475" y="-25.143588"/>
-                  <PolyStepSegment x="37.085714" y="-25.143588"/>
-                  <LineDescRef id="LINE_9"/>
-                </Polyline>
-                <Polyline>
-                  <PolyBegin x="37.542857" y="-24.610255"/>
-                  <PolyStepSegment x="37.619047" y="-24.610255"/>
-                  <PolyStepSegment x="37.695238" y="-24.648350"/>
-                  <PolyStepSegment x="37.733333" y="-24.686445"/>
-                  <PolyStepSegment x="37.771428" y="-24.762636"/>
-                  <PolyStepSegment x="37.809523" y="-24.915017"/>
-                  <PolyStepSegment x="37.809523" y="-25.105493"/>
-                  <PolyStepSegment x="37.771428" y="-25.257874"/>
-                  <PolyStepSegment x="37.733333" y="-25.334064"/>
-                  <PolyStepSegment x="37.695238" y="-25.372160"/>
-                  <PolyStepSegment x="37.619047" y="-25.410255"/>
-                  <PolyStepSegment x="37.542857" y="-25.410255"/>
-                  <PolyStepSegment x="37.466666" y="-25.372160"/>
-                  <PolyStepSegment x="37.428571" y="-25.334064"/>
-                  <PolyStepSegment x="37.390476" y="-25.257874"/>
-                  <PolyStepSegment x="37.352380" y="-25.105493"/>
-                  <PolyStepSegment x="37.352380" y="-24.915017"/>
-                  <PolyStepSegment x="37.390476" y="-24.762636"/>
-                  <PolyStepSegment x="37.428571" y="-24.686445"/>
-                  <PolyStepSegment x="37.466666" y="-24.648350"/>
-                  <PolyStepSegment x="37.542857" y="-24.610255"/>
-                  <LineDescRef id="LINE_9"/>
-                </Polyline>
-              </UserSpecial>
-            </Features>
-          </Set>
-          <Set geometryUsage="TEXT" componentRef="LED2">
-            <NonstandardAttribute name="TEXT" value="LED2" type="STRING"/>
-            <Features>
-              <Location x="0.0" y="0.0"/>
-              <UserSpecial>
-                <Polyline>
-                  <PolyBegin x="24.504761" y="-52.092455"/>
-                  <PolyStepSegment x="24.123809" y="-52.092455"/>
-                  <PolyStepSegment x="24.123809" y="-51.292455"/>
-                  <LineDescRef id="LINE_9"/>
-                </Polyline>
-                <Line startX="24.771428" startY="-51.673407" endX="25.038094" endY="-51.673407">
-                  <LineDescRef id="LINE_9"/>
-                </Line>
-                <Polyline>
-                  <PolyBegin x="25.152380" y="-52.092455"/>
-                  <PolyStepSegment x="24.771428" y="-52.092455"/>
-                  <PolyStepSegment x="24.771428" y="-51.292455"/>
-                  <PolyStepSegment x="25.152380" y="-51.292455"/>
-                  <LineDescRef id="LINE_9"/>
-                </Polyline>
-                <Polyline>
-                  <PolyBegin x="25.495238" y="-52.092455"/>
-                  <PolyStepSegment x="25.495238" y="-51.292455"/>
-                  <PolyStepSegment x="25.685714" y="-51.292455"/>
-                  <PolyStepSegment x="25.80" y="-51.330550"/>
-                  <PolyStepSegment x="25.876190" y="-51.406740"/>
-                  <PolyStepSegment x="25.914285" y="-51.482931"/>
-                  <PolyStepSegment x="25.952381" y="-51.635312"/>
-                  <PolyStepSegment x="25.952381" y="-51.749598"/>
-                  <PolyStepSegment x="25.914285" y="-51.901979"/>
-                  <PolyStepSegment x="25.876190" y="-51.978169"/>
-                  <PolyStepSegment x="25.80" y="-52.054360"/>
-                  <PolyStepSegment x="25.685714" y="-52.092455"/>
-                  <PolyStepSegment x="25.495238" y="-52.092455"/>
-                  <LineDescRef id="LINE_9"/>
-                </Polyline>
-                <Polyline>
-                  <PolyBegin x="26.257142" y="-51.368645"/>
-                  <PolyStepSegment x="26.295238" y="-51.330550"/>
-                  <PolyStepSegment x="26.371428" y="-51.292455"/>
-                  <PolyStepSegment x="26.561904" y="-51.292455"/>
-                  <PolyStepSegment x="26.638095" y="-51.330550"/>
-                  <PolyStepSegment x="26.676190" y="-51.368645"/>
-                  <PolyStepSegment x="26.714285" y="-51.444836"/>
-                  <PolyStepSegment x="26.714285" y="-51.521026"/>
-                  <PolyStepSegment x="26.676190" y="-51.635312"/>
-                  <PolyStepSegment x="26.219047" y="-52.092455"/>
-                  <PolyStepSegment x="26.714285" y="-52.092455"/>
-                  <LineDescRef id="LINE_9"/>
-                </Polyline>
-              </UserSpecial>
-            </Features>
-          </Set>
-          <Set geometryUsage="TEXT" componentRef="R12">
-            <NonstandardAttribute name="TEXT" value="R12" type="STRING"/>
-            <Features>
-              <Location x="0.0" y="0.0"/>
-              <UserSpecial>
-                <Line startX="29.170309" startY="-28.965555" endX="28.903642" endY="-28.584602">
-                  <LineDescRef id="LINE_9"/>
-                </Line>
-                <Polyline>
-                  <PolyBegin x="28.713166" y="-28.965555"/>
-                  <PolyStepSegment x="28.713166" y="-28.165555"/>
-                  <PolyStepSegment x="29.017928" y="-28.165555"/>
-                  <PolyStepSegment x="29.094118" y="-28.203650"/>
-                  <PolyStepSegment x="29.132213" y="-28.241745"/>
-                  <PolyStepSegment x="29.170309" y="-28.317936"/>
-                  <PolyStepSegment x="29.170309" y="-28.432221"/>
-                  <PolyStepSegment x="29.132213" y="-28.508412"/>
-                  <PolyStepSegment x="29.094118" y="-28.546507"/>
-                  <PolyStepSegment x="29.017928" y="-28.584602"/>
-                  <PolyStepSegment x="28.713166" y="-28.584602"/>
-                  <LineDescRef id="LINE_9"/>
-                </Polyline>
-                <Line startX="29.932213" startY="-28.965555" endX="29.475070" endY="-28.965555">
-                  <LineDescRef id="LINE_9"/>
-                </Line>
-                <Polyline>
-                  <PolyBegin x="29.703642" y="-28.965555"/>
-                  <PolyStepSegment x="29.703642" y="-28.165555"/>
-                  <PolyStepSegment x="29.627451" y="-28.279840"/>
-                  <PolyStepSegment x="29.551261" y="-28.356031"/>
-                  <PolyStepSegment x="29.475070" y="-28.394126"/>
-                  <LineDescRef id="LINE_9"/>
-                </Polyline>
-                <Polyline>
-                  <PolyBegin x="30.236975" y="-28.241745"/>
-                  <PolyStepSegment x="30.275071" y="-28.203650"/>
-                  <PolyStepSegment x="30.351261" y="-28.165555"/>
-                  <PolyStepSegment x="30.541737" y="-28.165555"/>
-                  <PolyStepSegment x="30.617928" y="-28.203650"/>
-                  <PolyStepSegment x="30.656023" y="-28.241745"/>
-                  <PolyStepSegment x="30.694118" y="-28.317936"/>
-                  <PolyStepSegment x="30.694118" y="-28.394126"/>
-                  <PolyStepSegment x="30.656023" y="-28.508412"/>
-                  <PolyStepSegment x="30.198880" y="-28.965555"/>
-                  <PolyStepSegment x="30.694118" y="-28.965555"/>
-                  <LineDescRef id="LINE_9"/>
-                </Polyline>
-              </UserSpecial>
-            </Features>
-          </Set>
-          <Set geometryUsage="TEXT" componentRef="R24">
-            <NonstandardAttribute name="TEXT" value="R24" type="STRING"/>
-            <Features>
-              <Location x="0.0" y="0.0"/>
-              <UserSpecial>
-                <Line startX="24.785713" startY="-31.367455" endX="24.519046" endY="-30.986502">
-                  <LineDescRef id="LINE_9"/>
-                </Line>
-                <Polyline>
-                  <PolyBegin x="24.328570" y="-31.367455"/>
-                  <PolyStepSegment x="24.328570" y="-30.567455"/>
-                  <PolyStepSegment x="24.633332" y="-30.567455"/>
-                  <PolyStepSegment x="24.709522" y="-30.605550"/>
-                  <PolyStepSegment x="24.747617" y="-30.643645"/>
-                  <PolyStepSegment x="24.785713" y="-30.719836"/>
-                  <PolyStepSegment x="24.785713" y="-30.834121"/>
-                  <PolyStepSegment x="24.747617" y="-30.910312"/>
-                  <PolyStepSegment x="24.709522" y="-30.948407"/>
-                  <PolyStepSegment x="24.633332" y="-30.986502"/>
-                  <PolyStepSegment x="24.328570" y="-30.986502"/>
-                  <LineDescRef id="LINE_9"/>
-                </Polyline>
-                <Polyline>
-                  <PolyBegin x="25.090474" y="-30.643645"/>
-                  <PolyStepSegment x="25.128570" y="-30.605550"/>
-                  <PolyStepSegment x="25.204760" y="-30.567455"/>
-                  <PolyStepSegment x="25.395236" y="-30.567455"/>
-                  <PolyStepSegment x="25.471427" y="-30.605550"/>
-                  <PolyStepSegment x="25.509522" y="-30.643645"/>
-                  <PolyStepSegment x="25.547617" y="-30.719836"/>
-                  <PolyStepSegment x="25.547617" y="-30.796026"/>
-                  <PolyStepSegment x="25.509522" y="-30.910312"/>
-                  <PolyStepSegment x="25.052379" y="-31.367455"/>
-                  <PolyStepSegment x="25.547617" y="-31.367455"/>
-                  <LineDescRef id="LINE_9"/>
-                </Polyline>
-                <Line startX="26.233332" startY="-30.834121" endX="26.233332" endY="-31.367455">
-                  <LineDescRef id="LINE_9"/>
-                </Line>
-                <Polyline>
-                  <PolyBegin x="26.042856" y="-30.529360"/>
-                  <PolyStepSegment x="25.852379" y="-31.100788"/>
-                  <PolyStepSegment x="26.347618" y="-31.100788"/>
-                  <LineDescRef id="LINE_9"/>
-                </Polyline>
-              </UserSpecial>
-            </Features>
-          </Set>
           <Set geometryUsage="TEXT" componentRef="R4">
             <NonstandardAttribute name="TEXT" value="R4" type="STRING"/>
             <Features>
@@ -23883,6 +23688,218 @@
                   <PolyStepSegment x="34.418373" y="-24.154166"/>
                   <PolyStepSegment x="35.118373" y="-24.454166"/>
                   <LineDescRef id="LINE_10"/>
+                </Polyline>
+              </UserSpecial>
+            </Features>
+          </Set>
+          <Set geometryUsage="TEXT" componentRef="C40">
+            <NonstandardAttribute name="TEXT" value="C40" type="STRING"/>
+            <Features>
+              <Location x="0.0" y="0.0"/>
+              <UserSpecial>
+                <Polyline>
+                  <PolyBegin x="36.285714" y="-25.334064"/>
+                  <PolyStepSegment x="36.247618" y="-25.372160"/>
+                  <PolyStepSegment x="36.133333" y="-25.410255"/>
+                  <PolyStepSegment x="36.057142" y="-25.410255"/>
+                  <PolyStepSegment x="35.942856" y="-25.372160"/>
+                  <PolyStepSegment x="35.866666" y="-25.295969"/>
+                  <PolyStepSegment x="35.828571" y="-25.219779"/>
+                  <PolyStepSegment x="35.790475" y="-25.067398"/>
+                  <PolyStepSegment x="35.790475" y="-24.953112"/>
+                  <PolyStepSegment x="35.828571" y="-24.800731"/>
+                  <PolyStepSegment x="35.866666" y="-24.724540"/>
+                  <PolyStepSegment x="35.942856" y="-24.648350"/>
+                  <PolyStepSegment x="36.057142" y="-24.610255"/>
+                  <PolyStepSegment x="36.133333" y="-24.610255"/>
+                  <PolyStepSegment x="36.247618" y="-24.648350"/>
+                  <PolyStepSegment x="36.285714" y="-24.686445"/>
+                  <LineDescRef id="LINE_9"/>
+                </Polyline>
+                <Line startX="36.971428" startY="-24.876921" endX="36.971428" endY="-25.410255">
+                  <LineDescRef id="LINE_9"/>
+                </Line>
+                <Polyline>
+                  <PolyBegin x="36.780952" y="-24.572160"/>
+                  <PolyStepSegment x="36.590475" y="-25.143588"/>
+                  <PolyStepSegment x="37.085714" y="-25.143588"/>
+                  <LineDescRef id="LINE_9"/>
+                </Polyline>
+                <Polyline>
+                  <PolyBegin x="37.542857" y="-24.610255"/>
+                  <PolyStepSegment x="37.619047" y="-24.610255"/>
+                  <PolyStepSegment x="37.695238" y="-24.648350"/>
+                  <PolyStepSegment x="37.733333" y="-24.686445"/>
+                  <PolyStepSegment x="37.771428" y="-24.762636"/>
+                  <PolyStepSegment x="37.809523" y="-24.915017"/>
+                  <PolyStepSegment x="37.809523" y="-25.105493"/>
+                  <PolyStepSegment x="37.771428" y="-25.257874"/>
+                  <PolyStepSegment x="37.733333" y="-25.334064"/>
+                  <PolyStepSegment x="37.695238" y="-25.372160"/>
+                  <PolyStepSegment x="37.619047" y="-25.410255"/>
+                  <PolyStepSegment x="37.542857" y="-25.410255"/>
+                  <PolyStepSegment x="37.466666" y="-25.372160"/>
+                  <PolyStepSegment x="37.428571" y="-25.334064"/>
+                  <PolyStepSegment x="37.390476" y="-25.257874"/>
+                  <PolyStepSegment x="37.352380" y="-25.105493"/>
+                  <PolyStepSegment x="37.352380" y="-24.915017"/>
+                  <PolyStepSegment x="37.390476" y="-24.762636"/>
+                  <PolyStepSegment x="37.428571" y="-24.686445"/>
+                  <PolyStepSegment x="37.466666" y="-24.648350"/>
+                  <PolyStepSegment x="37.542857" y="-24.610255"/>
+                  <LineDescRef id="LINE_9"/>
+                </Polyline>
+              </UserSpecial>
+            </Features>
+          </Set>
+          <Set geometryUsage="TEXT" componentRef="LED2">
+            <NonstandardAttribute name="TEXT" value="LED2" type="STRING"/>
+            <Features>
+              <Location x="0.0" y="0.0"/>
+              <UserSpecial>
+                <Polyline>
+                  <PolyBegin x="24.504761" y="-52.092455"/>
+                  <PolyStepSegment x="24.123809" y="-52.092455"/>
+                  <PolyStepSegment x="24.123809" y="-51.292455"/>
+                  <LineDescRef id="LINE_9"/>
+                </Polyline>
+                <Line startX="24.771428" startY="-51.673407" endX="25.038094" endY="-51.673407">
+                  <LineDescRef id="LINE_9"/>
+                </Line>
+                <Polyline>
+                  <PolyBegin x="25.152380" y="-52.092455"/>
+                  <PolyStepSegment x="24.771428" y="-52.092455"/>
+                  <PolyStepSegment x="24.771428" y="-51.292455"/>
+                  <PolyStepSegment x="25.152380" y="-51.292455"/>
+                  <LineDescRef id="LINE_9"/>
+                </Polyline>
+                <Polyline>
+                  <PolyBegin x="25.495238" y="-52.092455"/>
+                  <PolyStepSegment x="25.495238" y="-51.292455"/>
+                  <PolyStepSegment x="25.685714" y="-51.292455"/>
+                  <PolyStepSegment x="25.80" y="-51.330550"/>
+                  <PolyStepSegment x="25.876190" y="-51.406740"/>
+                  <PolyStepSegment x="25.914285" y="-51.482931"/>
+                  <PolyStepSegment x="25.952381" y="-51.635312"/>
+                  <PolyStepSegment x="25.952381" y="-51.749598"/>
+                  <PolyStepSegment x="25.914285" y="-51.901979"/>
+                  <PolyStepSegment x="25.876190" y="-51.978169"/>
+                  <PolyStepSegment x="25.80" y="-52.054360"/>
+                  <PolyStepSegment x="25.685714" y="-52.092455"/>
+                  <PolyStepSegment x="25.495238" y="-52.092455"/>
+                  <LineDescRef id="LINE_9"/>
+                </Polyline>
+                <Polyline>
+                  <PolyBegin x="26.257142" y="-51.368645"/>
+                  <PolyStepSegment x="26.295238" y="-51.330550"/>
+                  <PolyStepSegment x="26.371428" y="-51.292455"/>
+                  <PolyStepSegment x="26.561904" y="-51.292455"/>
+                  <PolyStepSegment x="26.638095" y="-51.330550"/>
+                  <PolyStepSegment x="26.676190" y="-51.368645"/>
+                  <PolyStepSegment x="26.714285" y="-51.444836"/>
+                  <PolyStepSegment x="26.714285" y="-51.521026"/>
+                  <PolyStepSegment x="26.676190" y="-51.635312"/>
+                  <PolyStepSegment x="26.219047" y="-52.092455"/>
+                  <PolyStepSegment x="26.714285" y="-52.092455"/>
+                  <LineDescRef id="LINE_9"/>
+                </Polyline>
+              </UserSpecial>
+            </Features>
+          </Set>
+          <Set geometryUsage="TEXT" componentRef="R12">
+            <NonstandardAttribute name="TEXT" value="R12" type="STRING"/>
+            <Features>
+              <Location x="0.0" y="0.0"/>
+              <UserSpecial>
+                <Line startX="29.170309" startY="-28.965555" endX="28.903642" endY="-28.584602">
+                  <LineDescRef id="LINE_9"/>
+                </Line>
+                <Polyline>
+                  <PolyBegin x="28.713166" y="-28.965555"/>
+                  <PolyStepSegment x="28.713166" y="-28.165555"/>
+                  <PolyStepSegment x="29.017928" y="-28.165555"/>
+                  <PolyStepSegment x="29.094118" y="-28.203650"/>
+                  <PolyStepSegment x="29.132213" y="-28.241745"/>
+                  <PolyStepSegment x="29.170309" y="-28.317936"/>
+                  <PolyStepSegment x="29.170309" y="-28.432221"/>
+                  <PolyStepSegment x="29.132213" y="-28.508412"/>
+                  <PolyStepSegment x="29.094118" y="-28.546507"/>
+                  <PolyStepSegment x="29.017928" y="-28.584602"/>
+                  <PolyStepSegment x="28.713166" y="-28.584602"/>
+                  <LineDescRef id="LINE_9"/>
+                </Polyline>
+                <Line startX="29.932213" startY="-28.965555" endX="29.475070" endY="-28.965555">
+                  <LineDescRef id="LINE_9"/>
+                </Line>
+                <Polyline>
+                  <PolyBegin x="29.703642" y="-28.965555"/>
+                  <PolyStepSegment x="29.703642" y="-28.165555"/>
+                  <PolyStepSegment x="29.627451" y="-28.279840"/>
+                  <PolyStepSegment x="29.551261" y="-28.356031"/>
+                  <PolyStepSegment x="29.475070" y="-28.394126"/>
+                  <LineDescRef id="LINE_9"/>
+                </Polyline>
+                <Polyline>
+                  <PolyBegin x="30.236975" y="-28.241745"/>
+                  <PolyStepSegment x="30.275071" y="-28.203650"/>
+                  <PolyStepSegment x="30.351261" y="-28.165555"/>
+                  <PolyStepSegment x="30.541737" y="-28.165555"/>
+                  <PolyStepSegment x="30.617928" y="-28.203650"/>
+                  <PolyStepSegment x="30.656023" y="-28.241745"/>
+                  <PolyStepSegment x="30.694118" y="-28.317936"/>
+                  <PolyStepSegment x="30.694118" y="-28.394126"/>
+                  <PolyStepSegment x="30.656023" y="-28.508412"/>
+                  <PolyStepSegment x="30.198880" y="-28.965555"/>
+                  <PolyStepSegment x="30.694118" y="-28.965555"/>
+                  <LineDescRef id="LINE_9"/>
+                </Polyline>
+              </UserSpecial>
+            </Features>
+          </Set>
+          <Set geometryUsage="TEXT" componentRef="R24">
+            <NonstandardAttribute name="TEXT" value="R24" type="STRING"/>
+            <Features>
+              <Location x="0.0" y="0.0"/>
+              <UserSpecial>
+                <Line startX="24.785713" startY="-31.367455" endX="24.519046" endY="-30.986502">
+                  <LineDescRef id="LINE_9"/>
+                </Line>
+                <Polyline>
+                  <PolyBegin x="24.328570" y="-31.367455"/>
+                  <PolyStepSegment x="24.328570" y="-30.567455"/>
+                  <PolyStepSegment x="24.633332" y="-30.567455"/>
+                  <PolyStepSegment x="24.709522" y="-30.605550"/>
+                  <PolyStepSegment x="24.747617" y="-30.643645"/>
+                  <PolyStepSegment x="24.785713" y="-30.719836"/>
+                  <PolyStepSegment x="24.785713" y="-30.834121"/>
+                  <PolyStepSegment x="24.747617" y="-30.910312"/>
+                  <PolyStepSegment x="24.709522" y="-30.948407"/>
+                  <PolyStepSegment x="24.633332" y="-30.986502"/>
+                  <PolyStepSegment x="24.328570" y="-30.986502"/>
+                  <LineDescRef id="LINE_9"/>
+                </Polyline>
+                <Polyline>
+                  <PolyBegin x="25.090474" y="-30.643645"/>
+                  <PolyStepSegment x="25.128570" y="-30.605550"/>
+                  <PolyStepSegment x="25.204760" y="-30.567455"/>
+                  <PolyStepSegment x="25.395236" y="-30.567455"/>
+                  <PolyStepSegment x="25.471427" y="-30.605550"/>
+                  <PolyStepSegment x="25.509522" y="-30.643645"/>
+                  <PolyStepSegment x="25.547617" y="-30.719836"/>
+                  <PolyStepSegment x="25.547617" y="-30.796026"/>
+                  <PolyStepSegment x="25.509522" y="-30.910312"/>
+                  <PolyStepSegment x="25.052379" y="-31.367455"/>
+                  <PolyStepSegment x="25.547617" y="-31.367455"/>
+                  <LineDescRef id="LINE_9"/>
+                </Polyline>
+                <Line startX="26.233332" startY="-30.834121" endX="26.233332" endY="-31.367455">
+                  <LineDescRef id="LINE_9"/>
+                </Line>
+                <Polyline>
+                  <PolyBegin x="26.042856" y="-30.529360"/>
+                  <PolyStepSegment x="25.852379" y="-31.100788"/>
+                  <PolyStepSegment x="26.347618" y="-31.100788"/>
+                  <LineDescRef id="LINE_9"/>
                 </Polyline>
               </UserSpecial>
             </Features>
@@ -34048,17 +34065,6 @@
             </Pad>
           </Set>
           <Set>
-            <Pad padstackDefRef="PADSTACK_3">
-              <Location x="31.64650" y="-29.00170"/>
-              <StandardPrimitiveRef id="ROUNDRECT_5"/>
-              <PinRef componentRef="R12" pin="P1"/>
-            </Pad>
-            <Pad padstackDefRef="PADSTACK_3">
-              <Xform rotation="270.0"/>
-              <Location x="25.30" y="-26.0750"/>
-              <StandardPrimitiveRef id="ROUNDRECT_5"/>
-              <PinRef componentRef="R24" pin="P1"/>
-            </Pad>
             <Pad padstackDefRef="PADSTACK_1">
               <Location x="19.2750" y="-27.50"/>
               <StandardPrimitiveRef id="ROUNDRECT_1"/>
@@ -34176,6 +34182,17 @@
               <StandardPrimitiveRef id="ROUNDRECT_5"/>
               <PinRef componentRef="R11" pin="P1"/>
             </Pad>
+            <Pad padstackDefRef="PADSTACK_3">
+              <Location x="31.64650" y="-29.00170"/>
+              <StandardPrimitiveRef id="ROUNDRECT_5"/>
+              <PinRef componentRef="R12" pin="P1"/>
+            </Pad>
+            <Pad padstackDefRef="PADSTACK_3">
+              <Xform rotation="270.0"/>
+              <Location x="25.30" y="-26.0750"/>
+              <StandardPrimitiveRef id="ROUNDRECT_5"/>
+              <PinRef componentRef="R24" pin="P1"/>
+            </Pad>
           </Set>
           <Set>
             <Pad padstackDefRef="PADSTACK_3">
@@ -34283,11 +34300,6 @@
             </Pad>
           </Set>
           <Set>
-            <Pad padstackDefRef="PADSTACK_1">
-              <Location x="38.9750" y="-28.40"/>
-              <StandardPrimitiveRef id="ROUNDRECT_1"/>
-              <PinRef componentRef="C40" pin="P1"/>
-            </Pad>
             <Pad padstackDefRef="PADSTACK_17">
               <Location x="40.124999" y="-28.750"/>
               <StandardPrimitiveRef id="ROUNDRECT_31"/>
@@ -34297,6 +34309,11 @@
               <Location x="40.6750" y="-30.550"/>
               <StandardPrimitiveRef id="ROUNDRECT_45"/>
               <PinRef componentRef="U1" pin="17"/>
+            </Pad>
+            <Pad padstackDefRef="PADSTACK_1">
+              <Location x="38.9750" y="-28.40"/>
+              <StandardPrimitiveRef id="ROUNDRECT_1"/>
+              <PinRef componentRef="C40" pin="P1"/>
             </Pad>
           </Set>
           <Set>
@@ -34349,17 +34366,6 @@
             </Pad>
           </Set>
           <Set>
-            <Pad padstackDefRef="PADSTACK_1">
-              <Location x="37.4250" y="-28.40"/>
-              <StandardPrimitiveRef id="ROUNDRECT_1"/>
-              <PinRef componentRef="C40" pin="P2"/>
-            </Pad>
-            <Pad padstackDefRef="PADSTACK_2">
-              <Xform rotation="90.0"/>
-              <Location x="23.20" y="-48.950"/>
-              <StandardPrimitiveRef id="ROUNDRECT_3"/>
-              <PinRef componentRef="LED2" pin="K"/>
-            </Pad>
             <Pad padstackDefRef="PADSTACK_1">
               <Location x="17.7250" y="-27.50"/>
               <StandardPrimitiveRef id="ROUNDRECT_1"/>
@@ -34656,6 +34662,17 @@
               <StandardPrimitiveRef id="ROUNDRECT_1"/>
               <PinRef componentRef="C47" pin="P2"/>
             </Pad>
+            <Pad padstackDefRef="PADSTACK_1">
+              <Location x="37.4250" y="-28.40"/>
+              <StandardPrimitiveRef id="ROUNDRECT_1"/>
+              <PinRef componentRef="C40" pin="P2"/>
+            </Pad>
+            <Pad padstackDefRef="PADSTACK_2">
+              <Xform rotation="90.0"/>
+              <Location x="23.20" y="-48.950"/>
+              <StandardPrimitiveRef id="ROUNDRECT_3"/>
+              <PinRef componentRef="LED2" pin="K"/>
+            </Pad>
           </Set>
           <Set>
             <Pad padstackDefRef="PADSTACK_1">
@@ -34744,15 +34761,15 @@
           </Set>
           <Set>
             <Pad padstackDefRef="PADSTACK_2">
+              <Location x="22.40" y="-53.0"/>
+              <StandardPrimitiveRef id="ROUNDRECT_3"/>
+              <PinRef componentRef="R19" pin="P1"/>
+            </Pad>
+            <Pad padstackDefRef="PADSTACK_2">
               <Xform rotation="90.0"/>
               <Location x="23.20" y="-50.550"/>
               <StandardPrimitiveRef id="ROUNDRECT_3"/>
               <PinRef componentRef="LED2" pin="A"/>
-            </Pad>
-            <Pad padstackDefRef="PADSTACK_2">
-              <Location x="22.40" y="-53.0"/>
-              <StandardPrimitiveRef id="ROUNDRECT_3"/>
-              <PinRef componentRef="R19" pin="P1"/>
             </Pad>
           </Set>
           <Set>
@@ -34885,17 +34902,17 @@
             </Pad>
           </Set>
           <Set>
-            <Pad padstackDefRef="PADSTACK_3">
-              <Xform rotation="270.0"/>
-              <Location x="25.30" y="-27.7250"/>
-              <StandardPrimitiveRef id="ROUNDRECT_5"/>
-              <PinRef componentRef="R24" pin="P2"/>
-            </Pad>
             <Pad padstackDefRef="PADSTACK_11">
               <Xform rotation="90.0"/>
               <Location x="18.150" y="-37.6050"/>
               <StandardPrimitiveRef id="RECT_19"/>
               <PinRef componentRef="J3" pin="2"/>
+            </Pad>
+            <Pad padstackDefRef="PADSTACK_3">
+              <Xform rotation="270.0"/>
+              <Location x="25.30" y="-27.7250"/>
+              <StandardPrimitiveRef id="ROUNDRECT_5"/>
+              <PinRef componentRef="R24" pin="P2"/>
             </Pad>
           </Set>
           <Set>
@@ -42512,23 +42529,16 @@
     </CadData>
   </Ecad>
   <Avl name="Primary_Vendor_List">
-    <AvlHeader title="BOM" source="KiCad" author="OWNER" datetime="2026-12-30T10:12:09" version="1"/>
-    <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_100nF 50V X7R"/>
-    <AvlItem OEMDesignNumber="EPTS_LED_0603_1608Metric_Green LED 0603 (GPS Lock Status)">
+    <AvlHeader title="BOM" source="KiCad" author="OWNER" datetime="2026-12-30T11:21:12" version="1"/>
+    <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_47k 1% 100mW">
       <AvlVmpn qualified="false" chosen="false">
-        <AvlMpn name="19-217/GHC-YR1S2/3T"/>
+        <AvlMpn name="0603WAF4702T5E"/>
         <AvlVendor enterpriseRef="VENDOR_0"/>
       </AvlVmpn>
     </AvlItem>
-    <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_10k 1% 100mW">
+    <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_100nF 50V X7R">
       <AvlVmpn qualified="false" chosen="false">
-        <AvlMpn name="0603WAF1002T5E"/>
-        <AvlVendor enterpriseRef="VENDOR_1"/>
-      </AvlVmpn>
-    </AvlItem>
-    <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_47k 1% 100mW">
-      <AvlVmpn qualified="false" chosen="false">
-        <AvlMpn name="0603WAF1003T5E"/>
+        <AvlMpn name="C1608X7R1H104K080AE"/>
         <AvlVendor enterpriseRef="VENDOR_1"/>
       </AvlVmpn>
     </AvlItem>
@@ -42542,16 +42552,21 @@
     <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_4.7k 1% 100mW">
       <AvlVmpn qualified="false" chosen="false">
         <AvlMpn name="0603WAF4701T5E"/>
-        <AvlVendor enterpriseRef="VENDOR_1"/>
+        <AvlVendor enterpriseRef="VENDOR_0"/>
       </AvlVmpn>
     </AvlItem>
     <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_5.1k 1% 100mW">
       <AvlVmpn qualified="false" chosen="false">
         <AvlMpn name="0603WAF5101T5E"/>
-        <AvlVendor enterpriseRef="VENDOR_1"/>
+        <AvlVendor enterpriseRef="VENDOR_0"/>
       </AvlVmpn>
     </AvlItem>
-    <AvlItem OEMDesignNumber="Capacitor_SMD_C_0603_1608Metric_10uF (U12)"/>
+    <AvlItem OEMDesignNumber="Capacitor_SMD_C_0603_1608Metric_10uF (U12)">
+      <AvlVmpn qualified="false" chosen="false">
+        <AvlMpn name="CL10A106KP8NNNC"/>
+        <AvlVendor enterpriseRef="VENDOR_3"/>
+      </AvlVmpn>
+    </AvlItem>
     <AvlItem OEMDesignNumber="EPTS_RevC_TestPad_D1.2mm_IO0"/>
     <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_4.7uF 16V X5R">
       <AvlVmpn qualified="false" chosen="false">
@@ -42565,77 +42580,138 @@
         <AvlVendor enterpriseRef="VENDOR_3"/>
       </AvlVmpn>
     </AvlItem>
-    <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_5.6k 1% 100mW"/>
+    <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_10k 1% 100mW">
+      <AvlVmpn qualified="false" chosen="false">
+        <AvlMpn name="0603WAF1002T5E"/>
+        <AvlVendor enterpriseRef="VENDOR_0"/>
+      </AvlVmpn>
+    </AvlItem>
+    <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_5.6k 1% 100mW">
+      <AvlVmpn qualified="false" chosen="false">
+        <AvlMpn name="0603WAF5601T5E"/>
+        <AvlVendor enterpriseRef="VENDOR_0"/>
+      </AvlVmpn>
+    </AvlItem>
     <AvlItem OEMDesignNumber="EPTS_RevC_USB_C_Receptacle_GCT_USB4730-GF-A_16P_TopMnt_USB4730-GF-A-KIT">
       <AvlVmpn qualified="false" chosen="false">
         <AvlMpn name="USB4730-GF-A-KIT"/>
         <AvlVendor enterpriseRef="VENDOR_4"/>
       </AvlVmpn>
     </AvlItem>
-    <AvlItem OEMDesignNumber="Capacitor_SMD_C_0603_1608Metric_220nF (LIS2MDL C1)"/>
+    <AvlItem OEMDesignNumber="Capacitor_SMD_C_0603_1608Metric_220nF (LIS2MDL C1)">
+      <AvlVmpn qualified="false" chosen="false">
+        <AvlMpn name="C1608X7R1H224K080AE"/>
+        <AvlVendor enterpriseRef="VENDOR_1"/>
+      </AvlVmpn>
+    </AvlItem>
     <AvlItem OEMDesignNumber="Connector_Card_microSD_HC_Molex_104031-0811_microSD socket 104031-0811">
       <AvlVmpn qualified="false" chosen="false">
         <AvlMpn name="1040310811"/>
         <AvlVendor enterpriseRef="VENDOR_5"/>
       </AvlVmpn>
     </AvlItem>
-    <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_5.23k 1% 100mW"/>
+    <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_5.23k 1% 100mW">
+      <AvlVmpn qualified="false" chosen="false">
+        <AvlMpn name="0603WAF5231T5E"/>
+        <AvlVendor enterpriseRef="VENDOR_0"/>
+      </AvlVmpn>
+    </AvlItem>
     <AvlItem OEMDesignNumber="EPTS_LED_0603_1608Metric_Blue LED 0603 (Spare Status)">
       <AvlVmpn qualified="false" chosen="false">
         <AvlMpn name="19-217/BHC-ZL1M2RY/3T"/>
-        <AvlVendor enterpriseRef="VENDOR_0"/>
+        <AvlVendor enterpriseRef="VENDOR_6"/>
       </AvlVmpn>
     </AvlItem>
     <AvlItem OEMDesignNumber="EPTS_LED_0603_1608Metric_Red LED 0603 (Power ON/OFF Status)">
       <AvlVmpn qualified="false" chosen="false">
         <AvlMpn name="KT-0603R"/>
-        <AvlVendor enterpriseRef="VENDOR_6"/>
-      </AvlVmpn>
-    </AvlItem>
-    <AvlItem OEMDesignNumber="Capacitor_SMD_C_0805_2012Metric_10uF 25V X5R"/>
-    <AvlItem OEMDesignNumber="EPTS_RevC_TestPad_D1.2mm_GND"/>
-    <AvlItem OEMDesignNumber="Package_LGA_LGA-12_2x2mm_P0.5mm_LIS2MDLTR (3-Axis Magnetometer)"/>
-    <AvlItem OEMDesignNumber="EPTS_SOT-23-6L_USBLC6-2SC6Y">
-      <AvlVmpn qualified="false" chosen="false">
-        <AvlMpn name="USBLC6-2SC6Y"/>
         <AvlVendor enterpriseRef="VENDOR_7"/>
       </AvlVmpn>
     </AvlItem>
+    <AvlItem OEMDesignNumber="Capacitor_SMD_C_0805_2012Metric_10uF 25V X5R">
+      <AvlVmpn qualified="false" chosen="false">
+        <AvlMpn name="CL21A106KAYNNNE"/>
+        <AvlVendor enterpriseRef="VENDOR_3"/>
+      </AvlVmpn>
+    </AvlItem>
+    <AvlItem OEMDesignNumber="EPTS_RevC_TestPad_D1.2mm_GND"/>
+    <AvlItem OEMDesignNumber="Package_LGA_LGA-12_2x2mm_P0.5mm_LIS2MDLTR (3-Axis Magnetometer)">
+      <AvlVmpn qualified="false" chosen="false">
+        <AvlMpn name="LIS2MDLTR"/>
+        <AvlVendor enterpriseRef="VENDOR_8"/>
+      </AvlVmpn>
+    </AvlItem>
+    <AvlItem OEMDesignNumber="EPTS_SOT-23-6L_USBLC6-2SC6Y">
+      <AvlVmpn qualified="false" chosen="false">
+        <AvlMpn name="USBLC6-2SC6Y"/>
+        <AvlVendor enterpriseRef="VENDOR_8"/>
+      </AvlVmpn>
+    </AvlItem>
     <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_9_1pF"/>
-    <AvlItem OEMDesignNumber="Capacitor_SMD_C_0603_1608Metric_10uF (U11)"/>
-    <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_10uF 10V X5R"/>
-    <AvlItem OEMDesignNumber="EPTS_RevC_WQFN-HR-18_RYK0018A_2.5x3mm_BQ25628RYKR"/>
+    <AvlItem OEMDesignNumber="Capacitor_SMD_C_0603_1608Metric_10uF (U11)">
+      <AvlVmpn qualified="false" chosen="false">
+        <AvlMpn name="CL10A106KP8NNNC"/>
+        <AvlVendor enterpriseRef="VENDOR_3"/>
+      </AvlVmpn>
+    </AvlItem>
+    <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_10uF 10V X5R">
+      <AvlVmpn qualified="false" chosen="false">
+        <AvlMpn name="CL10A106KP8NNNC"/>
+        <AvlVendor enterpriseRef="VENDOR_3"/>
+      </AvlVmpn>
+    </AvlItem>
+    <AvlItem OEMDesignNumber="EPTS_RevC_WQFN-HR-18_RYK0018A_2.5x3mm_BQ25628RYKR">
+      <AvlVmpn qualified="false" chosen="false">
+        <AvlMpn name="BQ25628RYKR"/>
+        <AvlVendor enterpriseRef="VENDOR_9"/>
+      </AvlVmpn>
+    </AvlItem>
     <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_100k 1% 100mW">
       <AvlVmpn qualified="false" chosen="false">
         <AvlMpn name="0603WAF1003T5E"/>
-        <AvlVendor enterpriseRef="VENDOR_1"/>
+        <AvlVendor enterpriseRef="VENDOR_0"/>
       </AvlVmpn>
     </AvlItem>
-    <AvlItem OEMDesignNumber="Package_LGA_LGA-16_3x3mm_P0.5mm_LayoutBorder3x5y_H3LIS331DLTR (High-G 3-Axis Accelerometer)"/>
-    <AvlItem OEMDesignNumber="Inductor_SMD_L_1008_2520Metric_1uH 3.3A 2520"/>
+    <AvlItem OEMDesignNumber="Package_LGA_LGA-16_3x3mm_P0.5mm_LayoutBorder3x5y_H3LIS331DLTR (High-G 3-Axis Accelerometer)">
+      <AvlVmpn qualified="false" chosen="false">
+        <AvlMpn name="H3LIS331DLTR"/>
+        <AvlVendor enterpriseRef="VENDOR_8"/>
+      </AvlVmpn>
+    </AvlItem>
+    <AvlItem OEMDesignNumber="Inductor_SMD_L_1008_2520Metric_1uH 3.3A 2520">
+      <AvlVmpn qualified="false" chosen="false">
+        <AvlMpn name="DFE252012F-1R0M=P2"/>
+        <AvlVendor enterpriseRef="VENDOR_10"/>
+      </AvlVmpn>
+    </AvlItem>
     <AvlItem OEMDesignNumber="EPTS_SOD-323_BAT54WS">
       <AvlVmpn qualified="false" chosen="false">
         <AvlMpn name="BAT54WS"/>
-        <AvlVendor enterpriseRef="VENDOR_8"/>
+        <AvlVendor enterpriseRef="VENDOR_11"/>
       </AvlVmpn>
     </AvlItem>
     <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_330R 1% 100mW">
       <AvlVmpn qualified="false" chosen="false">
         <AvlMpn name="0603WAF3300T5E"/>
-        <AvlVendor enterpriseRef="VENDOR_1"/>
+        <AvlVendor enterpriseRef="VENDOR_0"/>
       </AvlVmpn>
     </AvlItem>
     <AvlItem OEMDesignNumber="EPTS_RevC_Taoglas_SGGP.12.4.A.02_SGGP.12.4.A.02">
       <AvlVmpn qualified="false" chosen="false">
         <AvlMpn name="SGGP.12.4.A.02"/>
-        <AvlVendor enterpriseRef="VENDOR_9"/>
+        <AvlVendor enterpriseRef="VENDOR_12"/>
       </AvlVmpn>
     </AvlItem>
-    <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_30.1k 1% 100mW"/>
+    <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_30.1k 1% 100mW">
+      <AvlVmpn qualified="false" chosen="false">
+        <AvlMpn name="0603WAF3012T5E"/>
+        <AvlVendor enterpriseRef="VENDOR_0"/>
+      </AvlVmpn>
+    </AvlItem>
     <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_0R Jumper">
       <AvlVmpn qualified="false" chosen="false">
         <AvlMpn name="0603WAF0000T5E"/>
-        <AvlVendor enterpriseRef="VENDOR_1"/>
+        <AvlVendor enterpriseRef="VENDOR_0"/>
       </AvlVmpn>
     </AvlItem>
     <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_22uF 10V X5R">
@@ -42647,7 +42723,7 @@
     <AvlItem OEMDesignNumber="EPTS_VSON-10_L3.0-W2.0-P0.50-TL_TPS63802DLAR">
       <AvlVmpn qualified="false" chosen="false">
         <AvlMpn name="TPS63802DLAR"/>
-        <AvlVendor enterpriseRef="VENDOR_10"/>
+        <AvlVendor enterpriseRef="VENDOR_9"/>
       </AvlVmpn>
     </AvlItem>
     <AvlItem OEMDesignNumber="EPTS_SMD_1206_3216Metric_47uF 10V X5R (UPGRADED TO 1206)">
@@ -42659,13 +42735,13 @@
     <AvlItem OEMDesignNumber="EPTS_SC-70-6_LM66100DCKR">
       <AvlVmpn qualified="false" chosen="false">
         <AvlMpn name="LM66100DCKR"/>
-        <AvlVendor enterpriseRef="VENDOR_10"/>
+        <AvlVendor enterpriseRef="VENDOR_9"/>
       </AvlVmpn>
     </AvlItem>
     <AvlItem OEMDesignNumber="EPTS_LCC-18_MAX-M10S-00B">
       <AvlVmpn qualified="false" chosen="false">
         <AvlMpn name="MAX-M10S-00B"/>
-        <AvlVendor enterpriseRef="VENDOR_11"/>
+        <AvlVendor enterpriseRef="VENDOR_13"/>
       </AvlVmpn>
     </AvlItem>
     <AvlItem OEMDesignNumber="Connector_Molex_Molex_Pico-EZmate_78171-0004_1x04-1MP_P1.20mm_Vertical_78171-0004">
@@ -42677,44 +42753,55 @@
     <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_91k 1% 100mW">
       <AvlVmpn qualified="false" chosen="false">
         <AvlMpn name="0603WAF9102T5E"/>
+        <AvlVendor enterpriseRef="VENDOR_0"/>
+      </AvlVmpn>
+    </AvlItem>
+    <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_47nF 50V X7R">
+      <AvlVmpn qualified="false" chosen="false">
+        <AvlMpn name="C1608X7R1H473K080AE"/>
         <AvlVendor enterpriseRef="VENDOR_1"/>
       </AvlVmpn>
     </AvlItem>
-    <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_47nF 50V X7R"/>
     <AvlItem OEMDesignNumber="EPTS_ESP32-S3-WROOM-1_ESP32-S3-WROOM-1-N16R8">
       <AvlVmpn qualified="false" chosen="false">
         <AvlMpn name="ESP32-S3-WROOM-1-N16R8"/>
-        <AvlVendor enterpriseRef="VENDOR_12"/>
+        <AvlVendor enterpriseRef="VENDOR_14"/>
       </AvlVmpn>
     </AvlItem>
     <AvlItem OEMDesignNumber="EPTS_SMD_0603_1608Metric_511k 1% 100mW">
       <AvlVmpn qualified="false" chosen="false">
         <AvlMpn name="0603WAF5113T5E"/>
-        <AvlVendor enterpriseRef="VENDOR_1"/>
+        <AvlVendor enterpriseRef="VENDOR_0"/>
       </AvlVmpn>
     </AvlItem>
     <AvlItem OEMDesignNumber="EPTS_SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR_TPS22917DBVR">
       <AvlVmpn qualified="false" chosen="false">
         <AvlMpn name="TPS22917DBVR"/>
-        <AvlVendor enterpriseRef="VENDOR_10"/>
+        <AvlVendor enterpriseRef="VENDOR_9"/>
       </AvlVmpn>
     </AvlItem>
     <AvlItem OEMDesignNumber="EPTS_IND_2016_0806Metric_470nH 4.5A Shielded (UPGRADED TO 2016)">
       <AvlVmpn qualified="false" chosen="false">
         <AvlMpn name="DFE201612E-R47M=P2"/>
-        <AvlVendor enterpriseRef="VENDOR_13"/>
+        <AvlVendor enterpriseRef="VENDOR_10"/>
       </AvlVmpn>
     </AvlItem>
     <AvlItem OEMDesignNumber="EPTS_DFN-8_L2.0-W2.0-P0.50-BL-EP_MAX17048G+T10">
       <AvlVmpn qualified="false" chosen="false">
         <AvlMpn name="MAX17048G+T10"/>
-        <AvlVendor enterpriseRef="VENDOR_14"/>
+        <AvlVendor enterpriseRef="VENDOR_15"/>
       </AvlVmpn>
     </AvlItem>
     <AvlItem OEMDesignNumber="EPTS_LGA-14_BMI323">
       <AvlVmpn qualified="false" chosen="false">
         <AvlMpn name="BMI323"/>
-        <AvlVendor enterpriseRef="VENDOR_15"/>
+        <AvlVendor enterpriseRef="VENDOR_16"/>
+      </AvlVmpn>
+    </AvlItem>
+    <AvlItem OEMDesignNumber="EPTS_LED_0603_1608Metric_Green LED 0603 (GPS Lock Status)">
+      <AvlVmpn qualified="false" chosen="false">
+        <AvlMpn name="19-217/G7C-AM1N2B/3T"/>
+        <AvlVendor enterpriseRef="VENDOR_6"/>
       </AvlVmpn>
     </AvlItem>
   </Avl>
