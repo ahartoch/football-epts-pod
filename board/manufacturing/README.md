@@ -20,8 +20,8 @@
 | Tracks | 0.15 mm minimum |
 | Vias | 0.5 mm pad, 0.3 mm hole, through only, tented. No filled or capped vias |
 | 50 ohm nets | `GNSS_RF_IN`, `GNSS_ANT_FEED` (0.35 mm wide) |
-| 90 ohm pair | `USB_D+`, `USB_D-` (0.15 mm wide) |
-| Stackup | **Propose yours.** Track widths have not been matched to a stackup. Tell us the widths you need; do not change them without approval |
+| USB data | `USB_D+`, `USB_D-` (0.15 mm wide): **no impedance control.** USB runs at 12 Mbit/s and the tracks are not routed as a coupled pair |
+| Stackup | **Propose yours, with about 0.2 mm between each outer layer and the copper layer next to it.** By our calculation the 0.35 mm tracks are then 50 to 52 ohm. Send the thicknesses, the dielectric constant and your own width for 50 ohm; do not change any track without approval |
 
 ## Assembly
 - Parts are on both sides. `C31` and `C32` stay empty.

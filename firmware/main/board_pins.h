@@ -29,7 +29,7 @@
 /* --- GNSS (U9 MAX-M10S + U10 TPS22917 Load Switch) --- */
 #define PIN_GNSS_EN          GPIO_NUM_6   /* U10 TPS22917 ON (active HIGH) */
 #define PIN_GNSS_RST_N       GPIO_NUM_7
-#define PIN_GNSS_PPS         GPIO_NUM_8   /* 10 Hz / 1 Hz hardware timing pulse */
+#define PIN_GNSS_PPS         GPIO_NUM_8   /* 1 Hz GPS time pulse; position stays 10 Hz */
 #define PIN_GNSS_UART_TX     GPIO_NUM_17
 #define PIN_GNSS_UART_RX     GPIO_NUM_18
 #define PIN_GNSS_EXTINT      GPIO_NUM_48

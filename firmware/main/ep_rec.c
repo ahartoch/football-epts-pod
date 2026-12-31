@@ -29,7 +29,7 @@
 #define ERROR_RETRY_US 100000        /* a dead sensor must not slow the others down */
 #define MIN_FREE_BYTES (600ULL * 1024 * 1024)   /* room for a full charge, about 10 h */
 
-enum { DONE_IMU = 1, DONE_HIGHG = 2, DONE_GNSS = 4, DONE_WRITER = 8, DONE_PRODUCERS = 7 };
+enum { DONE_IMU = 1, DONE_HIGHG = 2, DONE_GNSS = 4, DONE_WRITER = 8, DONE_MAG = 16, DONE_PRODUCERS = 23 };
 
 static const char *TAG = "EPTS_REC";
 static uint8_t *s_pool, *s_cur;
@@ -80,6 +80,16 @@ static void imu_task(void *arg) {
         if (n) add(EPT_REC_IMU, t, &temp, sizeof(temp), f, n * sizeof(f[0]));
         vTaskDelayUntil(&wake, pdMS_TO_TICKS(20));
     }
+    /* Stop: keep the frames that arrived after the last 20 ms read. Eight reads empty a full FIFO. */
+    for (int i = 0; i < 8; i++) {
+        size_t n = 0, left = 0;
+        int16_t temp = 0;
+        bool overflow = false;
+        if (ep_imu_fifo_read(f, &n, &left, &temp, &overflow) != ESP_OK) break;
+        if (overflow) s_overflows++;
+        if (n) add(EPT_REC_IMU, esp_timer_get_time() - (int64_t)left * (1000000 / EP_IMU_HZ), &temp, sizeof(temp), f, n * sizeof(f[0]));
+        if (left == 0) break;
+    }
     xEventGroupSetBits(s_done, DONE_IMU);
     vTaskDelete(NULL);
 }
@@ -90,7 +100,7 @@ static void highg_tick(void *task) { xTaskNotifyGive((TaskHandle_t)task); }
 static void highg_task(void *arg) {
     int16_t buf[20][3];
     size_t n = 0;
-    int64_t first = 0, next_mag = 0, highg_retry = 0;
+    int64_t first = 0, last = 0, highg_retry = 0;
     while (s_run) {
         ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(20));
         bool fresh = false, overrun = false;
@@ -103,23 +113,44 @@ static void highg_task(void *arg) {
         if (ok && fresh) {
             if (overrun) s_overruns++;
             if (n == 0) first = t;
+            last = t;
             if (++n == 20) {
                 const uint32_t span = (uint32_t)(t - first);
                 add(EPT_REC_HIGHG, t, &span, sizeof(span), buf, sizeof(buf));
                 n = 0;
             }
         }
-        if (t >= next_mag) {
-            next_mag = (next_mag && t - next_mag < 10000) ? next_mag + 1000000 / EP_MAG_HZ : t + 1000000 / EP_MAG_HZ;
-            int16_t m[3];
-            if (ep_mag_read(m) == ESP_OK) add(EPT_REC_MAG, esp_timer_get_time(), m, sizeof(m), NULL, 0);
-            else {
-                s_bus_errors++;
-                next_mag = t + ERROR_RETRY_US;
-            }
-        }
+    }
+    if (n) {   /* the last incomplete group would otherwise be dropped */
+        const uint32_t span = n > 1 ? (uint32_t)(last - first) : 0;
+        add(EPT_REC_HIGHG, last, &span, sizeof(span), buf, n * sizeof(buf[0]));
     }
     xEventGroupSetBits(s_done, DONE_HIGHG);
+    vTaskDelete(NULL);
+}
+
+/* Magnetometer on its own task so a 100 Hz I2C read cannot delay the 1 kHz high-g poll. */
+static void mag_task(void *arg) {
+    TickType_t wake = xTaskGetTickCount();
+    int64_t retry = 0;
+    while (s_run) {
+        const int64_t t = esp_timer_get_time();
+        if (t >= retry) {
+            int16_t m[3];
+            esp_err_t err = ep_mag_read(m);
+            if (err == ESP_ERR_NOT_FINISHED) {
+                vTaskDelay(pdMS_TO_TICKS(2));
+                err = ep_mag_read(m);
+            }
+            if (err == ESP_OK) add(EPT_REC_MAG, esp_timer_get_time(), m, sizeof(m), NULL, 0);
+            else if (err != ESP_ERR_NOT_FINISHED) {
+                s_bus_errors++;
+                retry = t + ERROR_RETRY_US;
+            }
+        }
+        vTaskDelayUntil(&wake, pdMS_TO_TICKS(1000 / EP_MAG_HZ));
+    }
+    xEventGroupSetBits(s_done, DONE_MAG);
     vTaskDelete(NULL);
 }
 
@@ -249,6 +280,7 @@ esp_err_t ep_rec_start(void) {
     bool ok = xTaskCreatePinnedToCore(writer_task, "writer", 6144, NULL, 5, NULL, 0) == pdPASS;
     ok = xTaskCreatePinnedToCore(imu_task, "imu", 4096, NULL, 10, NULL, 1) == pdPASS && ok;
     ok = xTaskCreatePinnedToCore(highg_task, "highg", 4096, NULL, 12, &highg, 1) == pdPASS && ok;
+    ok = xTaskCreatePinnedToCore(mag_task, "mag", 3072, NULL, 9, NULL, 1) == pdPASS && ok;
     ok = xTaskCreatePinnedToCore(gnss_task, "gnss", 4096, NULL, 8, NULL, 0) == pdPASS && ok;
     ESP_ERROR_CHECK(ok ? ESP_OK : ESP_ERR_NO_MEM);
     const esp_timer_create_args_t ta = { .callback = highg_tick, .arg = highg, .name = "highg" };

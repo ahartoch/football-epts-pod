@@ -1,0 +1,41 @@
+Warning : ------------------------------
+Warning : Mesh generation error summary
+Warning :     1 warning
+Warning :     0 errors
+Warning : Check the full log for details
+Warning : ------------------------------
+interference bottom_shell pcb_assembly 0.0 mm3
+interference bottom_shell battery_sled 0.0 mm3
+bottom_shell solids 1 valid True
+interference top_shell pcb_assembly 0.0 mm3
+interference top_shell battery_sled 0.0 mm3
+top_shell solids 1 valid True
+interference J2 battery_sled 0.0 mm3
+interference J2 bottom_shell 0.0 mm3
+bbox Vector: (X=36, Y=73.6, Z=20.3)
+battery new gap to board parts 2.0 J2 3.75 mm
+battery 11 % swollen gap to board parts 1.55 J2 3.3 mm
+swollen cell vs bottom shell 0.0 mm3; shell volume 21552 mm3
+spreader clash with {'top shell': 0.0, 'board': 0.0, 'button': 0.0} to GNSS patch 14.5 mm
+pad clash with {'top shell': 0.38, 'board': 0.0, 'button': 0.0} to GNSS patch 23.6 mm
+volumes mm3 {'bottom': 10848, 'top': 10704, 'spreader': 137, 'pad': 87, 'button': 97, 'plug': 104}
+interference bottom_shell top_shell 0.0 mm3
+interference top_shell LED1_Power_LightPipe 0.0 mm3
+interference top_shell LED2_GPS_LightPipe 0.0 mm3
+interference top_shell LED3_Spare_LightPipe 0.0 mm3
+mesh 2.1, KT 1.1, KB 3.0: 130828 nodes, shell 21552 mm3
+Traceback (most recent call last):
+  File "simulation/Z22b/../fea2.py", line 159, in <module>
+    for size, k in [tuple(map(float, a.split(":"))) for a in sys.argv[3:]]: run(size, k)
+                                                                            ~~~^^^^^^^^^
+  File "simulation/Z22b/../fea2.py", line 151, in run
+    fl = w[(abs(X[:, 2] - ns['FLOOR_T']) < .02) & (ax < 11) & (ay > 5) & (ay < 24)].max(); bb = w[(abs(X[:, 2] - Z0) < .02) & (ax < 10.2) & (ay > 5) & (ay < 24)].min()
+  File ".venv/lib/python3.13/site-packages/numpy/_core/_methods.py", line 44, in _amax
+    return umr_maximum(a, axis, None, out, keepdims, initial, where)
+ValueError: zero-size array to reduction operation maximum which has no identity
+exit 1
+
+recovered from pl/m.dat after the gap check failed:
+6.5 kN max plastic strain 37.7 percent
+8.0 kN max plastic strain 66.3 percent
+battery seat rejected

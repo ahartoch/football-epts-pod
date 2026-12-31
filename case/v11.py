@@ -59,12 +59,13 @@ SHELL = OUTER - CAVITY
 BELOW = Pos(0, 0, SEAM_Z / 2) * Box(200, 200, SEAM_Z)
 ABOVE = Pos(0, 0, SEAM_Z + 10) * Box(200, 200, 20)
 
-# GCT USB4730 drawing rev A: body 10.0 x 4.66 above the PCB, nose 8.94 x 3.16 (0.80..3.96 above PCB), 1.47 long.
+# GCT USB4730 drawing A1: body 10.0 x 4.66 above the PCB, nose 8.94 x 3.16 (0.80..3.96 above PCB), 1.47 long, nose corner R1.28.
+# A sharp nose box hits the rounded panel lip; the drawing nose is rounded.
 PCB_TOP = PCB_Z0 + PCB_T
 TONGUE_W, TONGUE_END = 25.0, 36.9      # v8: PCB tongue passes between the end screws and carries J1
 J1_Z = PCB_TOP + 2.38                  # port centre
 J1_FACE = TONGUE_END + 0.13            # shell face, just beyond the board end (distances measured towards -Y)
-# GCT "Recommended Panel Spec": 0.9 gasket pocket 10.9 x 5.65, then a 0.9 lip with a 9.14 x 3.36 opening
+# GCT "Recommended Panel Spec": 0.9 gasket pocket 10.90 x 5.25 R1.60, then a 0.9 lip with a 9.14 x 3.36 R1.43 opening
 P_IN = J1_FACE + 0.1
 P_POCKET, P_OUT = P_IN + 0.9, P_IN + 1.8
 
@@ -89,7 +90,7 @@ def rounded_outline(inset, z0, z1):
     return bp.part
 
 port_boss = xbox(P_IN, YEND - WALL + 0.1, 17.0, 8.0)     # wider backing frame around the opening
-port_cuts = (xbox(P_IN - 0.01, P_POCKET, 10.9, 5.65, 1.6) + xbox(P_POCKET - 0.01, P_OUT + 0.01, 9.14, 3.36, 1.43)
+port_cuts = (xbox(P_IN - 0.01, P_POCKET, 10.90, 5.25, 1.60) + xbox(P_POCKET - 0.01, P_OUT + 0.01, 9.14, 3.36, 1.43)
              + xbox(P_OUT, YEND + 1, 12.5, 6.6, 2.8))        # outer recess for the plug overmould
 
 # 1. BOTTOM SHELL (Z = 0 .. SEAM_Z)
@@ -324,8 +325,9 @@ with BuildPart() as bp_pcb:
     # GCT USB4730 receptacle J1 (+X edge): body, then the nose that carries the gasket
     with Locations((0, -(J1_FACE - 3.325), PCB_TOP + 2.33)):
         Box(10.0, 6.65, 4.66)
+    nose = Box(8.94, 1.47, 3.16, mode=Mode.PRIVATE)   # do not also leave a sharp nose at the origin
     with Locations((0, -(J1_FACE + 0.735), J1_Z)):
-        Box(8.94, 1.47, 3.16)
+        add(nose.fillet(1.28, nose.edges().filter_by(Axis.Y)))
     # microSD socket J3 on Top and the inserted card (loads from the -X board edge with the pod open)
     with Locations((-5.57, 11.15, PCB_TOP + 0.725)):
         Box(12.06, 12.7, 1.45)

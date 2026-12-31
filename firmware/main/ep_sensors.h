@@ -34,7 +34,10 @@ esp_err_t ep_sensors_read_12axis(epts_imu12_sample_t *out);
 esp_err_t ep_imu_fifo_flush(void);
 esp_err_t ep_imu_fifo_read(ep_imu_frame_t *frames, size_t *count, size_t *left, int16_t *temp_raw, bool *overflow);
 esp_err_t ep_highg_poll(int16_t xyz[3], bool *fresh, bool *overrun);
+/* ESP_ERR_NOT_FINISHED when the magnetometer has no new sample yet; the previous values stay unread. */
 esp_err_t ep_mag_read(int16_t xyz[3]);
+/* Cell voltage from U2, in volts. Negative when the gauge has no valid reading. */
+float ep_gauge_cell_v(void);
 
 /* Power & GNSS safe rail control */
 void ep_gnss_power_on(void);

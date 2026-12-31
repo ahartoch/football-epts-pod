@@ -34,10 +34,13 @@ static void io_init(void) {
 }
 
 static bool usb_present(void) {
-    static bool last;
+    static bool last, known;
     bool now;
-    if (ep_charger_usb_present(&now) == ESP_OK) last = now;   /* keep the last answer on a bus error */
-    return last;
+    if (ep_charger_usb_present(&now) == ESP_OK) {
+        last = now;
+        known = true;
+    }
+    return known && last;   /* a failed first read must not look like a missing cable */
 }
 
 static void service_charger(uint32_t tick) {
@@ -84,11 +87,16 @@ static void transfer_mode(bool sensors_ok) {
     }
 }
 
-static void record_mode(void) {
+static float battery_v(void) {
+    const float cell = ep_gauge_cell_v();
+    return cell > 0.0f ? cell : ep_charger_read_vsys();
+}
+
+static void record_mode(bool sensors_ok) {
     esp_err_t err = ep_rec_start();
     if (err != ESP_OK) ESP_LOGE(TAG, "Cannot record: %s", esp_err_to_name(err));
     bool released = false;     /* the press that switched the pod on must not switch it off again */
-    uint32_t held = 0, low = 0, failed_s = 0;
+    uint32_t held = 0, low = 0, unread = 0, failed_s = 0;
     TickType_t wake = xTaskGetTickCount();
     for (uint32_t tick = 1;; tick++) {
         const bool pressed = gpio_get_level(PIN_PWR_BTN_N) == 0;
@@ -101,20 +109,28 @@ static void record_mode(void) {
             esp_restart();
         }
         if (tick % 100 == 0) {
-            const float v = ep_charger_read_vsys();   /* negative = no valid reading, ignored */
+            const float v = battery_v();   /* cell voltage; charger VSYS only if the gauge does not answer */
             ep_rec_status(v);
-            low = v > 0.0f && v < LOW_BATTERY_V ? low + 1 : 0;
-            if (low >= 3) power_off("battery low");
+            if (v > 0.0f) {
+                unread = 0;
+                low = v < LOW_BATTERY_V ? low + 1 : 0;
+                if (low >= 3) power_off("battery low");
+            } else {
+                low = 0;
+                if (unread < 5 && ++unread == 5) ESP_LOGE(TAG, "No battery reading; still recording");   /* a bus fault must not end a match */
+            }
             if (ep_rec_state() != EP_REC_RUNNING && ++failed_s >= 120) power_off("not recording");
         }
         service_charger(tick);
 
         const bool ok = ep_rec_state() == EP_REC_RUNNING;
         /* Short flashes instead of steady light save about 8 mA over a session.
-         * Red: flash every 2 s = on. Green: flash every 2 s = 3D fix, slow blink = searching.
+         * Red: flash every 2 s = on; slow blink = a motion sensor failed or the battery
+         * cannot be read; whatever still works is recorded.
+         * Green: flash every 2 s = 3D fix, slow blink = searching.
          * Blue: flash every 2 s = heart-rate strap connected, fast blink = NOT recording (card missing, full or failed). */
         const uint32_t phase = tick % 200;
-        gpio_set_level(PIN_LED1_PWR_R, phase < 6);
+        gpio_set_level(PIN_LED1_PWR_R, sensors_ok && unread < 5 ? phase < 6 : (tick / 50) % 2);
         gpio_set_level(PIN_LED2_GPS_G, ok && (ep_rec_has_fix() ? phase >= 20 && phase < 26 : (tick / 50) % 2));
         gpio_set_level(PIN_LED3_SPARE_B, ok ? ep_hr_active() && phase >= 40 && phase < 46 : (tick / 10) % 2);
         vTaskDelayUntil(&wake, pdMS_TO_TICKS(10));
@@ -131,6 +147,7 @@ void app_main(void) {
     if (sensors != ESP_OK) ESP_LOGE(TAG, "Motion sensor problem: %s", esp_err_to_name(sensors));
 
     vTaskDelay(pdMS_TO_TICKS(100));
+    for (int i = 0; i < 10 && !usb_present(); i++) vTaskDelay(pdMS_TO_TICKS(20));
     if (usb_present()) transfer_mode(sensors == ESP_OK);
-    else record_mode();
+    else record_mode(sensors == ESP_OK);
 }

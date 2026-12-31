@@ -365,8 +365,8 @@ esp_err_t ep_cal_mag_sweep_finish(void) {
     s_mag_sweeping = false;
     ep_charger_set_paused(false);
     const uint32_t n = s_mag_samples;
-    if (n < 1000) {
-        ESP_LOGE(TAG, "Only %lu samples; turn the pod for at least 10 s", (unsigned long)n);
+    if (n < 1800) {   /* 20 s gives at most 2000; leave room for late or skipped samples */
+        ESP_LOGE(TAG, "Only %lu samples; turn the pod for at least 20 s", (unsigned long)n);
         return ESP_ERR_INVALID_STATE;
     }
     /* Median of three neighbours: removes single bad readings, which would otherwise dominate the fit. The

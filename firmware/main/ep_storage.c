@@ -17,7 +17,7 @@ static sdmmc_slot_config_t slot_config(void) {
     slot.d2 = PIN_SD_D2;
     slot.d3 = PIN_SD_D3;
     slot.cd = PIN_SD_CD_N;
-    slot.flags |= SDMMC_SLOT_FLAG_INTERNAL_PULLUP;   /* adds to the external 10k; also pulls up card detect */
+    slot.flags |= SDMMC_SLOT_FLAG_INTERNAL_PULLUP;   /* card detect has no external pull-up on Rev D */
     return slot;
 }
 

@@ -140,18 +140,16 @@ def run(size, k_found):
         if q[0].isdigit(): cur.append([float(x) for x in q]); continue
         if l.strip().startswith(("S T E P", "INCREMENT")): continue
         cur = []; (bs if "stress" in l else pe).append(cur)      # heading line
-    X = np.array([P[n] for n in ids]); cen = lambda e: np.mean([P[n] for n in tets[int(e) - 1][:4]], axis=0); vol = np.zeros(len(tets) + 1)
-    for i, t in enumerate(tets, 1):
-        p = [np.array(P[n]) for n in t[:4]]; vol[i] = abs(np.dot(np.cross(p[1] - p[0], p[2] - p[0]), p[3] - p[0])) / 6
+    X = np.array([P[n] for n in ids]); cen = lambda e: np.mean([P[n] for n in tets[int(e) - 1][:4]], axis=0)
     for F, U, p, s in zip((6500, 8000), us, pe, bs):
-        p, s, w = np.array(p), np.array(s), U[:, 2]; o = np.argsort(-p[:, 2]); vv = vol[p[:, 0].astype(int)] / 4; ax, ay = abs(X[:, 0]), X[:, 1]
+        p, s, w = np.array(p), np.array(s), U[:, 2]; o = np.argsort(-p[:, 2]); ax, ay = abs(X[:, 0]), X[:, 1]
         react = -(sum(k_found * a * (U[ix[n], 2] + max(P[n][2], 0)) for n, a in ba.items()))
         hot = {}
         for q in o[:400]: hot.setdefault(tuple(int(round(c / 3) * 3) for c in cen(p[q, 0])), (round(p[q, 2] * 100, 1), tuple(round(float(c), 1) for c in cen(p[q, 0]))))
         fl = w[(abs(X[:, 2] - ns['FLOOR_T']) < .02) & (ax < 11) & (ay > 5) & (ay < 24)].max(); bb = w[(abs(X[:, 2] - Z0) < .02) & (ax < 10.2) & (ay > 5) & (ay < 24)].min()
         zr = H - ns['ROOF_T'] + .7; an = w[(abs(X[:, 2] - zr) < .02) & (ax < 6.2) & (ay > -21.7) & (ay < -9.3)].min(); bt = w[(abs(X[:, 2] - Z1) < .02) & (ax < 6.2) & (ay > -21.7) & (ay < -9.3)].max()
         nu = .15; ex, ey = (s[:, 2] - nu * (s[:, 3] + s[:, 4])) / E_FR4, (s[:, 3] - nu * (s[:, 2] + s[:, 4])) / E_FR4; ee = np.maximum(abs(ex), abs(ey)) * 1e6; inn = np.array([abs(cen(e)[0]) < 13.5 for e in s[:, 0]])
-        print(f"RESULT {F/1e3} kN (balance {react:.0f} N): plastic strain max {p[o[0], 2]:.1%}, volume >4%: {vv[p[:, 2] > .04].sum():.2f} mm3, >6%: {vv[p[:, 2] > .06].sum():.2f} mm3 | battery gap loss {fl - bb:.2f} antenna gap loss {bt - an:.2f} | board strain 99% {np.percentile(ee[inn], 99):.0f} max {ee[inn].max():.0f} ue, clamp stress max {abs(s[:, 4]).max():.0f} MPa")
+        print(f"RESULT {F/1e3} kN (balance {react:.0f} N): plastic strain max {p[o[0], 2]:.1%} | battery gap loss {fl - bb:.2f} antenna gap loss {bt - an:.2f} | board strain 99% {np.percentile(ee[inn], 99):.0f} max {ee[inn].max():.0f} ue, clamp stress max {abs(s[:, 4]).max():.0f} MPa")
         print("   hot", list(hot.values())[:7], flush=True)
     if len(us) < 2: print("DID NOT FINISH", open("pl/m.sta").read().split("\n")[-2])
 

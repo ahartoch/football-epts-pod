@@ -98,6 +98,23 @@ bool ep_gnss_configure(void) {
         { 0x20910007, 1 },                   /* UBX-NAV-PVT on UART1 */
         { 0x20910039, 1 },                   /* UBX-NAV-DOP on UART1 */
     };
+    /* 1 Hz pulse, only while locked to GNSS time. tools/ept_convert.py snaps each pulse to a whole
+     * second, so a free-running pulse before the fix would shift the time of a short recording.
+     * These match the receiver defaults apart from the time grid. Keys: UBX-21035062 CFG-TP. */
+    static const ep_ubx_cfg_t pulse[] = {
+        { 0x20050023, 1 },            /* CFG-TP-PULSE_DEF = FREQ */
+        { 0x20050030, 1 },            /* CFG-TP-PULSE_LENGTH_DEF = LENGTH */
+        { 0x40050024, 1 },            /* CFG-TP-FREQ_TP1, Hz, unlocked */
+        { 0x40050025, 1 },            /* CFG-TP-FREQ_LOCK_TP1, Hz, locked to GNSS time */
+        { 0x40050004, 0 },            /* CFG-TP-LEN_TP1, us: 0 = no pulse until locked */
+        { 0x40050005, 100000 },       /* CFG-TP-LEN_LOCK_TP1, us */
+        { 0x10050009, 1 },            /* CFG-TP-USE_LOCKED_TP1 */
+        { 0x10050008, 1 },            /* CFG-TP-SYNC_GNSS_TP1 */
+        { 0x1005000a, 1 },            /* CFG-TP-ALIGN_TO_TOW_TP1; 10 Hz divides one second */
+        { 0x1005000b, 1 },            /* CFG-TP-POL_TP1, rising edge */
+        { 0x2005000c, 1 },            /* CFG-TP-TIMEGRID_TP1 = GPS */
+        { 0x10050007, 1 },            /* CFG-TP-TP1_ENA */
+    };
     static const int bauds[] = { RUN_BAUD, 9600, 38400 };   /* already set, datasheet default, protocol default */
     uint8_t buf[64];
     const size_t len = ep_ubx_valset(buf, sizeof(buf), port, 3);
@@ -110,7 +127,7 @@ bool ep_gnss_configure(void) {
         uart_flush_input(PORT);
         if (!send_and_ack(signals, 9)) continue;
         vTaskDelay(pdMS_TO_TICKS(600));      /* the receiver restarts its radio after a signal change */
-        if (send_and_ack(rate, 4)) return true;
+        if (send_and_ack(rate, 4) && send_and_ack(pulse, 12)) return true;
     }
     ESP_LOGW(TAG, "Receiver does not answer");
     return false;

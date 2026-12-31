@@ -4,12 +4,12 @@ For `../board/football-epts-pod.kicad_pcb` (BQ25628 charger, microSD, USB-C on t
 
 **Never run on real hardware.** It compiles for the ESP32-S3 with ESP-IDF v5.5.7, and its calibration, GPS-message and
 file-format code passes tests against a simulated pod (`sh test_host/run.sh`). Sensor, card, GPS, USB and
-charging behaviour all still need checking on the first boards.
+charging behaviour all still need checking on the first boards. This branch prepares that first session; see `BRINGUP.md`.
 
 ## How the pod behaves
 | Situation | What it does | Lights |
 |---|---|---|
-| Press SW1, no USB | Records until SW1 is held 3 s or the battery falls to 3.2 V | Red flashes every 2 s. Blue flashes every 2 s with a heart-rate strap connected. Green blinks steadily while searching, then flashes every 2 s with a 3D GPS fix |
+| Press SW1, no USB | Records until SW1 is held 3 s or the cell falls to 3.2 V. Keeps recording if the battery cannot be read | Red flashes every 2 s, or blinks slowly if a motion sensor failed or the battery cannot be read for 5 s. Blue flashes every 2 s with a heart-rate strap connected. Green blinks steadily while searching, then flashes every 2 s with a 3D GPS fix |
 | Card missing, full or failed | Does not record; switches off after 2 min | Blue blinks fast |
 | USB-C plugged in | Closes the recording, charges, card appears as a USB drive | Blue on. Red blinks slowly if a motion sensor failed |
 | USB-C unplugged | Switches off | |
@@ -24,8 +24,9 @@ cleaned by the pod. Use a FAT32 card of 8 to 32 GB (larger cards usually come as
 | H3LIS331DL high-g ±200 g | 1000 Hz |
 | LIS2MDL magnetometer | 100 Hz |
 | MAX-M10S GPS + Galileo: position, speed, HDOP, VDOP | 10 Hz |
+| MAX-M10S time pulse, used to line the recording up with GPS time | 1 Hz |
 
-About 16 kB/s, or roughly 115 MB for 2 hours and 455 MB for 8 hours. Recording needs at least 600 MB free on the card. Data is flushed about every 2 s. Raw sensor values are stored
+About 16 kB/s, or roughly 115 MB for 2 hours and 455 MB for 8 hours. Recording needs at least 600 MB free on the card. Data is flushed about every 2 s. Stopping also writes the motion frames and high-g samples that had not yet filled a group. Raw sensor values are stored
 together with the calibration, so a bad calibration can be corrected later.
 
 Convert to CSV on a computer (Python 3, nothing to install):

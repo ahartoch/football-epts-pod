@@ -13,6 +13,7 @@
 static const char *TAG = "EPTS_SENSORS";
 static i2c_master_bus_handle_t s_i2c_bus = NULL;
 static i2c_master_dev_handle_t s_dev_charger = NULL;
+static i2c_master_dev_handle_t s_dev_gauge = NULL;
 static i2c_master_dev_handle_t s_dev_lis2mdl = NULL;
 static i2c_master_dev_handle_t s_dev_h3lis = NULL;
 
@@ -36,6 +37,8 @@ esp_err_t ep_i2c_init(void) {
     i2c_device_config_t dev_cfg = { .dev_addr_length = I2C_ADDR_BIT_LEN_7, .scl_speed_hz = I2C_FREQ_HZ };
     dev_cfg.device_address = I2C_ADDR_BQ25628;
     ESP_ERROR_CHECK(i2c_master_bus_add_device(s_i2c_bus, &dev_cfg, &s_dev_charger));
+    dev_cfg.device_address = I2C_ADDR_MAX17048;
+    ESP_ERROR_CHECK(i2c_master_bus_add_device(s_i2c_bus, &dev_cfg, &s_dev_gauge));
     dev_cfg.device_address = I2C_ADDR_LIS2MDL;
     ESP_ERROR_CHECK(i2c_master_bus_add_device(s_i2c_bus, &dev_cfg, &s_dev_lis2mdl));
     dev_cfg.device_address = I2C_ADDR_H3LIS331DL;
@@ -167,10 +170,23 @@ esp_err_t ep_sensors_init(void) {
 }
 
 esp_err_t ep_mag_read(int16_t xyz[3]) {
+    uint8_t status = 0;
+    ESP_RETURN_ON_ERROR(i2c_reg_read(s_dev_lis2mdl, 0x67, &status, 1), TAG, "LIS2MDL status");
+    if ((status & 0x08) == 0) return ESP_ERR_NOT_FINISHED;   /* Zyxda: a new X/Y/Z set is ready */
     uint8_t b[6];
     const esp_err_t err = i2c_reg_read(s_dev_lis2mdl, 0x68 | 0x80, b, sizeof(b));
     if (err == ESP_OK) unpack3(b, xyz);
     return err;
+}
+
+float ep_gauge_cell_v(void) {
+    /* MAX17048 VCELL (0x02): 16-bit, 78.125 uV per count, most significant byte first */
+    const uint8_t reg = 0x02;
+    uint8_t r[2] = {0};
+    if (s_dev_gauge == NULL || i2c_master_transmit_receive(s_dev_gauge, &reg, 1, r, sizeof(r), 20) != ESP_OK) return -1.0f;
+    const uint16_t raw = (uint16_t)((r[0] << 8) | r[1]);
+    const float v = raw * 78.125e-6f;
+    return (v > 2.5f && v < 4.5f) ? v : -1.0f;
 }
 
 esp_err_t ep_highg_poll(int16_t xyz[3], bool *fresh, bool *overrun) {
@@ -214,7 +230,12 @@ esp_err_t ep_sensors_read_12axis(epts_imu12_sample_t *out) {
     bool fresh, overrun;
     ESP_RETURN_ON_ERROR(bmi_read(BMI_DATA, w, BMI_FRAME_WORDS), TAG, "BMI323");
     out->timestamp_us = esp_timer_get_time();
-    ESP_RETURN_ON_ERROR(ep_mag_read(m), TAG, "LIS2MDL");
+    esp_err_t mag = ep_mag_read(m);
+    for (int i = 0; mag == ESP_ERR_NOT_FINISHED && i < 5; i++) {
+        vTaskDelay(pdMS_TO_TICKS(2));
+        mag = ep_mag_read(m);
+    }
+    ESP_RETURN_ON_ERROR(mag, TAG, "LIS2MDL");
     ESP_RETURN_ON_ERROR(ep_highg_poll(h, &fresh, &overrun), TAG, "H3LIS331DL");
     if (w[0] == INT16_MIN || w[3] == INT16_MIN) return ESP_ERR_INVALID_STATE;   /* 0x8000 = no data yet */
     out->bmi_ax = w[0]; out->bmi_ay = w[1]; out->bmi_az = w[2];
@@ -228,6 +249,7 @@ esp_err_t ep_sensors_read_12axis(epts_imu12_sample_t *out) {
 void ep_gnss_power_on(void) {
     gpio_set_direction(PIN_GNSS_EN, GPIO_MODE_OUTPUT);
     gpio_set_level(PIN_GNSS_EN, 1);
+    /* RESET_N is left undriven: the receiver pulls it up itself, and driving it before V_IO is up exceeds its limit */
 }
 
 void ep_gnss_power_off_safe(void) {

@@ -60,7 +60,7 @@ typedef struct __attribute__((packed)) {
 } ept_record_header_t;
 
 typedef struct __attribute__((packed)) {
-    uint16_t vsys_mv;
+    uint16_t vsys_mv;   /* battery voltage in mV: cell from U2 when it answers, otherwise charger VSYS */
     uint16_t imu_overflows;     /* BMI323 FIFO filled up: samples lost */
     uint32_t highg_overruns;    /* H3LIS331DL sample overwritten before it was read */
     uint32_t dropped_records;   /* card too slow: no free block */
