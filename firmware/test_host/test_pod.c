@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "ep_bmi_sc.h"
 #include "ep_cal.h"
 #include "ep_charger.h"
 #include "ep_logfmt.h"
@@ -27,6 +28,38 @@ static double R[3][3] = {{1,0,0},{0,1,0},{0,0,1}}, w_pod[3], now_s;
 static double noise = 1, shake; static int fail_read, swap_mag, glitch;
 static const double A_BIAS[3] = {.031,-.022,.045}, A_GAIN[3] = {1.012,.991,1.006}, G_BIAS[3] = {.8,-1.1,.45},
     M_HARD[3] = {310,-190,420}, M_GAIN[3] = {1.06,.97,.99}, H_BIAS[3] = {1.9,-2.4,.8}, FIELD[3] = {0,200,-440};
+/* Gyro gain error of the simulated chip, and the correction loaded in it (1 step = 12.5/64 %) */
+static const double G_ERR[3] = {.024,-.017,.0295}; static uint8_t chip_gain[3]; static int sc_fail;
+static double g_scale(int i) { return (1 + G_ERR[i]) * (1 + ep_bmi_gain_percent(chip_gain[i]) / 100); }
+esp_err_t ep_gyro_use_gain(const uint8_t g[3]) { memcpy(chip_gain, g, 3); return ESP_OK; }
+esp_err_t ep_gyro_self_cal(uint8_t g[3]) {
+    if (sc_fail) return ESP_ERR_INVALID_RESPONSE;
+    for (int i = 0; i < 3; i++) g[i] = (uint8_t)(lround((1 / (1 + G_ERR[i]) - 1) * 100 / (12.5 / 64)) & 0x7F);
+    return ep_gyro_use_gain(g);
+}
+/* Simulated BMI323 registers, following the datasheet's start sequence and refusing anything out of order */
+static uint16_t rg[128], ext_sel; static int engine, t_ms, sc_t, moved, late, no_ready, order_bad; static uint16_t sc_gain[3];
+static void chip_reset(void) { memset(rg, 0, sizeof(rg)); rg[0x20] = 0x28; ext_sel = 7; engine = t_ms = sc_t = order_bad = 0; }
+static esp_err_t rd(uint8_t r, uint16_t *v) {
+    if (r == 0x11) {
+        rg[r] = engine && !no_ready && t_ms >= 40 ? 0x0001 : 0;
+        if (sc_t) {
+            const int el = t_ms - sc_t;
+            if (moved && el > 100) rg[r] = 0x0019; else if (late || el < 350) rg[r] = 0x0805;
+            else { rg[r] = 0x0035; if (ext_sel & 4) for (int i = 0; i < 3; i++) rg[0x67 + 2 * i] = sc_gain[i]; }
+        }
+    }
+    if (r == 0x43) rg[r] = engine ? 2 : 0;
+    *v = rg[r]; return ESP_OK;
+}
+static esp_err_t wr(uint8_t r, uint16_t v) {
+    if (sc_t) order_bad = 1;                                                    /* no changes while it runs */
+    if (r == 0x40) { engine = v == 1 && rg[0x12] == 0x012C && rg[0x14] == 1 && (rg[0x20] >> 12) == 0; if (!engine) order_bad = 1; }
+    if (r == 0x42 && rg[0x41] == 0x26) ext_sel = v;
+    if (r == 0x7E && v == 0x0101) { const int odr = rg[0x20] & 15; if ((rg[0x20] >> 12) != 7 || odr < 6 || odr > 9 || !engine) order_bad = 1; sc_t = t_ms; }
+    rg[r] = v; return ESP_OK;
+}
+static void dl(uint32_t ms) { t_ms += (int)ms; }
 static double g01(void) { double s = 0; for (int i = 0; i < 12; i++) s += rand() / (double)RAND_MAX; return s - 6; }
 static int16_t q(double v) { return (int16_t)lround(fmax(-32768, fmin(32767, v))); }
 static void step(double dt) {
@@ -48,7 +81,7 @@ esp_err_t ep_sensors_read_12axis(epts_imu12_sample_t *o) {
     for (int i = 0; i < 3; i++) {
         double up = R[i][2], f = R[i][0]*FIELD[0]+R[i][1]*FIELD[1]+R[i][2]*FIELD[2];
         a[i] = up * A_GAIN[i] + A_BIAS[i] + noise * .0025 * g01() + shake * g01();
-        g[i] = w_pod[i] + G_BIAS[i] + noise * .1 * g01();
+        g[i] = (w_pod[i] + G_BIAS[i]) * g_scale(i) + noise * .1 * g01();
         m[i] = f * M_GAIN[i] + M_HARD[i] + noise * 3 * g01();
         h[i] = up + H_BIAS[i] + noise * .33 * g01();
     }
@@ -84,8 +117,11 @@ int main(int argc, char **argv) {
     fail_read = 1; T("dead sensor: gyro calibration refused, not marked valid", !cmd("CAL GYRO") && FLAGS == 0 && WHY("Sensor read failed")); fail_read = 0;
     shake = .1; T("moving pod: refused", !cmd("CAL GYRO") && FLAGS == 0 && WHY("moved")); shake = 0;
     w_pod[2] = 30; T("slowly turning pod: refused", !cmd("CAL GYRO") && FLAGS == 0 && WHY("turning")); w_pod[2] = 0;
+    T("  refused steps leave the old gyro gain in the chip", !chip_gain[0] && !chip_gain[1] && !chip_gain[2]);
+    sc_fail = 1; T("gyro self-calibration fails: refused", !cmd("CAL GYRO") && FLAGS == 0); sc_fail = 0;
     T("gyro", cmd("CAL GYRO") && FLAGS == EP_CAL_VALID_GYRO);
     T("  temperature comes from the sensor (31.5 C)", fabsf(ep_cal_get()->gyro_cal_temp_c - 31.5f) < .1f);
+    T("  gain correction kept with the calibration", !memcmp(ep_cal_get()->gyro_dgain, chip_gain, 3) && chip_gain[0] == 128 - 12);
     T("solve before all faces: refused", !cmd("CAL ACCEL_SOLVE") && WHY("all 6 faces"));
     face_up(1); T("wrong side up: refused", !cmd("CAL ACCEL_FACE 0") && WHY("Wrong side"));
     T("bad face numbers: refused", !cmd("CAL ACCEL_FACE 6") && !cmd("CAL ACCEL_FACE x") && !cmd("CAL ACCEL_FACE"));
@@ -115,6 +151,21 @@ int main(int argc, char **argv) {
     ep_cal_reset_defaults(); assert(ep_cal_init() == 0); T("calibration survives a restart", !memcmp(&saved, ep_cal_get(), sizeof(saved)));
     nvs[40] ^= 1; assert(ep_cal_init() == 0); T("damaged saved calibration is rejected", FLAGS == 0); nvs[40] ^= 1; ep_cal_init();
 
+    memset(chip_gain, 0, 3); T("reset command clears the gain in the chip too", (chip_gain[0] = 9) && cmd("CAL RESET") && !chip_gain[0]);
+    ep_cal_init(); ep_gyro_use_gain(ep_cal_get()->gyro_dgain);   /* as main.c does at start-up */
+    T("  and the saved one comes back at the next start", chip_gain[0] && !memcmp(chip_gain, saved.gyro_dgain, 3));
+
+    const ep_bmi_io_t io = { rd, wr, dl }; uint8_t gg[3] = {1, 2, 3}; const uint8_t was[3] = {1, 2, 3};
+    #define SC(a, b, c) (chip_reset(), sc_gain[0] = a, sc_gain[1] = b, sc_gain[2] = c, ep_bmi_gyro_self_cal(&io, gg))
+    T("gyro self-calibration: datasheet sequence, sensitivity only", SC(124, 2, 7) == ESP_OK && !order_bad && ext_sel == 5 && gg[0] == 124 && gg[1] == 2 && gg[2] == 7);
+    T("  124 is read as -0.78 %", fabsf(ep_bmi_gain_percent(124) + .78125f) < 1e-6f && ep_bmi_gain_percent(7) > 1.36f);
+    memcpy(gg, was, 3); int r1 = 1;
+    moved = 1; r1 &= SC(1, 1, 1) != ESP_OK && WHY("moved"); moved = 0;
+    late = 1; r1 &= SC(1, 1, 1) != ESP_OK && WHY("did not finish"); late = 0;
+    no_ready = 1; r1 &= SC(1, 1, 1) != ESP_OK && WHY("not ready"); no_ready = 0;
+    r1 &= SC(1, 40, 1) != ESP_OK && WHY("not believable");
+    T("  moved, stuck, dead or absurd results: refused, old gain kept", r1 && !memcmp(gg, was, 3));
+
     ep_ubx_parser_t p = {0}; uint8_t f[160]; int got = 0;
     ep_ubx_cfg_t it[] = {{0x40520001,115200},{0x30210001,100},{0x20910007,1},{0x10740002,0}};
     size_t n = ep_ubx_valset(f, sizeof(f), it, 4);
@@ -125,6 +176,13 @@ int main(int argc, char **argv) {
     n = ep_ubx_valset(f, sizeof(f), pulse, 12);
     const uint8_t want_pulse[] = {0xB5,0x62,0x06,0x8A,0x4C,0x00,0x00,0x01,0x00,0x00,0x23,0x00,0x05,0x20,0x01,0x30,0x00,0x05,0x20,0x01,0x24,0x00,0x05,0x40,0x01,0x00,0x00,0x00,0x25,0x00,0x05,0x40,0x01,0x00,0x00,0x00,0x04,0x00,0x05,0x40,0x00,0x00,0x00,0x00,0x05,0x00,0x05,0x40,0xA0,0x86,0x01,0x00,0x09,0x00,0x05,0x10,0x01,0x08,0x00,0x05,0x10,0x01,0x0A,0x00,0x05,0x10,0x01,0x0B,0x00,0x05,0x10,0x01,0x0C,0x00,0x05,0x20,0x01,0x07,0x00,0x05,0x10,0x01,0xD8,0xC5};
     T("GPS time-pulse settings message is byte-exact", n == sizeof(want_pulse) && !memcmp(f, want_pulse, sizeof(want_pulse)));
+    uint8_t poll[8]; const uint8_t want_poll[] = {0xB5,0x62,0x0A,0x04,0,0,0x0E,0x34};
+    ep_ubx_poll(poll, UBX_CLASS_MON, UBX_MON_VER); T("receiver version request is byte-exact", !memcmp(poll, want_poll, 8));
+    uint8_t gp[92] = {0}; gp[20] = 3; gp[21] = 1; gp[23] = 6; gp[40] = 0x88; gp[41] = 0x13; gp[68] = 0xE8; gp[69] = 3;   /* exactly on every limit */
+    int gate = ep_pvt_good(gp);
+    #define BAD(at, v) do { uint8_t c_[92]; memcpy(c_, gp, 92); c_[at] = v; gate &= !ep_pvt_good(c_); } while (0)
+    BAD(20, 2); BAD(21, 0); BAD(23, 5); BAD(40, 0x89); BAD(42, 1); BAD(68, 0xE9); BAD(78, 1);
+    T("GPS-ready light: good fix accepted, each kind of poor fix refused", gate);
     const char *junk = "$GNGGA,\xB5\xB5"; for (size_t i = 0; i < strlen(junk); i++) got += ep_ubx_feed(&p, (uint8_t)junk[i]);
     for (size_t i = 0; i < n; i++) got += ep_ubx_feed(&p, f[i]);
     T("GPS parser finds a message after junk", got == 1 && p.id == 0x8A);
@@ -148,6 +206,13 @@ int main(int argc, char **argv) {
             v[4] = 2026 & 255; v[5] = 2026 >> 8; v[6] = 12; v[7] = 30; v[8] = 18; v[9] = 5; v[10] = (uint8_t)(ms2 / 2000); v[11] = 7;
             int32_t nano = (ms2 % 2000) * 500000, lon = 21234567, lat = 414321234, gs = 7250; memcpy(v + 16, &nano, 4); v[20] = 3; v[21] = 1; v[23] = 17;
             memcpy(v + 24, &lon, 4); memcpy(v + 28, &lat, 4); memcpy(v + 60, &gs, 4); d[6] = 140; d[10] = 111; d[12] = 85;
+            if (ms2 % 2000 == 0) {   /* 3 satellites used at 40 dBHz, one weak and unused; no interference */
+                uint8_t sat[8 + 48] = {0}, rf[28] = {0}, ver[70] = "ROM SPG 5.10"; sat[4] = 1; sat[5] = 4; rf[1] = 1; rf[5] = 1;
+                for (int k = 0; k < 4; k++) { sat[10 + 12 * k] = k < 3 ? 40 : 12; sat[16 + 12 * k] = k < 3 ? 0x0F : 0x04; }
+                memcpy(ver + 40, "MOD=MAX-M10S", 12);
+                ADD(EPT_REC_SAT, t, sat, sizeof(sat), NULL, 0); ADD(EPT_REC_RF, t, rf, sizeof(rf), NULL, 0);
+                if (ms2 == 0) ADD(EPT_REC_GNSSVER, t, ver, sizeof(ver), NULL, 0);
+            }
             ADD(EPT_REC_PVT, t + 60000, v, 92, NULL, 0); ADD(EPT_REC_DOP, t + 61000, d, 18, NULL, 0);
         }
         if (ms2 % 2000 == 700) { const uint8_t hr[] = {0x16, 150, 0x9A, 1, 0x90, 1}; ADD(EPT_REC_HR, t, hr, sizeof(hr), NULL, 0); }

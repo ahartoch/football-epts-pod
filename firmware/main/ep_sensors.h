@@ -25,6 +25,12 @@ typedef struct { int16_t v[6]; } ep_imu_frame_t;   /* ax ay az gx gy gz */
 esp_err_t ep_i2c_init(void);
 /* Starts all three motion sensors; returns an error if any did not answer correctly. */
 esp_err_t ep_sensors_init(void);
+/* Gyro gain correction (three BMI323 register values, chip axes). The chip forgets it at every power-up, so set it before
+ * ep_sensors_init. Later calls restart the BMI323 with the new values; wait time included. */
+esp_err_t ep_gyro_use_gain(const uint8_t gain[3]);
+/* Runs the chip's own sensitivity calibration; the pod must be still. The chip is always set up again afterwards:
+ * with the new gain, also returned in gain[], or with the previous one if anything failed. Not while recording. */
+esp_err_t ep_gyro_self_cal(uint8_t gain[3]);
 /* One snapshot of all 12 axes (calibration and live view). Any sensor error is returned, never zeros. */
 esp_err_t ep_sensors_read_12axis(epts_imu12_sample_t *out);
 

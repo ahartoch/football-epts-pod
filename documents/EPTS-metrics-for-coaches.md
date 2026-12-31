@@ -4,7 +4,7 @@ Baseline: Yoomedoo Stats Hub, viewed 30 December 2026. Our pod adds motion, impa
 
 **Yoomedoo** column: Yes = shown there today. Part = a simpler version. No = not seen in the pages viewed.
 **Confidence**: High = direct and well established. Medium = useful, settings matter. Test = must be proven on our pod first.
-Every threshold is a starting point and must be adjustable. **The pod records the data; the software that calculates these metrics is not built yet.**
+Every threshold is a starting point and must be adjustable. **The pod records the data. Only distance, top speed, sprints, accelerations and the data quality verdict are calculated so far (`DATA-QUALITY.md`).**
 
 ## 1. Volume and speed (GPS)
 

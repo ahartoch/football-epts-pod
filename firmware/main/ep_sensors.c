@@ -1,6 +1,7 @@
 #include "ep_sensors.h"
 #include <string.h>
 #include "board_pins.h"
+#include "ep_bmi_sc.h"
 #include "ep_charger.h"
 #include "driver/i2c_master.h"
 #include "driver/spi_master.h"
@@ -58,10 +59,12 @@ esp_err_t ep_i2c_init(void) {
 #define BMI_FIFO_CONF     0x36
 #define BMI_FIFO_CTRL     0x37
 #define BMI_CMD           0x7E
+#define BMI_GYR_DGAIN_X   0x67   /* Y 0x69, Z 0x6B */
 #define BMI_FRAME_WORDS   7
 #define BMI_FIFO_WORDS    1024
 
 static spi_device_handle_t s_bmi = NULL;
+static uint8_t s_gyro_gain[3];
 static DMA_ATTR uint8_t s_bmi_tx[4 + EP_IMU_FIFO_MAX * BMI_FRAME_WORDS * 2];
 static DMA_ATTR uint8_t s_bmi_rx[4 + EP_IMU_FIFO_MAX * BMI_FRAME_WORDS * 2];
 
@@ -85,6 +88,9 @@ static esp_err_t bmi_write(uint8_t reg, uint16_t v) {
     return spi_device_polling_transmit(s_bmi, &t);
 }
 
+static esp_err_t bmi_reset(void);
+static esp_err_t bmi_configure(void);
+
 static esp_err_t bmi_init(void) {
     const spi_bus_config_t bus = {
         .mosi_io_num = PIN_IMU_SPI_MOSI,
@@ -97,7 +103,10 @@ static esp_err_t bmi_init(void) {
     const spi_device_interface_config_t dev = {
         .clock_speed_hz = 8 * 1000 * 1000, .mode = 0, .spics_io_num = PIN_IMU_SPI_CS, .queue_size = 1 };
     ESP_RETURN_ON_ERROR(spi_bus_add_device(SPI2_HOST, &dev, &s_bmi), TAG, "SPI device");
+    return bmi_configure();
+}
 
+static esp_err_t bmi_reset(void) {
     int16_t id = 0;
     bmi_read(BMI_CHIP_ID, &id, 1);                 /* dummy read switches the chip to SPI */
     ESP_RETURN_ON_ERROR(bmi_write(BMI_CMD, 0xDEAF), TAG, "BMI323 reset");
@@ -108,7 +117,15 @@ static esp_err_t bmi_init(void) {
         ESP_LOGE(TAG, "BMI323 not found (id 0x%04X)", (uint16_t)id);
         return ESP_ERR_NOT_FOUND;
     }
+    return ESP_OK;
+}
+
+static esp_err_t bmi_configure(void) {
+    ESP_RETURN_ON_ERROR(bmi_reset(), TAG, "BMI323 start");
     const uint16_t cfg[][2] = {
+        { BMI_GYR_DGAIN_X,     s_gyro_gain[0] },   /* gain correction: written while the sensors are off */
+        { BMI_GYR_DGAIN_X + 2, s_gyro_gain[1] },
+        { BMI_GYR_DGAIN_X + 4, s_gyro_gain[2] },
         { BMI_FIFO_CONF, 0x0E00 },   /* accel + gyro + temperature; must be set before the sensors start */
         { BMI_ACC_CONF,  0x703A },   /* high performance, ±16 g, 400 Hz, 200 Hz bandwidth */
         { BMI_GYR_CONF,  0x704A },   /* high performance, ±2000 dps, 400 Hz, 200 Hz bandwidth */
@@ -123,6 +140,29 @@ static esp_err_t bmi_init(void) {
         }
     }
     return ESP_OK;
+}
+
+esp_err_t ep_gyro_use_gain(const uint8_t gain[3]) {
+    memcpy(s_gyro_gain, gain, sizeof(s_gyro_gain));
+    if (s_bmi == NULL) return ESP_OK;      /* used by ep_sensors_init */
+    const esp_err_t err = bmi_configure();
+    vTaskDelay(pdMS_TO_TICKS(100));        /* gyro start-up and filter settling */
+    return err;
+}
+
+static esp_err_t sc_read(uint8_t reg, uint16_t *v) { return bmi_read(reg, (int16_t *)v, 1); }
+static void sc_delay(uint32_t ms) { vTaskDelay(pdMS_TO_TICKS(ms)); }
+
+esp_err_t ep_gyro_self_cal(uint8_t gain[3]) {
+    static const ep_bmi_io_t io = { sc_read, bmi_write, sc_delay };
+    uint8_t g[3];
+    memcpy(g, s_gyro_gain, sizeof(g));
+    esp_err_t err = bmi_reset();           /* also clears the old gain, as the datasheet asks */
+    if (err == ESP_OK) err = ep_bmi_gyro_self_cal(&io, g);
+    const esp_err_t back = ep_gyro_use_gain(g);
+    if (err != ESP_OK) return err;
+    if (back == ESP_OK) memcpy(gain, g, sizeof(g));
+    return back;
 }
 
 /* ---- U11 and U12 on I2C ---- */

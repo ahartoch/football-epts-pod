@@ -1,4 +1,5 @@
 #include "ep_cal.h"
+#include "ep_bmi_sc.h"
 #include "ep_logfmt.h"
 #include <float.h>
 #include <math.h>
@@ -238,7 +239,7 @@ static void mark_valid(uint32_t flag) {
     s_unsaved = true;
 }
 
-esp_err_t ep_cal_capture_gyro_bias(uint32_t samples) {
+static esp_err_t capture_gyro_bias(uint32_t samples) {
     ep_pod_sample_t m;
     const esp_err_t err = capture_still(samples, &m);
     if (err != ESP_OK) return err;
@@ -254,6 +255,19 @@ esp_err_t ep_cal_capture_gyro_bias(uint32_t samples) {
     s_still_ticks = 0;
     mark_valid(EP_CAL_VALID_GYRO);
     ESP_LOGI(TAG, "Gyro bias [%.3f, %.3f, %.3f] dps at %.1f C", m.gyr[0], m.gyr[1], m.gyr[2], m.temp_c);
+    return ESP_OK;
+}
+
+esp_err_t ep_cal_capture_gyro(uint32_t samples) {
+    uint8_t gain[3];
+    esp_err_t err = ep_gyro_self_cal(gain);
+    if (err != ESP_OK) return err;          /* the previous gain is back in the chip */
+    err = capture_gyro_bias(samples);       /* after the gain, because the gain changes it */
+    if (err != ESP_OK) {
+        if (ep_gyro_use_gain(s_cal.gyro_dgain) != ESP_OK) ESP_LOGE(TAG, "Could not restore the old gyro gain: restart the pod");
+        return err;
+    }
+    memcpy(s_cal.gyro_dgain, gain, sizeof(gain));
     return ESP_OK;
 }
 
@@ -464,9 +478,10 @@ bool ep_cal_handle_line(const char *line, const epts_imu12_sample_t *latest, ep_
     esp_err_t err = ESP_OK;
     const char *cmd = line[3] == ' ' ? line + 4 : "";
     if (strcmp(cmd, "STATUS") == 0) {
-        reply("CAL flags=0x%02lX accel=%d gyro=%d mag=%d highg=%d faces=0x%02X unsaved=%d\r\n", (unsigned long)s_cal.flags,
+        reply("CAL flags=0x%02lX accel=%d gyro=%d mag=%d highg=%d faces=0x%02X unsaved=%d gyro_gain=%.2f,%.2f,%.2f%%\r\n", (unsigned long)s_cal.flags,
               ep_cal_is_valid(EP_CAL_VALID_ACCEL), ep_cal_is_valid(EP_CAL_VALID_GYRO),
-              ep_cal_is_valid(EP_CAL_VALID_MAG), ep_cal_is_valid(EP_CAL_VALID_HIGHG), s_face_mask, s_unsaved);
+              ep_cal_is_valid(EP_CAL_VALID_MAG), ep_cal_is_valid(EP_CAL_VALID_HIGHG), s_face_mask, s_unsaved,
+              ep_bmi_gain_percent(s_cal.gyro_dgain[0]), ep_bmi_gain_percent(s_cal.gyro_dgain[1]), ep_bmi_gain_percent(s_cal.gyro_dgain[2]));
         return true;
     } else if (strcmp(cmd, "LIVE") == 0) {
         epts_imu12_cal_t c;
@@ -479,7 +494,7 @@ bool ep_cal_handle_line(const char *line, const epts_imu12_sample_t *latest, ep_
             return true;
         }
     } else if (strcmp(cmd, "GYRO") == 0) {
-        err = ep_cal_capture_gyro_bias(300);
+        err = ep_cal_capture_gyro(300);
     } else if (strncmp(cmd, "ACCEL_FACE ", 11) == 0 && cmd[11] >= '0' && cmd[11] <= '5' && cmd[12] == '\0') {
         err = ep_cal_capture_accel_face(cmd[11] - '0', 200);
     } else if (strcmp(cmd, "ACCEL_SOLVE") == 0) {
@@ -496,6 +511,7 @@ bool ep_cal_handle_line(const char *line, const epts_imu12_sample_t *latest, ep_
     } else if (strcmp(cmd, "RESET") == 0) {
         ep_cal_reset_defaults();
         s_unsaved = true;
+        err = ep_gyro_use_gain(s_cal.gyro_dgain);
     } else {
         reply("Commands: CAL STATUS | LIVE | GYRO | ACCEL_FACE <0..5> | ACCEL_SOLVE | MAG_START | MAG_STOP | HIGHG_ZERO | SAVE | RESET\r\n");
         return true;

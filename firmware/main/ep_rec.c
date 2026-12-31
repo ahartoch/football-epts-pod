@@ -26,6 +26,7 @@
 #define REC_DIR        EP_SD_ROOT "/EPTS"
 #define BLOCKS         64            /* 256 KB = about 16 s of data while a slow card catches up */
 #define SYNC_US        2000000       /* at most about 2 s is lost if power disappears */
+#define GOOD_FIX_US    10000000      /* GPS must stay good this long before the green light says ready */
 #define ERROR_RETRY_US 100000        /* a dead sensor must not slow the others down */
 #define MIN_FREE_BYTES (600ULL * 1024 * 1024)   /* room for a full charge, about 10 h */
 
@@ -41,7 +42,7 @@ static int s_fd = -1;
 static uint32_t s_seq;
 static atomic_bool s_run, s_failed;
 static atomic_uint s_dropped, s_bus_errors, s_overruns, s_overflows, s_bad_ck;
-static _Atomic int64_t s_fix_us;
+static _Atomic int64_t s_fix_us;          /* last time GPS was ready; 0 = not yet */
 
 ep_rec_state_t ep_rec_state(void) { return s_fd < 0 ? EP_REC_OFF : (s_failed ? EP_REC_FAILED : EP_REC_RUNNING); }
 bool ep_rec_has_fix(void) { return s_fix_us != 0 && esp_timer_get_time() - s_fix_us < 1000000; }
@@ -157,7 +158,7 @@ static void mag_task(void *arg) {
 static void gnss_task(void *arg) {
     bool ready = ep_gnss_start() == ESP_OK;
     bool configured = false;
-    int64_t last_pvt = esp_timer_get_time();
+    int64_t last_pvt = esp_timer_get_time(), good_since = 0;
     while (s_run && ready) {
         if (!configured) {
             configured = ep_gnss_configure();
@@ -166,14 +167,23 @@ static void gnss_task(void *arg) {
             continue;
         }
         ep_ubx_parser_t *m;
-        if (ep_gnss_next(&m, 20) && m->cls == UBX_CLASS_NAV) {
+        if (ep_gnss_next(&m, 20)) {
             const int64_t t = esp_timer_get_time();
-            if (m->id == UBX_NAV_PVT && m->len == UBX_NAV_PVT_LEN) {
+            const bool nav = m->cls == UBX_CLASS_NAV, mon = m->cls == UBX_CLASS_MON;
+            if (nav && m->id == UBX_NAV_PVT && m->len == UBX_NAV_PVT_LEN) {
                 add(EPT_REC_PVT, t, m->payload, m->len, NULL, 0);
+                if (!ep_pvt_good(m->payload)) good_since = 0;
+                else if (good_since == 0 || t - last_pvt > 1000000) good_since = t;
+                if (good_since != 0 && t - good_since >= GOOD_FIX_US) s_fix_us = t;
                 last_pvt = t;
-                if (m->payload[20] == 3 && (m->payload[21] & 1)) s_fix_us = t;
-            } else if (m->id == UBX_NAV_DOP && m->len == UBX_NAV_DOP_LEN) {
+            } else if (nav && m->id == UBX_NAV_DOP && m->len == UBX_NAV_DOP_LEN) {
                 add(EPT_REC_DOP, t, m->payload, m->len, NULL, 0);
+            } else if (nav && m->id == UBX_NAV_SAT) {
+                add(EPT_REC_SAT, t, m->payload, m->len, NULL, 0);
+            } else if (mon && m->id == UBX_MON_RF) {
+                add(EPT_REC_RF, t, m->payload, m->len, NULL, 0);
+            } else if (mon && m->id == UBX_MON_VER) {
+                add(EPT_REC_GNSSVER, t, m->payload, m->len, NULL, 0);
             }
             s_bad_ck = m->bad_checksums;
         }

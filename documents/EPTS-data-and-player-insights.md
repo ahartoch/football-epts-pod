@@ -2,7 +2,7 @@
 
 One charge (8 hours, estimated until tested) gives about 455 MB of raw data. The pod sits on the upper back, between the shoulder blades.
 
-**Status:** the pod and its converter deliver the measurements in part 1. The player insights in part 2 are not built yet: they need analysis software that turns these files into results.
+**Status:** the pod and its converter deliver the measurements in part 1. Distance, top speed, sprints and accelerations are now worked out for each session (`quality.json`). The other player insights in part 2 are not built yet: they need analysis software that turns these files into results.
 
 ## 1. Every measurement
 
@@ -18,6 +18,7 @@ One charge (8 hours, estimated until tested) gives about 455 MB of raw data. The
 | Fix type, satellites used | `fix`, `satellites` | Rejects bad data |
 | Estimated position, height and speed error | `h_acc_m`, `v_acc_m`, `speed_acc_mps` | How far to trust each point |
 | HDOP, VDOP, PDOP | `hdop`, `vdop`, `pdop` | Satellite geometry: lower is better |
+| Checked speed and acceleration, reason for rejecting | `speed_clean_mps`, `accel_mps2`, `reject` | Use these for metrics, not the raw speed |
 
 Kept in the raw file but not exported to CSV: time and heading accuracy, height above the ellipsoid, time/north/east/geometric DOP, and the GPS second pulse used for timing.
 
@@ -79,7 +80,7 @@ Confidence: **High** = direct and well established. **Medium** = useful, but set
 | Passes, shots, headers | Motion + high-impact | Not reliable from the back. A foot sensor or video is the right tool | Needs proof |
 
 ## 2b. Minimum set: what commercial systems already report
-We should match these first. The pod records the data for all of them; the software to calculate them is not built yet.
+We should match these first. The pod records the data for all of them; only distance, top speed, sprints and accelerations are calculated so far.
 
 | Metric | Default to start from (adjustable) | Reported by |
 |---|---|---|
@@ -105,8 +106,8 @@ Sources: [STATSports event metrics](https://statsports.com/article/sonra-metric-
 Heart rate without a paired strap, breathing, sleep, hydration, body temperature, ball position, or anything live during the match.
 
 ## 4. Check data quality first
-- Drop points with no fix or a large `h_acc_m` / `speed_acc_mps`. As a starting point, prefer HDOP under about 1 to 1.5 and at least 10 satellites (our choice, to be tuned on real recordings).
-- Speed comes straight from the receiver; use it instead of dividing distance by time.
+- The converter now rejects poor GPS samples and gives each session a verdict. The rules, limits and sources are in `DATA-QUALITY.md`.
+- The raw speed comes straight from the receiver; use the checked speed instead of dividing distance by time.
 - FIFA's body-load check uses motion between 0.5 and 20 Hz, so 400 samples a second is ample.
 - Calibrate each pod, and always give a player the same pod.
 

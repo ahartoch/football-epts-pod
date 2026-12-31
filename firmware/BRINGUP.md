@@ -13,6 +13,12 @@ This is the order for the unfinished Rev D pod. Firmware changes on this branch 
 - Magnetometer calibration refuses a sweep with fewer than 1,800 samples (about 18 s), so the 20 s on-screen instruction is enough.
 - During recording, a slow red blink means a motion sensor failed or the battery cannot be read. The healthy sensors are still recorded.
 
+- The GPS receiver's motion model and smoothing are set explicitly, and signal strength, interference and receiver version are recorded.
+- The green light waits for 10 s of good GPS.
+- `CAL GYRO` runs the BMI323's own sensitivity calibration before measuring the zero error. Check on the first board: it finishes, repeats
+  within about 0.4 %, survives a power cycle, and ten full turns against a fixed edge read 3600 degrees within about 1 %. If the turns get
+  worse, the sign of the correction is being read wrongly.
+
 These changes have not been run on a real board. Computer tests cover calibration, the GPS messages, and the file format only.
 
 ## Still required, in order
@@ -21,6 +27,7 @@ These changes have not been run on a real board. Computer tests cover calibratio
 2. Freeze a 4-layer stackup with the fabricator. Then retune the GNSS and USB track widths, add an ESP32 antenna keepout, and tune the patch antenna in the housing with a VNA.
 3. Select a 402560 cell that is written as 1C, confirm the USB-C gasket and the seal parts, and redraw the USB plug to the v11 case.
 4. Build a few boards for engineering only. Flash this firmware. Measure the sensors, 10 Hz GPS while worn, the card, USB, charging, runtime, and the boot straps.
+   Confirm that all 10 positions a second still arrive with the signal messages on, then do the accuracy tests in `../documents/DATA-QUALITY.md`, part 5.
 5. After those files are clean, do the drop, dunk, charge-heat, and the FIFA Basic impact test with the pocket in `case/pocket.py`. Coaching software comes after that.
 
 Do not treat a passed computer test, or a clean KiCad rule check, as any of the steps above.

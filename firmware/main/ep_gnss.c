@@ -115,6 +115,23 @@ bool ep_gnss_configure(void) {
         { 0x2005000c, 1 },            /* CFG-TP-TIMEGRID_TP1 = GPS */
         { 0x10050007, 1 },            /* CFG-TP-TP1_ENA */
     };
+    /* Speed must reach the file unsmoothed: any filtering is done later, where it can be seen and changed.
+     * These are the receiver's defaults, written out so that nothing else can decide them.
+     * Portable, not Pedestrian ("low acceleration assumed") or Wrist (filters out arm motion). */
+    static const ep_ubx_cfg_t motion[] = {
+        { 0x20110021, 0 },            /* CFG-NAVSPG-DYNMODEL = PORT */
+        { 0x20250038, 0 },            /* CFG-MOT-GNSSSPEED_THRS: static hold off */
+        { 0x3025003b, 0 },            /* CFG-MOT-GNSSDIST_THRS: static hold off */
+        { 0x10220003, 0 },            /* CFG-ODO-OUTLPVEL: no speed low-pass */
+        { 0x10220004, 0 },            /* CFG-ODO-OUTLPCOG: no heading low-pass */
+        { 0x10220002, 0 },            /* CFG-ODO-USE_COG: no low-speed heading filter */
+    };
+    /* Evidence for judging a session afterwards */
+    static const ep_ubx_cfg_t evidence[] = {
+        { 0x1041000d, 1 },            /* CFG-ITFM-ENABLE: interference monitor */
+        { 0x2091035a, 1 },            /* UBX-MON-RF on UART1 */
+        { 0x20910016, EP_GNSS_HZ },   /* UBX-NAV-SAT on UART1, once a second */
+    };
     static const int bauds[] = { RUN_BAUD, 9600, 38400 };   /* already set, datasheet default, protocol default */
     uint8_t buf[64];
     const size_t len = ep_ubx_valset(buf, sizeof(buf), port, 3);
@@ -127,7 +144,12 @@ bool ep_gnss_configure(void) {
         uart_flush_input(PORT);
         if (!send_and_ack(signals, 9)) continue;
         vTaskDelay(pdMS_TO_TICKS(600));      /* the receiver restarts its radio after a signal change */
-        if (send_and_ack(rate, 4) && send_and_ack(pulse, 12)) return true;
+        if (!send_and_ack(motion, 6) || !send_and_ack(rate, 4) || !send_and_ack(pulse, 12)) continue;
+        if (!send_and_ack(evidence, 3)) ESP_LOGW(TAG, "No signal-quality messages");   /* still worth recording */
+        uint8_t poll[8];
+        ep_ubx_poll(poll, UBX_CLASS_MON, UBX_MON_VER);
+        uart_write_bytes(PORT, poll, sizeof(poll));
+        return true;
     }
     ESP_LOGW(TAG, "Receiver does not answer");
     return false;

@@ -127,7 +127,7 @@ static void record_mode(bool sensors_ok) {
         /* Short flashes instead of steady light save about 8 mA over a session.
          * Red: flash every 2 s = on; slow blink = a motion sensor failed or the battery
          * cannot be read; whatever still works is recorded.
-         * Green: flash every 2 s = 3D fix, slow blink = searching.
+         * Green: flash every 2 s = GPS good for 10 s, slow blink = wait.
          * Blue: flash every 2 s = heart-rate strap connected, fast blink = NOT recording (card missing, full or failed). */
         const uint32_t phase = tick % 200;
         gpio_set_level(PIN_LED1_PWR_R, sensors_ok && unread < 5 ? phase < 6 : (tick / 50) % 2);
@@ -143,6 +143,7 @@ void app_main(void) {
     ESP_ERROR_CHECK(ep_cal_init());
     if (!ep_cal_is_valid(EP_CAL_VALID_ALL)) ESP_LOGW(TAG, "Not fully calibrated (flags 0x%02lX)", (unsigned long)ep_cal_get()->flags);
     ESP_ERROR_CHECK(ep_i2c_init());
+    ESP_ERROR_CHECK(ep_gyro_use_gain(ep_cal_get()->gyro_dgain));   /* only stored here; ep_sensors_init loads it */
     const esp_err_t sensors = ep_sensors_init();
     if (sensors != ESP_OK) ESP_LOGE(TAG, "Motion sensor problem: %s", esp_err_to_name(sensors));
 

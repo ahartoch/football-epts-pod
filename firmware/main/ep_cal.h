@@ -15,7 +15,7 @@
 #include "ep_sensors.h"
 
 #define EP_CAL_MAGIC        0x45505453UL /* "EPTS" */
-#define EP_CAL_VERSION      2U        /* 2: biases and matrices are in POD axes, not chip axes */
+#define EP_CAL_VERSION      3U        /* 3: gyro gain added. 2: biases and matrices are in POD axes, not chip axes */
 
 /* Validity bitmask in epts_cal_t.flags */
 #define EP_CAL_VALID_ACCEL  (1U << 0)
@@ -56,6 +56,10 @@ typedef struct {
     float highg_bias[3];       /* g */
     float highg_scale[3];      /* dimensionless gain trim vs U8 */
 
+    /* U8 gyro gain from its self-calibration: register values in CHIP axes, loaded into the chip at start-up.
+     * Recorded rotation already includes it. It is kept here so that each recording says what was applied. */
+    uint8_t gyro_dgain[3], reserved2;
+
     uint32_t crc32;            /* CRC32 over all preceding bytes */
 } epts_cal_t;
 
@@ -83,7 +87,7 @@ void ep_cal_apply(const epts_imu12_sample_t *raw, epts_imu12_cal_t *out);
 void ep_cal_update_runtime_gyro(const epts_imu12_sample_t *raw);   /* call at 100 Hz */
 
 /* Each capture needs the pod to be still and changes nothing unless it succeeds. */
-esp_err_t ep_cal_capture_gyro_bias(uint32_t samples);
+esp_err_t ep_cal_capture_gyro(uint32_t samples);                      /* gain self-calibration, then zero error */
 esp_err_t ep_cal_capture_accel_face(int face_idx, uint32_t samples); /* pod axis pointing UP: 0:+X 1:-X 2:+Y 3:-Y 4:+Z 5:-Z */
 esp_err_t ep_cal_solve_accel_6face(void);                            /* also solves U12 from the same six faces */
 esp_err_t ep_cal_capture_highg_zero(uint32_t samples);               /* any still position; needs ACCEL first */

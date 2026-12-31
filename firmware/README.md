@@ -9,7 +9,7 @@ charging behaviour all still need checking on the first boards. This branch prep
 ## How the pod behaves
 | Situation | What it does | Lights |
 |---|---|---|
-| Press SW1, no USB | Records until SW1 is held 3 s or the cell falls to 3.2 V. Keeps recording if the battery cannot be read | Red flashes every 2 s, or blinks slowly if a motion sensor failed or the battery cannot be read for 5 s. Blue flashes every 2 s with a heart-rate strap connected. Green blinks steadily while searching, then flashes every 2 s with a 3D GPS fix |
+| Press SW1, no USB | Records until SW1 is held 3 s or the cell falls to 3.2 V. Keeps recording if the battery cannot be read | Red flashes every 2 s, or blinks slowly if a motion sensor failed or the battery cannot be read for 5 s. Blue flashes every 2 s with a heart-rate strap connected. Green blinks steadily while waiting, then flashes every 2 s once GPS has been good for 10 s: start the session then |
 | Card missing, full or failed | Does not record; switches off after 2 min | Blue blinks fast |
 | USB-C plugged in | Closes the recording, charges, card appears as a USB drive | Blue on. Red blinks slowly if a motion sensor failed |
 | USB-C unplugged | Switches off | |
@@ -24,6 +24,7 @@ cleaned by the pod. Use a FAT32 card of 8 to 32 GB (larger cards usually come as
 | H3LIS331DL high-g ±200 g | 1000 Hz |
 | LIS2MDL magnetometer | 100 Hz |
 | MAX-M10S GPS + Galileo: position, speed, HDOP, VDOP | 10 Hz |
+| MAX-M10S signal strength of each satellite, noise and interference | 1 Hz |
 | MAX-M10S time pulse, used to line the recording up with GPS time | 1 Hz |
 
 About 16 kB/s, or roughly 115 MB for 2 hours and 455 MB for 8 hours. Recording needs at least 600 MB free on the card. Data is flushed about every 2 s. Stopping also writes the motion frames and high-g samples that had not yet filled a group. Raw sensor values are stored
@@ -32,6 +33,11 @@ together with the calibration, so a bad calibration can be corrected later.
 Convert to CSV on a computer (Python 3, nothing to install):
 
     python3 tools/ept_convert.py S00001.EPT
+
+This also checks every GPS sample. `gnss.csv` keeps the raw values and adds `reject` (why a sample must not be used),
+`speed_clean_mps` and `accel_mps2`. `quality.json` gives a verdict (good, check, do not use) with the reasons, plus distance,
+top speed, sprints and accelerations from checked data only. The limits are at the top of the converter; the reasons for them are in
+`../documents/DATA-QUALITY.md`.
 
 For a FIFA performance test, this also writes the required position and speed file:
 
@@ -43,7 +49,8 @@ with Enter. A refused step says why and changes nothing.
 
 Pod axes, looking at the LED face: **+X** right, **+Y** towards the LED end (away from USB-C), **+Z** out of the face.
 
-1. `CAL GYRO`: pod still on a table, about 3 s.
+1. `CAL GYRO`: pod still on a table, about 5 s; do not touch the table. The rotation sensor first corrects its own scale, then
+   its zero error is measured. `CAL STATUS` shows the correction in percent; the pod reloads it at every start.
 2. `CAL ACCEL_FACE 0` to `CAL ACCEL_FACE 5`: pod still with this axis pointing **up**: 0 = +X, 1 = -X, 2 = +Y, 3 = -Y,
    4 = +Z, 5 = -Z. Use a square block or jig.
 3. `CAL ACCEL_SOLVE`: also calibrates the high-g sensor.

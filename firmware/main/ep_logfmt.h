@@ -31,6 +31,9 @@ enum {
     EPT_REC_PPS    = 6,  /* t = GPS second pulse; uint32 count */
     EPT_REC_STATUS = 7,  /* ept_status_t */
     EPT_REC_HR     = 8,  /* t = arrival; raw Bluetooth Heart Rate Measurement (0x2A37), about once a second */
+    EPT_REC_RF     = 9,  /* UBX-MON-RF payload: noise, gain and interference, about once a second */
+    EPT_REC_SAT    = 10, /* UBX-NAV-SAT payload: signal strength of each satellite, once a second */
+    EPT_REC_GNSSVER = 11, /* UBX-MON-VER payload: receiver firmware, after each receiver set-up */
 };
 
 typedef struct __attribute__((packed)) {
